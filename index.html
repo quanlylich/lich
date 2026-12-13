@@ -1965,6 +1965,954 @@
 
 
   #loginOverlay .login-submit-button{min-width:180px;font-size:14px;padding:.45rem 1.25rem!important}
+
+  /* === KHUNG NHẬP / SỬA NHANH BẰNG AI TRONG POPUP CÔNG VIỆC === */
+  .ai-quick-box {
+    background: linear-gradient(135deg, #fff5f5 0%, #fff1f2 60%, #fef2f2 100%);
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .ai-quick-box.is-edit-mode {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fff7ed 100%);
+    border-color: #fcd34d;
+  }
+  .ai-quick-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .ai-quick-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ai-quick-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #7b1113;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ai-quick-box.is-edit-mode .ai-quick-title {
+    color: #92400e;
+  }
+  .ai-quick-title svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .ai-engine-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  .ai-engine-badge.is-gemini {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+  }
+  .ai-config-trigger {
+    border: 1px solid rgba(123, 17, 19, 0.2);
+    background: rgba(255, 255, 255, 0.85);
+    color: #7b1113;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .ai-config-trigger:hover {
+    background: #ffffff;
+    border-color: #7b1113;
+  }
+  .ai-config-trigger svg {
+    width: 12px;
+    height: 12px;
+  }
+  #jobModal .ai-quick-textarea {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 7px 10px;
+    resize: vertical;
+    min-height: 54px;
+  }
+  .ai-quick-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+  }
+  .ai-quick-hint {
+    font-size: 11px;
+    color: #64748b;
+  }
+  .btn-ai-analyze {
+    background: #7b1113;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+  .btn-ai-analyze:hover:not(:disabled) {
+    background: #5f0d0f;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .btn-ai-analyze:disabled {
+    opacity: 0.72;
+    cursor: wait;
+  }
+  .ai-quick-box.is-edit-mode .btn-ai-analyze {
+    background: #b45309;
+  }
+  .ai-quick-box.is-edit-mode .btn-ai-analyze:hover:not(:disabled) {
+    background: #92400e;
+  }
+  .btn-ai-analyze svg {
+    width: 13px;
+    height: 13px;
+  }
+  .ai-result-summary {
+    margin-top: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e2e8f0;
+    font-size: 11.5px;
+    color: #334155;
+    line-height: 1.45;
+  }
+  .ai-result-summary.is-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+  }
+  @keyframes aiFieldPulse {
+    0% { box-shadow: 0 0 0 0 rgba(123, 17, 19, 0.35); background-color: #fff1f2; border-color: #7b1113; }
+    65% { box-shadow: 0 0 0 5px rgba(123, 17, 19, 0.08); background-color: #fff5f5; border-color: #be123c; }
+    100% { box-shadow: none; }
+  }
+  .ai-field-updated {
+    animation: aiFieldPulse 1.4s ease-out;
+  }
+
+  /* Fix đồng bộ chiều cao & chống xuống dòng / lỗi mũi tên cho các ô nhập và select */
+  #jobModal .form-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  #jobModal .form-control:not(textarea),
+  #jobModal .form-select,
+  select.form-select {
+    height: 39px !important;
+    min-height: 39px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  select.form-select,
+  #jobModal .form-select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 0 32px 0 12px !important;
+    line-height: 37px !important;
+    vertical-align: middle;
+    background-position: right 10px center !important;
+  }
+  select.form-select::picker-icon,
+  #jobModal .form-select::picker-icon {
+    display: none !important;
+  }
+  #filterAuthCodeCalendar {
+    padding: 0 28px 0 10px !important;
+    line-height: 35px !important;
+  }
+  #filterMonthTable {
+    padding: 0 28px 0 10px !important;
+    line-height: 34px !important;
+  }
+  #jobModal .input-group {
+    flex-wrap: nowrap !important;
+  }
+  #jobModal .input-group .form-control {
+    min-width: 0;
+  }
+  #jobModal .input-group .btn {
+    height: 39px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #jobModal .ai-quick-actions .btn,
+  #jobModal .btn-ai-analyze,
+  #jobInfoPopupModal .ai-quick-actions .btn,
+  #jobInfoPopupModal .btn-ai-analyze {
+    height: 28px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  /* Luôn hiển thị đầy đủ các cột Ngày, Thời gian, Giá trị, Đã cọc, Chi phí trên 1 hàng ngang & căn vừa khung trình duyệt */
+  #masterTableContainer {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: auto !important;
+    scrollbar-color: #94a3b8 #e2e8f0 !important;
+  }
+  @media (min-width: 768px) {
+    body:has(#tabChitiet:not(.d-none)) .main-content {
+      height: 100vh !important;
+      max-height: 100vh !important;
+      overflow-y: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      padding-bottom: 16px !important;
+    }
+    #tabChitiet:not(.d-none) {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+    }
+    #tabChitiet .top-header-bar {
+      flex: 0 0 auto !important;
+    }
+    #masterTableCard {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      margin-bottom: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    #masterTableContainer {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+  }
+  #masterTableContainer thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 6 !important;
+    background-color: #f8f7f8 !important;
+  }
+  #masterTableContainer::-webkit-scrollbar {
+    height: 10px !important;
+    width: 8px !important;
+  }
+  #masterTableContainer::-webkit-scrollbar-track {
+    background: #e2e8f0 !important;
+    border-radius: 999px;
+  }
+  #masterTableContainer::-webkit-scrollbar-thumb {
+    background: #94a3b8 !important;
+    border-radius: 999px;
+    border: 2px solid #e2e8f0;
+  }
+  #masterTableContainer::-webkit-scrollbar-thumb:hover {
+    background: #7b1113 !important;
+  }
+  #masterTableContainer table th[data-col-id="ngay"],
+  #masterTableContainer table td.cell-date-primary {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    min-width: 96px !important;
+    width: 1%;
+  }
+  #masterTableContainer table th[data-col-id="thoiGian"],
+  #masterTableContainer table td.col-time-cell {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    min-width: 92px !important;
+    width: 1%;
+  }
+  #masterTableContainer table th[data-col-id="maDangNhap"] {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    min-width: 100px !important;
+  }
+  #masterTableContainer table th[data-col-id="giaTri"],
+  #masterTableContainer table th[data-col-id="daCoc"],
+  #masterTableContainer table th[data-col-id="chiPhi"],
+  #masterTableContainer table td.cell-money-primary,
+  #masterTableContainer table td.cell-money-secondary,
+  #masterTableContainer table td.col-money-cell {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    min-width: 104px !important;
+    width: 1%;
+    font-variant-numeric: tabular-nums;
+  }
+  #jobModal input[name="giaTri"],
+  #jobModal input[name="daCoc"],
+  #jobModal input[name="chiPhi"],
+  #jobModal .extra-job-giatri,
+  #jobModal .extra-job-dacoc,
+  #jobModal .extra-job-chiphi {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Menu gợi ý danh mục tùy chỉnh (thay thế datalist native không ổn định) */
+  .catalog-suggest-menu {
+    position: fixed;
+    z-index: 100060;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 4px;
+    font-size: 13px;
+  }
+  .catalog-suggest-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: #1e293b;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+  .catalog-suggest-item:hover,
+  .catalog-suggest-item.is-active {
+    background: #fff1f2;
+    color: #7b1113;
+    font-weight: 600;
+  }
+  .catalog-suggest-item.is-selected::after {
+    content: "✓";
+    font-size: 11px;
+    font-weight: 700;
+    color: #7b1113;
+    margin-left: 8px;
+  }
+
+  /* === TỐI ƯU GIAO DIỆN MOBILE (ĐIỆN THOẠI & MÀN HÌNH NHỎ) === */
+  @media (max-width: 767.98px) {
+    #jobModal .modal-dialog {
+      margin: 8px auto !important;
+      max-width: calc(100vw - 16px) !important;
+      max-height: calc(100dvh - 16px) !important;
+    }
+    #jobModal .modal-content {
+      max-height: calc(100dvh - 16px) !important;
+      border-radius: 16px !important;
+    }
+    #jobModal .modal-header {
+      padding: 12px 14px !important;
+    }
+    #jobModal .modal-body {
+      padding: 12px 14px !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    #jobModal .modal-footer {
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important;
+    }
+    #jobModal .modal-footer .btn {
+      min-height: 36px;
+      font-size: 13px !important;
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+    }
+    #jobModal .form-control:not(textarea),
+    #jobModal .form-select,
+    select.form-select {
+      height: 40px !important;
+      min-height: 40px !important;
+      font-size: 14px !important;
+    }
+    #jobModal .form-select,
+    select.form-select {
+      line-height: 38px !important;
+    }
+    #jobModal textarea.form-control {
+      font-size: 14px !important;
+    }
+    #jobModal .input-group .btn {
+      height: 40px !important;
+      font-size: 12.5px !important;
+      padding: 0 10px !important;
+    }
+    /* Khung AI gọn đẹp, dễ bấm bằng ngón tay trên điện thoại */
+    .ai-quick-box {
+      padding: 10px !important;
+      border-radius: 12px !important;
+    }
+    .ai-quick-header {
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+    .ai-quick-title {
+      font-size: 13px;
+    }
+    #jobModal .ai-quick-textarea {
+      min-height: 76px !important;
+      font-size: 14px !important;
+      padding: 8px 10px !important;
+    }
+    .ai-quick-actions {
+      margin-top: 8px;
+      gap: 6px;
+    }
+    #jobModal .ai-quick-actions .btn,
+    #jobModal .btn-ai-analyze,
+    #jobInfoPopupModal .ai-quick-actions .btn,
+    #jobInfoPopupModal .btn-ai-analyze {
+      height: 34px !important;
+      padding: 0 12px !important;
+      font-size: 12.5px !important;
+      border-radius: 9px !important;
+    }
+    .ai-result-summary {
+      font-size: 12px;
+      padding: 7px 9px;
+    }
+    /* Menu gợi ý danh mục dễ chạm hơn trên màn hình cảm ứng */
+    .catalog-suggest-menu {
+      border-radius: 12px;
+      padding: 5px;
+      max-height: 230px;
+    }
+    .catalog-suggest-item {
+      min-height: 40px;
+      padding: 9px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+    /* Khung bảng danh sách công việc trên mobile */
+    #masterTableContainer {
+      max-height: calc(100dvh - 285px) !important;
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    #masterTableContainer::-webkit-scrollbar {
+      height: 8px !important;
+      width: 6px !important;
+    }
+    #filterAuthCodeCalendar {
+      height: 40px !important;
+      min-height: 40px !important;
+      line-height: 38px !important;
+      font-size: 13px !important;
+    }
+    #filterMonthTable {
+      height: 38px !important;
+      min-height: 38px !important;
+      line-height: 36px !important;
+      font-size: 12.5px !important;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    /* Trên điện thoại nhỏ, cho Thời gian và Địa chỉ (+ nút Tạo map) xuống riêng 2 hàng để đủ chỗ nhập */
+    #jobModal #formThoiGian,
+    #jobModal .extra-job-thoigian {
+      width: 100%;
+    }
+    #jobModal .row:has(#formDiaChi) > .col-4,
+    #jobModal .row:has(#formDiaChi) > .col-8,
+    #jobModal .row:has(.extra-job-diachi) > .col-4,
+    #jobModal .row:has(.extra-job-diachi) > .col-8 {
+      flex: 0 0 100% !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    /* 3 ô tiền Giá trị / Đã cọc / Chi phí gọn gàng trên 1 hàng, không bị cắt số */
+    #jobModal .row:has(#formGiaTri),
+    #jobModal .row:has(.extra-job-giatri) {
+      --bs-gutter-x: 0.45rem !important;
+    }
+    #jobModal input[name="giaTri"],
+    #jobModal input[name="daCoc"],
+    #jobModal input[name="chiPhi"],
+    #jobModal .extra-job-giatri,
+    #jobModal .extra-job-dacoc,
+    #jobModal .extra-job-chiphi {
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+      font-size: 12.5px !important;
+    }
+  }
+
+  /* =========================================================================
+     CHUẨN HÓA BỐ CỤC TOÀN HỆ THỐNG (DESKTOP & MOBILE): MENU, TOOLBAR, INPUT, MODAL
+     ========================================================================= */
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* 1. Đồng bộ chiều cao, căn chữ và chống tràn cho toàn bộ ô nhập / select trên mọi modal & bộ lọc */
+  /* Căn khoảng cách thoáng rõ giữa nhóm "Không gian làm việc" (Danh sách công việc) và nhóm "Công cụ" trong Sidebar */
+  .sidebar-nav {
+    gap: 6px !important;
+  }
+  .sidebar-tools-section {
+    margin-top: 18px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid #f0eef0;
+  }
+  #sidebarAuthFilters:not(.d-none) + .sidebar-tools-section {
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+    border-top: none;
+  }
+  .sidebar-tools-section .sidebar-section-label {
+    margin-bottom: 10px !important;
+  }
+  .sidebar-tools-section .menu-action-item + .menu-action-item {
+    margin-top: 3px;
+  }
+
+  /* Đồng bộ giao diện danh sách chọn Tháng (Toolbar & Modal) với giao diện tổng màu đỏ rượu - trung tính */
+  #monthFilterDropdownWrap {
+    flex: 0 0 auto;
+  }
+  .month-filter-trigger {
+    min-width: 158px;
+    justify-content: space-between !important;
+    color: #29252a !important;
+    font-weight: 700 !important;
+  }
+  .month-filter-trigger svg {
+    color: #7b1113 !important;
+    flex-shrink: 0;
+  }
+  .month-filter-trigger .month-trigger-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .month-filter-menu {
+    min-width: 210px !important;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 6px !important;
+    border-radius: 12px !important;
+    border: 1px solid #ece9ed !important;
+  }
+  .month-filter-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #3f3d46;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .month-filter-option:hover {
+    background: #fff6f6;
+    color: #7b1113;
+  }
+  .month-filter-option.is-active {
+    background: #fff1f2;
+    color: #7b1113;
+    font-weight: 700;
+  }
+  .month-filter-option .month-option-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .month-current-pill {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f8f4f4;
+    color: #7b1113;
+    border: 1px solid #f1d9da;
+  }
+  .month-check-mark {
+    font-size: 12px;
+    font-weight: 800;
+    color: #7b1113;
+  }
+  #reportMonthSelect,
+  #qrMonthSelect {
+    color: #29252a !important;
+    border-color: #e7e3e7 !important;
+    background-color: #ffffff !important;
+    font-weight: 650 !important;
+  }
+  #reportMonthSelect:hover,
+  #qrMonthSelect:hover {
+    border-color: #e5cecd !important;
+    background-color: #fffafa !important;
+  }
+  #reportMonthSelect:focus,
+  #qrMonthSelect:focus {
+    border-color: #7b1113 !important;
+    box-shadow: 0 0 0 3px rgba(123, 17, 19, 0.12) !important;
+  }
+
+  .modal .form-control:not(textarea),
+  .modal select.form-select {
+    height: 39px !important;
+    min-height: 39px !important;
+  }
+  .modal select.form-select {
+    padding: 0 32px 0 12px !important;
+    line-height: 37px !important;
+  }
+  .modal .form-label {
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .modal .input-group {
+    flex-wrap: nowrap !important;
+  }
+  .modal .input-group .form-control {
+    min-width: 0;
+  }
+  .modal .input-group .btn {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+
+  /* 2. Căn chuẩn vị trí nút Menu (Sidebar Toggle) & Header trên Desktop */
+  @media (min-width: 768px) {
+    .fixed-menu-wrapper {
+      top: 32px !important;
+      right: clamp(20px, 3vw, 46px) !important;
+    }
+    .top-header-bar {
+      padding-right: 54px !important;
+      align-items: center !important;
+    }
+    /* Thanh công cụ bộ lọc tab Danh sách công việc: đồng bộ chiều cao 38px thẳng hàng */
+    #tabChitiet > .card:first-of-type {
+      padding: 14px 16px !important;
+      margin-bottom: 14px !important;
+    }
+    #tabChitiet > .card:first-of-type > .d-flex:first-child > .d-flex {
+      width: 100%;
+      align-items: center !important;
+      gap: 8px !important;
+      flex-wrap: nowrap !important;
+    }
+    #filterMonthTable {
+      width: 155px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      line-height: 36px !important;
+      font-size: 12px !important;
+      flex: 0 0 auto;
+    }
+    #tabChitiet .search-filter-box {
+      height: 38px !important;
+      min-height: 38px !important;
+      flex: 1 1 180px !important;
+      min-width: 150px !important;
+      max-width: 280px !important;
+      width: auto !important;
+    }
+    #tabChitiet .btn-toolbar-modern {
+      height: 38px !important;
+      min-height: 38px !important;
+      padding: 0 12px !important;
+      font-size: 12px !important;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* Căn chỉnh panel lịch & chi tiết ngày trên Desktop */
+    .calendar-header {
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+    .day-detail-panel .calendar-add-button {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    /* Sidebar tài khoản gọn gàng, dropdown không tràn */
+    .sidebar-account-dropdown {
+      left: 0 !important;
+      right: 0 !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+  }
+
+  /* 3. Căn chuẩn bố cục toàn trang trên Mobile (≤ 767.98px) */
+  @media (max-width: 767.98px) {
+    .main-content {
+      width: 100% !important;
+      margin-left: 0 !important;
+      padding: 12px 12px calc(24px + env(safe-area-inset-bottom)) !important;
+    }
+    /* Header ghim nhẹ trên cùng có nền mờ để nút menu góc phải không bao giờ đè lên nội dung khi cuộn */
+    .top-header-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1015;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin: -12px -12px 12px -12px !important;
+      padding: max(12px, env(safe-area-inset-top)) 58px 10px 12px !important;
+      min-height: 54px !important;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+    }
+    .page-title {
+      font-size: 19px !important;
+      line-height: 1.2;
+    }
+    .page-subtitle {
+      font-size: 9.5px !important;
+      margin-bottom: 2px !important;
+    }
+    .fixed-menu-wrapper {
+      top: max(10px, env(safe-area-inset-top)) !important;
+      right: 12px !important;
+      z-index: 1045 !important;
+    }
+    .hamburger-menu-btn {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 11px !important;
+      background: #ffffff !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Sidebar Drawer trên Mobile có safe-area chuẩn & dropdown tài khoản không tràn */
+    .app-sidebar {
+      padding: max(18px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)) !important;
+    }
+    .sidebar-brand {
+      margin-bottom: 16px !important;
+    }
+    .sidebar-item {
+      font-size: 13px !important;
+      min-height: 44px !important;
+    }
+    .sidebar-tools-section .menu-action-item {
+      font-size: 12.5px !important;
+      min-height: 40px !important;
+    }
+    .sidebar-account-dropdown {
+      left: 0 !important;
+      right: 0 !important;
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+
+    /* Thẻ tóm tắt Lịch làm việc gọn chiều cao để thấy lịch ngay không cần cuộn */
+    #tabLich .calendar-summary-grid {
+      gap: 8px !important;
+      margin-bottom: 12px !important;
+    }
+    #tabLich .summary-card {
+      aspect-ratio: auto !important;
+      min-height: 82px !important;
+      padding: 10px 6px !important;
+      gap: 5px !important;
+    }
+    #tabLich .summary-icon {
+      width: 30px !important;
+      height: 30px !important;
+    }
+    #tabLich .summary-card span {
+      font-size: 10px !important;
+      min-height: auto !important;
+    }
+    #tabLich .summary-card strong {
+      font-size: 20px !important;
+    }
+    #tabLich .summary-card small {
+      display: none !important;
+    }
+    .calendar-header {
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+    }
+    .day-detail-panel .calendar-add-button {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      min-height: 36px !important;
+      padding: 0 12px !important;
+    }
+    #filterCustomerInput {
+      height: 40px !important;
+      min-height: 40px !important;
+      font-size: 13.5px !important;
+    }
+
+    /* Thanh công cụ bộ lọc tab Danh sách công việc trên Mobile: lưới 2 cột cân đối */
+    #tabChitiet > .card:first-of-type {
+      padding: 12px !important;
+      margin-bottom: 12px !important;
+    }
+    #tabChitiet > .card:first-of-type > .d-flex:first-child > .d-flex {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    #tabChitiet .search-filter-box {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+    }
+    #tabChitiet .search-filter-input {
+      font-size: 13.5px !important;
+    }
+    #filterMonthTable {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      line-height: 38px !important;
+      font-size: 13px !important;
+    }
+    #tabChitiet > .card:first-of-type .dropdown {
+      width: 100%;
+    }
+    #monthFilterDropdownWrap {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+    }
+    #monthFilterDropdownWrap .month-filter-trigger {
+      width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 0 12px !important;
+      font-size: 13px !important;
+    }
+    .month-filter-menu {
+      width: 100% !important;
+      min-width: 100% !important;
+    }
+    .month-filter-option {
+      min-height: 40px;
+      font-size: 13.5px;
+      padding: 9px 12px;
+    }
+    #tabChitiet .btn-toolbar-modern {
+      width: 100% !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      justify-content: center !important;
+      font-size: 12px !important;
+      padding: 0 8px !important;
+    }
+    #tabChitiet > .card:first-of-type .fst-italic {
+      display: none !important;
+    }
+    .column-visibility-dropdown {
+      max-width: calc(100vw - 24px) !important;
+    }
+    .mobile-scroll-hint {
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Chuẩn hóa TẤT CẢ các Modal trên Mobile (không bị tràn hay khuất nút đáy) */
+    .modal .modal-dialog {
+      margin: 10px auto !important;
+      max-width: calc(100vw - 20px) !important;
+    }
+    .modal .modal-content {
+      max-height: calc(100dvh - 20px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .modal .modal-header,
+    .modal .modal-footer {
+      flex: 0 0 auto !important;
+    }
+    .modal .modal-body {
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+    .modal .form-control:not(textarea),
+    .modal select.form-select {
+      height: 40px !important;
+      min-height: 40px !important;
+      font-size: 14px !important;
+    }
+    .modal select.form-select {
+      line-height: 38px !important;
+    }
+    .info-detail-card .job-info-label {
+      width: 102px !important;
+      flex-shrink: 0;
+    }
+    .info-detail-card .job-info-val {
+      min-width: 0;
+      word-break: break-word;
+    }
+    #reportModal #reportMonthSelect {
+      width: 100% !important;
+    }
+    #reportModal .statement-filter-card > div:first-child {
+      width: 100%;
+    }
+  }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -2150,9 +3098,18 @@
       <div class="card border-0 shadow-sm p-3 mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div class="d-flex align-items-center flex-wrap gap-2">
-            <select id="filterMonthTable" class="form-select form-select-sm fw-semibold text-primary shadow-sm" style="width: 165px; border-radius: 8px; height: 31px;" onchange="renderMasterTable(false)">
-              <option value="">📅 Tất cả tháng</option>
+            <select id="filterMonthTable" class="d-none" onchange="renderMasterTable(false)">
+              <option value="">Tất cả tháng</option>
             </select>
+            <div class="dropdown" id="monthFilterDropdownWrap">
+              <button class="btn btn-sm dropdown-toggle btn-toolbar-modern month-filter-trigger" type="button" id="btnMonthFilterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="month-trigger-left">
+                  <i data-lucide="calendar-days"></i>
+                  <span id="monthFilterDropdownLabel">Tất cả tháng</span>
+                </span>
+              </button>
+              <div class="dropdown-menu column-visibility-dropdown month-filter-menu shadow" id="monthFilterDropdownMenu"></div>
+            </div>
 
             
             
@@ -2257,7 +3214,7 @@
 </div>
 <!-- Modal Popup Hiển thị Thông tin Công việc & Copy gửi Zalo -->
 <div class="modal fade" id="jobInfoPopupModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
         <h6 class="modal-title">Chi Tiết Thông Tin Công Việc</h6>
@@ -2296,6 +3253,34 @@
 
             </div>
           </div>
+        </div>
+
+        <!-- Mục nhập lệnh cho AI thực hiện trực tiếp trong Chi Tiết Thông Tin Công Việc -->
+        <div id="infoPopupAiBox" class="ai-quick-box is-edit-mode mb-2.5">
+          <div class="ai-quick-header">
+            <div class="ai-quick-title-wrap">
+              <span class="ai-quick-title">
+                <i data-lucide="sparkles"></i>
+                <span>Lệnh cập nhật bằng AI</span>
+              </span>
+              <span class="ai-engine-badge is-gemini">AI</span>
+            </div>
+          </div>
+          <textarea id="infoPopupAiInput" class="form-control ai-quick-textarea" rows="2" placeholder="Nhập lệnh cho AI... VD: đổi sang 14h chiều 22/12, cọc thêm 500k, chuyển về TP Hải Dương, đã xong" onkeydown="handleInfoPopupAiKeydown(event)" autocomplete="off"></textarea>
+          <div class="ai-quick-actions">
+            <div class="d-flex align-items-center gap-2">
+              <span class="ai-quick-hint d-none d-sm-inline">Ctrl + Enter để chạy</span>
+              <button type="button" id="btnInfoPopupAiUndo" class="btn btn-outline-secondary btn-sm py-0 px-2 d-none" style="font-size: 11px; border-radius: 7px;" onclick="undoInfoPopupAiLastRun()" title="Khôi phục lại dữ liệu trước lệnh AI vừa chạy">↺ Hoàn tác</button>
+            </div>
+            <div class="d-flex align-items-center gap-1.5 ms-auto">
+              <button type="button" class="btn btn-light border btn-sm py-1 px-2" style="font-size: 11.5px; border-radius: 8px;" onclick="clearInfoPopupAiInput()">Xóa</button>
+              <button type="button" id="btnInfoPopupAiRun" class="btn-ai-analyze" onclick="runInfoPopupAiCommand()">
+                <i data-lucide="sparkles"></i>
+                <span id="btnInfoPopupAiRunLabel">Thực hiện</span>
+              </button>
+            </div>
+          </div>
+          <div id="infoPopupAiFeedback" class="ai-result-summary d-none"></div>
         </div>
 
         <label class="form-label small fw-bold text-secondary mb-1.5">Nội dung tin nhắn gửi Zalo:</label>
@@ -2363,6 +3348,38 @@
         <form id="jobForm" autocomplete="off">
           <input type="hidden" name="rowNumber" id="formRowNumber" autocomplete="off">
           <input type="hidden" name="chiTiet" id="formChiTiet" autocomplete="off">
+
+          <!-- Khung Nhập / Sửa nhanh bằng AI -->
+          <div id="aiQuickFillBox" class="ai-quick-box">
+            <div class="ai-quick-header">
+              <div class="ai-quick-title-wrap">
+                <span class="ai-quick-title">
+                  <i data-lucide="sparkles"></i>
+                  <span id="aiQuickTitle">Nhập nhanh bằng AI</span>
+                </span>
+                <span id="aiEngineBadge" class="ai-engine-badge">AI</span>
+              </div>
+              <button type="button" id="btnAiConfigTrigger" class="ai-config-trigger d-none" onclick="openAiConfigModal()" title="Cấu hình AI (Chỉ Admin)">
+                <i data-lucide="settings-2"></i>
+                <span>Cài đặt AI</span>
+              </button>
+            </div>
+            <textarea id="aiQuickInput" class="form-control ai-quick-textarea" rows="2" placeholder="Dán tin nhắn khách gửi... VD: chụp phóng sự Trang sáng 20/2 tại đoàn tùng thanh miện" onkeydown="handleAiQuickKeydown(event)" autocomplete="off"></textarea>
+            <div class="ai-quick-actions">
+              <div class="d-flex align-items-center gap-2">
+                <span class="ai-quick-hint d-none d-sm-inline">Ctrl + Enter để chạy nhanh</span>
+                <button type="button" id="btnAiUndo" class="btn btn-outline-secondary btn-sm py-0 px-2 d-none" style="font-size: 11px; border-radius: 7px;" onclick="undoAiLastFill()" title="Khôi phục lại dữ liệu trước khi AI điền/sửa">↺ Hoàn tác</button>
+              </div>
+              <div class="d-flex align-items-center gap-1.5 ms-auto">
+                <button type="button" class="btn btn-light border btn-sm py-1 px-2" style="font-size: 11.5px; border-radius: 8px;" onclick="clearAiQuickInput()">Xóa</button>
+                <button type="button" id="btnAiAnalyze" class="btn-ai-analyze" onclick="runAiJobAssistant()">
+                  <i data-lucide="sparkles"></i>
+                  <span id="btnAiAnalyzeLabel">Phân tích &amp; Điền</span>
+                </button>
+              </div>
+            </div>
+            <div id="aiQuickFeedback" class="ai-result-summary d-none"></div>
+          </div>
           
           <div class="row g-2.5 mb-2.5">
             <div class="col-12 d-none mb-2" id="adminOwnerCodeGroup">
@@ -2386,7 +3403,7 @@
           <div class="row g-2.5 mb-2.5">
             <div class="col-6">
               <label class="form-label">Công việc</label>
-              <input type="text" class="form-control" name="congViec" id="formCongViec" list="listCongViec" placeholder="Nhập hoặc chọn công việc..." autocomplete="off" oninput="if(this.value.length===1) this.value=capitalizeFirstLetter(this.value)" onblur="this.value=capitalizeFirstLetter(this.value)" required>
+              <input type="text" class="form-control" name="congViec" id="formCongViec" data-catalog-type="jobTypes" placeholder="Nhập hoặc chọn công việc..." autocomplete="off" oninput="if(this.value.length===1) this.value=capitalizeFirstLetter(this.value)" onblur="this.value=capitalizeFirstLetter(this.value)" required>
               <datalist id="listCongViec"></datalist>
             </div>
             <div class="col-6">
@@ -2402,12 +3419,12 @@
           <div class="row g-2.5 mb-2.5">
             <div class="col-6">
               <label class="form-label">Khách hàng</label>
-              <input type="text" class="form-control" name="khachHang" id="formKhachHang" list="listKhachHang" placeholder="Nhập hoặc chọn khách hàng..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)" required>
+              <input type="text" class="form-control" name="khachHang" id="formKhachHang" data-catalog-type="customerList" placeholder="Nhập hoặc chọn khách hàng..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)" required>
               <datalist id="listKhachHang"></datalist>
             </div>
             <div class="col-6">
               <label class="form-label">Người thực hiện</label>
-              <input type="text" class="form-control" name="nguoiThucHien" id="formNguoiThucHien" list="listNguoiThucHien" placeholder="Nhập hoặc chọn nhân sự..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)" required>
+              <input type="text" class="form-control" name="nguoiThucHien" id="formNguoiThucHien" data-catalog-type="executorList" placeholder="Nhập hoặc chọn nhân sự..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)">
               <datalist id="listNguoiThucHien"></datalist>
             </div>
           </div>
@@ -2415,12 +3432,12 @@
           <div class="row g-2.5 mb-2.5">
             <div class="col-4">
               <label class="form-label">Thời gian</label>
-              <input type="text" class="form-control" id="formThoiGian" autocomplete="off">
+              <input type="text" class="form-control" name="thoiGian" id="formThoiGian" autocomplete="off">
             </div>
             <div class="col-8">
               <label class="form-label">Địa chỉ</label>
               <div class="input-group">
-                <input type="text" class="form-control" id="formDiaChi" autocomplete="off">
+                <input type="text" class="form-control" name="diaChi" id="formDiaChi" autocomplete="off">
                 <button class="btn btn-outline-secondary" type="button" onclick="generateMapLinkFromDetail(this)" title="Tạo link Google Maps từ địa chỉ">Tạo map</button>
               </div>
             </div>
@@ -2585,7 +3602,7 @@
         <div class="statement-filter-card mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
           <div class="d-flex align-items-center gap-2">
             <label class="form-label small fw-bold text-secondary mb-0">📅 Kỳ báo cáo:</label>
-            <select id="reportMonthSelect" class="form-select form-select-sm fw-semibold text-primary shadow-sm" style="width: 180px;" onchange="updateFinancialReport()">
+            <select id="reportMonthSelect" class="form-select form-select-sm fw-semibold shadow-sm" style="width: 185px;" onchange="updateFinancialReport()">
               <option value="">Tất cả các tháng</option>
             </select>
           </div>
@@ -2762,6 +3779,47 @@
       <div class="modal-footer justify-content-end gap-2">
         <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Hủy</button>
         <button type="button" class="btn btn-brand-primary btn-sm px-3" id="btnSaveSelfAccount" onclick="submitSelfAccountChange()">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cấu hình Gemini AI -->
+<div class="modal fade" id="aiConfigModal" tabindex="-1" style="z-index: 100002;">
+  <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 420px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Cấu hình trợ lý AI</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-light border py-2 px-2.5 small mb-3" style="border-radius: 10px; font-size: 12px; color: #475569;">
+          Mặc định hệ thống chạy <strong>AI Nội bộ</strong> (miễn phí, không cần Key). Nhập <strong>Gemini API Key</strong> miễn phí từ <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="fw-semibold text-danger text-decoration-underline">Google AI Studio</a> để AI hiểu tin nhắn dài, phức tạp và yêu cầu sửa đổi thông minh hơn.
+        </div>
+        <div class="mb-2.5">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label small fw-bold text-secondary mb-0">Gemini API Key</label>
+            <a href="javascript:void(0)" class="small text-decoration-none text-secondary" id="toggleAiKeyVisibilityLink" onclick="toggleAiKeyVisibility()">👁️ Hiện key</a>
+          </div>
+          <input type="password" id="aiGeminiKeyInput" class="form-control" placeholder="AIzaSy..." autocomplete="off">
+        </div>
+        <div class="mb-2.5">
+          <label class="form-label small fw-bold text-secondary mb-1">Model Gemini</label>
+          <select id="aiGeminiModelSelect" class="form-select">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Khuyên dùng · Nhanh &amp; Mới nhất)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash (Thông minh &amp; Chính xác)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Dự phòng)</option>
+            <option value="auto">Tự động chọn model Gemini khả dụng</option>
+          </select>
+        </div>
+        <div id="aiConfigTestResult" class="small d-none mt-2 p-2 rounded-3"></div>
+      </div>
+      <div class="modal-footer justify-content-between gap-2">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-2.5" onclick="clearAiGeminiConfig()">Dùng AI nội bộ</button>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-light border btn-sm px-2.5" id="btnTestAiKey" onclick="testAiGeminiConnection()">Kiểm tra</button>
+          <button type="button" class="btn btn-brand-primary btn-sm px-3" onclick="saveAiGeminiConfig()">Lưu cấu hình</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3037,12 +4095,15 @@
       }
 
       const numericId = Number(item.rowNumber) || (idx + 2);
+      const timeAddr = getJobTimeAndAddress(item);
       list.push({
         firebaseKey: key,
         rowNumber: numericId,
         thu: item.thu || computeVietnameseWeekday(ngayStr),
         ngay: ngayStr,
         congViec: congViecStr,
+        thoiGian: timeAddr.thoiGian,
+        diaChi: timeAddr.diaChi,
         chiTiet: stripNoteTag(item.chiTiet || ""),
         mapLink: String(item.mapLink || "").trim(),
         ghiChu: String(item.ghiChu || "").trim() || getJobNote(item),
@@ -3617,7 +4678,13 @@
         const khachHangFormatted = capitalizeAllWords(form.khachHang);
         const nguoiThucHien = capitalizeAllWords(form.nguoiThucHien || "");
         const tinhTrang = String(form.tinhTrang || "Chờ").trim();
-        const chiTietClean = stripNoteTag(form.chiTiet || "").replace(/\[MAP:[^\]]*\]/g, "").trim();
+        const fallbackParsed = splitJobDetail(form.chiTiet || "");
+        const thoiGianClean = String(
+          form.thoiGian !== undefined ? form.thoiGian : fallbackParsed.thoiGian
+        ).trim();
+        const diaChiClean = String(
+          form.diaChi !== undefined ? form.diaChi : fallbackParsed.diaChi
+        ).trim();
         const mapLinkClean = String(form.mapLink || "").trim();
         const ghiChuClean = String(form.ghiChu || "").trim();
 
@@ -3641,7 +4708,8 @@
           thu: thu,
           ngay: formattedDate,
           congViec: congViecFormatted,
-          chiTiet: chiTietClean,
+          thoiGian: thoiGianClean,
+          diaChi: diaChiClean,
           mapLink: mapLinkClean,
           ghiChu: ghiChuClean,
           khachHang: khachHangFormatted,
@@ -3819,6 +4887,7 @@
   let manageCatalogsModalInstance;
   let reportModalInstance;
   let jobInfoPopupModalInstance;
+  let aiConfigModalInstance;
   let customDialogModalInstance;
   let toastTimeout;
 
@@ -4259,6 +5328,18 @@
     const s = stripNoteTag(chiTietStr);
     if (!s) return { thoiGian: "", diaChi: "" };
 
+    // Nhận diện khoảng thời gian dạng "7h - 11h" hoặc "7h30 - 11h30" đứng đầu
+    const leadingRangeMatch = s.match(/^((?:từ\s+)?\d{1,2}\s*[hH:]\s*\d{0,2}\s*(?:[-–~]|đến|tới)\s*\d{1,2}\s*[hH:]\s*\d{0,2}(?:\s*(?:sáng|chiều|tối|trưa))?)(?:\s*(?:\||[-–])\s*|\s+(?:ở|tại)\s+|\s+)?(.*)$/i);
+    if (leadingRangeMatch) {
+      const cleanRange = leadingRangeMatch[1]
+        .replace(/^từ\s+/i, '')
+        .replace(/\s*(?:[-–~]|đến|tới)\s*/i, ' - ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const restAddr = (leadingRangeMatch[2] || '').replace(/^[\s\-–|]+/, '').trim();
+      return { thoiGian: cleanRange, diaChi: restAddr };
+    }
+
     if (s.includes(" | ")) {
       const idx = s.indexOf(" | ");
       return { thoiGian: s.slice(0, idx).trim(), diaChi: s.slice(idx + 3).trim() };
@@ -4294,6 +5375,20 @@
     return d;
   }
 
+  function getJobTimeAndAddress(j) {
+    if (!j || typeof j !== 'object') return { thoiGian: "", diaChi: "" };
+    const hasSeparateFields =
+      Object.prototype.hasOwnProperty.call(j, 'thoiGian') ||
+      Object.prototype.hasOwnProperty.call(j, 'diaChi');
+    if (hasSeparateFields) {
+      return {
+        thoiGian: String(j.thoiGian || "").trim(),
+        diaChi: String(j.diaChi || "").trim()
+      };
+    }
+    return splitJobDetail(j.chiTiet);
+  }
+
   function parseDateTimestamp(ddmmyyyy) {
     if (!ddmmyyyy || !ddmmyyyy.includes('/')) return 0;
     const p = ddmmyyyy.split('/');
@@ -4301,9 +5396,11 @@
     return new Date(Number(p[2]), Number(p[1]) - 1, Number(p[0])).getTime();
   }
 
-  function parseTimeMinutes(chiTietStr) {
-    const parsed = splitJobDetail(chiTietStr);
-    const t = String(parsed.thoiGian || "").trim().toLowerCase();
+  function parseTimeMinutes(timeOrDetail) {
+    const rawTime = (timeOrDetail && typeof timeOrDetail === 'object')
+      ? getJobTimeAndAddress(timeOrDetail).thoiGian
+      : String(timeOrDetail || "");
+    const t = rawTime.trim().toLowerCase();
     if (!t) return 9999;
 
     const match = t.match(/(\d{1,2})\s*(?:[hH:]\s*(\d{1,2})?)?/);
@@ -4334,13 +5431,13 @@
   function compareJobsChronologically(a, b) {
     const dDiff = parseDateTimestamp(a.ngay) - parseDateTimestamp(b.ngay);
     if (dDiff !== 0) return dDiff;
-    const tDiff = parseTimeMinutes(a.chiTiet) - parseTimeMinutes(b.chiTiet);
+    const tDiff = parseTimeMinutes(a) - parseTimeMinutes(b);
     if (tDiff !== 0) return tDiff;
     return (a.rowNumber || 0) - (b.rowNumber || 0);
   }
 
   function buildZaloJobText(j, mapLinkToUse, noteOverride = null) {
-    const parsed = splitJobDetail(j.chiTiet);
+    const parsed = getJobTimeAndAddress(j);
     const ngayFull = j.thu ? `${j.thu}, ${j.ngay}` : j.ngay;
     const congViecStr = j.congViec || 'Chưa cập nhật';
     const execName = (j.nguoiThucHien || '').trim();
@@ -4382,7 +5479,7 @@
     const j = allJobs.find(item => item.rowNumber === rowNumber);
     if (!j) return;
 
-    const parsed = splitJobDetail(j.chiTiet);
+    const parsed = getJobTimeAndAddress(j);
     const ngayFull = j.thu ? `${j.thu}, ${j.ngay}` : j.ngay;
     const congViecStr = j.congViec || 'Chưa cập nhật';
     const thoiGianStr = parsed.thoiGian || 'Chưa cập nhật';
@@ -4420,7 +5517,260 @@
     document.getElementById('infoPopupDiaChi').innerHTML = addrHtml;
     document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink);
 
+    infoPopupCurrentRowNumber = rowNumber;
+    resetInfoPopupAiBox();
+    if (window.lucide) lucide.createIcons();
     jobInfoPopupModalInstance.show();
+  }
+
+  let infoPopupCurrentRowNumber = null;
+  let infoPopupAiUndoSnapshot = null;
+
+  function resetInfoPopupAiBox() {
+    infoPopupAiUndoSnapshot = null;
+    const inp = document.getElementById('infoPopupAiInput');
+    const fb = document.getElementById('infoPopupAiFeedback');
+    const undoBtn = document.getElementById('btnInfoPopupAiUndo');
+    if (inp) inp.value = '';
+    if (fb) {
+      fb.classList.add('d-none');
+      fb.classList.remove('is-error');
+      fb.textContent = '';
+    }
+    if (undoBtn) undoBtn.classList.add('d-none');
+  }
+
+  function clearInfoPopupAiInput() {
+    const inp = document.getElementById('infoPopupAiInput');
+    const fb = document.getElementById('infoPopupAiFeedback');
+    if (inp) {
+      inp.value = '';
+      inp.focus();
+    }
+    if (fb) {
+      fb.classList.add('d-none');
+      fb.classList.remove('is-error');
+      fb.textContent = '';
+    }
+  }
+
+  function handleInfoPopupAiKeydown(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runInfoPopupAiCommand();
+    }
+  }
+
+  function refreshOpenJobInfoPopupFields(rowNumber) {
+    const j = allJobs.find(item => item.rowNumber === rowNumber);
+    if (!j) return;
+    const parsed = getJobTimeAndAddress(j);
+    const ngayFull = j.thu ? `${j.thu}, ${j.ngay}` : j.ngay;
+    const savedMapLink = (j.mapLink || '').trim();
+    document.getElementById('infoPopupNgay').innerText = ngayFull;
+    document.getElementById('infoPopupCongViec').innerText = j.congViec || 'Chưa cập nhật';
+    document.getElementById('infoPopupThoiGian').innerText = parsed.thoiGian || 'Chưa cập nhật';
+    document.getElementById('infoPopupKhachHang').innerText = j.khachHang || 'Chưa cập nhật';
+    document.getElementById('infoPopupNguoiThucHien').innerText = j.nguoiThucHien || 'Chưa phân công';
+    const noteInp = document.getElementById('infoPopupGhiChuInput');
+    if (noteInp) noteInp.value = getJobNote(j);
+    let addrHtml = `<span>${parsed.diaChi || 'Chưa cập nhật'}</span>`;
+    if (savedMapLink) {
+      addrHtml += `<div class="mt-1.5"><a href="${savedMapLink}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold text-decoration-none" style="font-size: 10px; border-radius: 7px;">📍 Mở Bản Đồ</a></div>`;
+    }
+    document.getElementById('infoPopupDiaChi').innerHTML = addrHtml;
+    document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink);
+  }
+
+  async function runInfoPopupAiCommand() {
+    const rowNumber = infoPopupCurrentRowNumber;
+    const j = allJobs.find(item => item.rowNumber === rowNumber);
+    if (!j) return;
+
+    const inp = document.getElementById('infoPopupAiInput');
+    const btn = document.getElementById('btnInfoPopupAiRun');
+    const btnLabel = document.getElementById('btnInfoPopupAiRunLabel');
+    const fb = document.getElementById('infoPopupAiFeedback');
+    const undoBtn = document.getElementById('btnInfoPopupAiUndo');
+
+    const rawCmd = (inp?.value || '').trim();
+    if (!rawCmd) {
+      showToast('Vui lòng nhập lệnh để AI thực hiện', true);
+      if (inp) inp.focus();
+      return;
+    }
+
+    const parsedOld = getJobTimeAndAddress(j);
+    const oldGiaTri = j.luuTruGiaTri || parseMoney(j.giaTri);
+    const oldDaCoc = j.luuTruDaCoc || parseMoney(j.daCoc);
+    const oldChiPhi = j.luuTruChiPhi || parseMoney(j.chiPhi);
+    const oldNote = getJobNote(j);
+
+    const prevFormData = {
+      rowNumber: j.rowNumber,
+      ngay: toInputDate(j.ngay),
+      congViec: j.congViec || '',
+      thoiGian: parsedOld.thoiGian,
+      diaChi: parsedOld.diaChi,
+      mapLink: (j.mapLink || '').trim(),
+      ghiChu: oldNote,
+      khachHang: j.khachHang || '',
+      nguoiThucHien: j.nguoiThucHien || '',
+      tinhTrang: j.tinhTrang || 'Chờ',
+      giaTri: formatMoneyForForm(oldGiaTri),
+      daCoc: formatMoneyForForm(oldDaCoc),
+      chiPhi: formatMoneyForForm(oldChiPhi),
+      maDangNhap: j.maDangNhap || currentUsername
+    };
+
+    if (btn) btn.disabled = true;
+    if (btnLabel) btnLabel.textContent = 'Đang xử lý...';
+    if (fb) {
+      fb.classList.add('d-none');
+      fb.classList.remove('is-error');
+    }
+
+    try {
+      let parsed = null;
+      if (getAiGeminiKey()) {
+        try {
+          parsed = await analyzeJobWithGemini(rawCmd, true, prevFormData);
+        } catch (err) {
+          console.warn('InfoPopup AI cloud fallback to local:', err);
+          parsed = analyzeJobLocally(rawCmd, true, prevFormData);
+        }
+      } else {
+        parsed = analyzeJobLocally(rawCmd, true, prevFormData);
+      }
+
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('Không phân tích được lệnh');
+      }
+
+      const nextData = Object.assign({}, prevFormData);
+      const changes = [];
+      const applyChange = (key, label, nextVal, isDate = false) => {
+        if (nextVal === null || nextVal === undefined) return;
+        const nextStr = String(nextVal);
+        const prevStr = String(prevFormData[key] || '');
+        if (nextStr === prevStr) return;
+        nextData[key] = nextStr;
+        const pDisp = isDate ? formatIsoDateVn(prevStr) : (prevStr || 'trống');
+        const nDisp = isDate ? formatIsoDateVn(nextStr) : (nextStr || 'trống');
+        changes.push(`${label} (${pDisp} → ${nDisp})`);
+      };
+
+      if (parsed.ngay && /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.ngay).trim())) {
+        applyChange('ngay', 'Ngày', String(parsed.ngay).trim(), true);
+      }
+      if (parsed.congViec !== null && parsed.congViec !== undefined && String(parsed.congViec).trim() !== '') {
+        applyChange('congViec', 'Công việc', capitalizeFirstLetter(parsed.congViec));
+      }
+      if (parsed.tinhTrang && FIXED_EDIT_STATUSES.includes(parsed.tinhTrang)) {
+        applyChange('tinhTrang', 'Tình trạng', parsed.tinhTrang);
+      }
+      if (parsed.khachHang !== null && parsed.khachHang !== undefined && String(parsed.khachHang).trim() !== '') {
+        applyChange('khachHang', 'Khách hàng', capitalizeAllWords(parsed.khachHang));
+      }
+      if (parsed.nguoiThucHien !== null && parsed.nguoiThucHien !== undefined && String(parsed.nguoiThucHien).trim() !== '') {
+        applyChange('nguoiThucHien', 'Người thực hiện', capitalizeAllWords(parsed.nguoiThucHien));
+      }
+      if (parsed.thoiGian !== null && parsed.thoiGian !== undefined) {
+        applyChange('thoiGian', 'Thời gian', String(parsed.thoiGian).trim());
+      }
+      if (parsed.diaChi !== null && parsed.diaChi !== undefined) {
+        applyChange('diaChi', 'Địa chỉ', String(parsed.diaChi).trim());
+      }
+      if (parsed.mapLink !== null && parsed.mapLink !== undefined) {
+        applyChange('mapLink', 'Link Maps', String(parsed.mapLink).trim());
+      }
+      if (parsed.ghiChu !== null && parsed.ghiChu !== undefined) {
+        applyChange('ghiChu', 'Ghi chú', String(parsed.ghiChu).trim());
+      }
+      if (parsed.giaTri !== null && parsed.giaTri !== undefined) {
+        applyChange('giaTri', 'Giá trị', formatMoneyForForm(parsed.giaTri));
+      }
+      if (parsed.daCoc !== null && parsed.daCoc !== undefined) {
+        applyChange('daCoc', 'Đã cọc', formatMoneyForForm(parsed.daCoc));
+      }
+      if (parsed.chiPhi !== null && parsed.chiPhi !== undefined) {
+        applyChange('chiPhi', 'Chi phí', formatMoneyForForm(parsed.chiPhi));
+      }
+
+      if (changes.length === 0) {
+        if (fb) {
+          fb.classList.remove('d-none');
+          fb.classList.add('is-error');
+          fb.textContent = 'Chưa nhận diện được thông tin cần cập nhật từ lệnh trên. Bạn hãy ghi rõ hơn (VD: đổi giờ, đổi ngày, đổi địa chỉ, cọc thêm...).';
+        }
+        return;
+      }
+
+      await new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            allJobs = res.jobs || [];
+            renderCalendar();
+            renderSelectedDayJobs();
+            renderMasterTable();
+            refreshOpenJobInfoPopupFields(rowNumber);
+            resolve();
+          })
+          .withFailureHandler(reject)
+          .saveJobData(nextData);
+      });
+
+      infoPopupAiUndoSnapshot = prevFormData;
+      if (undoBtn) undoBtn.classList.remove('d-none');
+      if (inp) inp.value = '';
+      if (fb) {
+        fb.classList.remove('d-none', 'is-error');
+        fb.textContent = `✓ Đã cập nhật (AI): ${changes.join(', ')}`;
+      }
+      showToast(`AI đã cập nhật ${changes.length} mục`);
+    } catch (err) {
+      if (fb) {
+        fb.classList.remove('d-none');
+        fb.classList.add('is-error');
+        fb.textContent = `Lỗi thực hiện lệnh AI: ${err.message}`;
+      }
+      showToast('Lỗi thực hiện lệnh AI: ' + err.message, true);
+    } finally {
+      if (btn) btn.disabled = false;
+      if (btnLabel) btnLabel.textContent = 'Thực hiện';
+    }
+  }
+
+  function undoInfoPopupAiLastRun() {
+    if (!infoPopupAiUndoSnapshot) return;
+    const snap = infoPopupAiUndoSnapshot;
+    const undoBtn = document.getElementById('btnInfoPopupAiUndo');
+    const fb = document.getElementById('infoPopupAiFeedback');
+    if (undoBtn) undoBtn.disabled = true;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        allJobs = res.jobs || [];
+        renderCalendar();
+        renderSelectedDayJobs();
+        renderMasterTable();
+        refreshOpenJobInfoPopupFields(snap.rowNumber);
+        infoPopupAiUndoSnapshot = null;
+        if (undoBtn) {
+          undoBtn.disabled = false;
+          undoBtn.classList.add('d-none');
+        }
+        if (fb) {
+          fb.classList.remove('d-none', 'is-error');
+          fb.textContent = '↺ Đã hoàn tác lại dữ liệu trước lệnh AI vừa chạy.';
+        }
+        showToast('Đã hoàn tác thay đổi của AI');
+      })
+      .withFailureHandler(function(err) {
+        if (undoBtn) undoBtn.disabled = false;
+        showToast('Lỗi hoàn tác: ' + err.message, true);
+      })
+      .saveJobData(snap);
   }
 
 
@@ -4438,21 +5788,18 @@
       if (!j) return;
 
       const newNote = textareaEl.value.trim();
-      const parsed = splitJobDetail(j.chiTiet);
-      let combinedDetail = combineJobDetail(parsed.thoiGian, parsed.diaChi);
-      if (newNote) {
-        combinedDetail += ` [NOTE:${newNote.replace(/\]/g, ')')}]`;
-      }
+      const parsed = getJobTimeAndAddress(j);
 
       const formData = {
         rowNumber: j.rowNumber,
         ngay: toInputDate(j.ngay),
         congViec: j.congViec || '',
-        chiTiet: combinedDetail,
+        thoiGian: parsed.thoiGian,
+        diaChi: parsed.diaChi,
         mapLink: j.mapLink || '',
         ghiChu: newNote,
         khachHang: j.khachHang || '',
-        nguoiThucHien: j.nguoiThucHien || 'Lê Tân',
+        nguoiThucHien: j.nguoiThucHien || '',
         tinhTrang: j.tinhTrang || 'Chờ',
         giaTri: j.luuTruGiaTri || parseMoney(j.giaTri),
         daCoc: j.luuTruDaCoc || parseMoney(j.daCoc),
@@ -4740,6 +6087,8 @@
         if (btnManageAuth) btnManageAuth.classList.toggle('d-none', !isAdminAccount);
         const btnExportBackup = document.getElementById('btnMenuExportBackup');
         if (btnExportBackup) btnExportBackup.classList.toggle('d-none', !isAdminAccount);
+        const btnAiCfg = document.getElementById('btnAiConfigTrigger');
+        if (btnAiCfg) btnAiCfg.classList.toggle('d-none', !isAdminAccount);
         const filterAuthSelect = document.getElementById('filterAuthCodeCalendar');
         if (filterAuthSelect) filterAuthSelect.classList.toggle('d-none', !isAdminAccount);
 
@@ -4957,7 +6306,7 @@
 
     let html = '';
     dayJobs.forEach(j => {
-      const parsed = splitJobDetail(j.chiTiet);
+      const parsed = getJobTimeAndAddress(j);
       const hasDiaChi = Boolean(parsed.diaChi && parsed.diaChi.trim() !== '');
       const hasMapLink = Boolean(j.mapLink && j.mapLink.trim() !== '');
 
@@ -5476,7 +6825,21 @@
     }
 
     if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const tableContainer = document.getElementById('masterTableContainer');
+      if (tableContainer && tableContainer.contains(targetEl)) {
+        const theadHeight = tableContainer.querySelector('thead')?.offsetHeight || 0;
+        const containerRect = tableContainer.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+        const relativeTop = targetRect.top - containerRect.top + tableContainer.scrollTop;
+        const visibleBodyHeight = Math.max(0, tableContainer.clientHeight - theadHeight);
+        const desiredScrollTop = Math.max(
+          0,
+          relativeTop - theadHeight - Math.max(0, (visibleBodyHeight - targetRect.height) / 2)
+        );
+        tableContainer.scrollTo({ top: desiredScrollTop, behavior: 'smooth' });
+      } else {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       if (fromUserToggle) {
         showToast('Đã cuộn tới hôm nay');
       }
@@ -5725,6 +7088,48 @@
   }
   let tableMonthInitialized = false;
 
+  function renderCustomMonthDropdown(sortedMonths, selectedMonth, currentMonthKey) {
+    const labelEl = document.getElementById('monthFilterDropdownLabel');
+    const menuEl = document.getElementById('monthFilterDropdownMenu');
+    if (labelEl) {
+      labelEl.textContent = selectedMonth ? `Tháng ${selectedMonth}` : 'Tất cả tháng';
+    }
+    if (!menuEl) return;
+
+    const allActive = !selectedMonth;
+    let html = `<button type="button" class="month-filter-option ${allActive ? 'is-active' : ''}" onclick="selectMonthFilterOption('')">
+      <span>Tất cả tháng</span>
+      <span class="month-option-meta">${allActive ? '<span class="month-check-mark">✓</span>' : ''}</span>
+    </button>`;
+
+    if (sortedMonths.length > 0) {
+      html += `<div class="my-1 border-top" style="border-color: #f1eff2 !important;"></div>`;
+    }
+
+    sortedMonths.forEach(m => {
+      const isAct = m === selectedMonth;
+      const isCur = m === currentMonthKey;
+      html += `<button type="button" class="month-filter-option ${isAct ? 'is-active' : ''}" onclick="selectMonthFilterOption('${escapeJsQuotes(m)}')">
+        <span>Tháng ${m}</span>
+        <span class="month-option-meta">
+          ${isCur ? '<span class="month-current-pill">Hiện tại</span>' : ''}
+          ${isAct ? '<span class="month-check-mark">✓</span>' : ''}
+        </span>
+      </button>`;
+    });
+
+    menuEl.innerHTML = html;
+  }
+
+  function selectMonthFilterOption(monthVal) {
+    const monthSelectEl = document.getElementById('filterMonthTable');
+    if (monthSelectEl) {
+      monthSelectEl.value = monthVal;
+    }
+    tableMonthInitialized = true;
+    renderMasterTable(false);
+  }
+
   function renderMasterTable() {
     const keyword = document.getElementById('searchTableInput').value.toLowerCase().trim();
     const monthSelectEl = document.getElementById('filterMonthTable');
@@ -5769,11 +7174,12 @@
       return (y1 * 12 + m1) - (y2 * 12 + m2);
     });
 
-    let monthOpts = `<option value="">📅 Tất cả tháng</option>`;
+    let monthOpts = `<option value="">Tất cả tháng</option>`;
     sortedMonths.forEach(m => {
       monthOpts += `<option value="${m}" ${m === selectedMonth ? 'selected' : ''}>Tháng ${m}</option>`;
     });
     monthSelectEl.innerHTML = monthOpts;
+    renderCustomMonthDropdown(sortedMonths, selectedMonth, currentMonthKey);
 
     const hasAnyFilter = Boolean(keyword || (selectedMonth !== currentMonthKey) || (userExplicitlySelectedAuthFilter && selectedAuthCodeFilter !== normalizeUsername(currentUsername)) || selectedJobType || selectedCust || selectedExecutor || selectedStatus || selectedCostStatus || missingTimeOrAddress);
     const clearBtn = document.getElementById('btnClearAllFilters');
@@ -5786,7 +7192,7 @@
       if (!j.congViec && !j.khachHang) return false;
       if (hideCompleted && j.tinhTrang === 'Xong') return false;
       if (missingTimeOrAddress) {
-        const parsed = splitJobDetail(j.chiTiet);
+        const parsed = getJobTimeAndAddress(j);
         const hasTime = Boolean(parsed.thoiGian && parsed.thoiGian.trim() !== '');
         const hasAddr = Boolean(parsed.diaChi && parsed.diaChi.trim() !== '');
         if (hasTime && hasAddr) return false;
@@ -5798,13 +7204,17 @@
         let p = j.ngay.split('/');
         if (p.length !== 3 || `${p[1].padStart(2, '0')}/${p[2]}` !== selectedMonth) return false;
       }
-      if (keyword &&
-          !String(j.khachHang || '').toLowerCase().includes(keyword) &&
-          !String(j.congViec || '').toLowerCase().includes(keyword) &&
-          !String(j.chiTiet || '').toLowerCase().includes(keyword) &&
-          !String(j.ngay || '').toLowerCase().includes(keyword) &&
-          !String(j.nguoiThucHien || '').toLowerCase().includes(keyword)) {
-        return false;
+      if (keyword) {
+        const parsedSearch = getJobTimeAndAddress(j);
+        if (!String(j.khachHang || '').toLowerCase().includes(keyword) &&
+            !String(j.congViec || '').toLowerCase().includes(keyword) &&
+            !String(parsedSearch.thoiGian || '').toLowerCase().includes(keyword) &&
+            !String(parsedSearch.diaChi || '').toLowerCase().includes(keyword) &&
+            !String(j.ghiChu || '').toLowerCase().includes(keyword) &&
+            !String(j.ngay || '').toLowerCase().includes(keyword) &&
+            !String(j.nguoiThucHien || '').toLowerCase().includes(keyword)) {
+          return false;
+        }
       }
       return true;
     });
@@ -5876,8 +7286,8 @@
     const visibleCols = tableColumns.filter(c => c.visible);
     let theadHtml = `<tr>`;
     visibleCols.forEach(col => {
-      let thAttr = `draggable="true" ondragstart="handleDragStart(event, '${col.id}')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, '${col.id}')" ondragend="handleDragEnd(event)"`;
-      if (col.id === 'checkbox') thAttr = `style="width: 40px;"`;
+      let thAttr = `data-col-id="${col.id}" draggable="true" ondragstart="handleDragStart(event, '${col.id}')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, '${col.id}')" ondragend="handleDragEnd(event)"`;
+      if (col.id === 'checkbox') thAttr = `data-col-id="checkbox" style="width: 40px;"`;
       if (col.width) thAttr += ` style="width: ${col.width};"`;
 
       if (col.id === 'congViec') {
@@ -6067,14 +7477,14 @@
           else if (col.id === 'thu') html += `<td class="text-center text-nowrap">${item.thu}</td>`;
           else if (col.id === 'ngay') html += `<td class="text-center text-nowrap">${item.dateStr}${todayBadge}</td>`;
           else if (col.id === 'congViec') html += `<td class="text-center">-</td>`;
-          else if (col.id === 'thoiGian') html += `<td class="text-center">-</td>`;
+          else if (col.id === 'thoiGian') html += `<td class="text-center col-time-cell">-</td>`;
           else if (col.id === 'diaChi') html += `<td class="text-center col-address-cell">-</td>`;
           else if (col.id === 'khachHang') html += `<td class="text-center">-</td>`;
           else if (col.id === 'nguoiThucHien') html += `<td class="text-center">-</td>`;
           else if (col.id === 'tinhTrang') html += `<td class="text-center">-</td>`;
-          else if (col.id === 'giaTri') html += `<td class="text-center">-</td>`;
-          else if (col.id === 'daCoc') html += `<td class="text-center">-</td>`;
-          else if (col.id === 'chiPhi') html += `<td class="text-center">-</td>`;
+          else if (col.id === 'giaTri') html += `<td class="text-center col-money-cell">-</td>`;
+          else if (col.id === 'daCoc') html += `<td class="text-center col-money-cell">-</td>`;
+          else if (col.id === 'chiPhi') html += `<td class="text-center col-money-cell">-</td>`;
           else if (col.id === 'ttChiPhi') html += `<td class="text-center">-</td>`;
           else if (col.id === 'maDangNhap') html += `<td class="text-center">-</td>`;
         });
@@ -6097,7 +7507,7 @@
 
         let rowClassAttr = isToday ? 'today-row' : '';
 
-        const parsedDetail = splitJobDetail(j.chiTiet);
+        const parsedDetail = getJobTimeAndAddress(j);
         let thoiGianDisplay = parsedDetail.thoiGian || '-';
         let diaChiDisplay = parsedDetail.diaChi || '-';
         if (j.mapLink && j.mapLink.trim() !== '') {
@@ -6158,7 +7568,7 @@
           } else if (col.id === 'congViec') {
             html += `<td class="text-center"><span class="job-badge" onclick="openJobInfoPopup(${j.rowNumber})" title="Bấm để xem chi tiết & thao tác">${j.congViec}</span></td>`;
           } else if (col.id === 'thoiGian') {
-            html += `<td class="text-center fw-semibold text-dark">${thoiGianDisplay}</td>`;
+            html += `<td class="text-center text-nowrap col-time-cell fw-semibold text-dark">${thoiGianDisplay}</td>`;
           } else if (col.id === 'diaChi') {
             html += `<td class="text-center text-secondary col-address-cell">${diaChiDisplay}</td>`;
           } else if (col.id === 'khachHang') {
@@ -6168,11 +7578,11 @@
           } else if (col.id === 'tinhTrang') {
             html += `<td class="text-center">${statusHtml}</td>`;
           } else if (col.id === 'giaTri') {
-            html += `<td class="text-center text-nowrap cell-money-primary">${gVal.toLocaleString('vi-VN')} đ</td>`;
+            html += `<td class="text-center text-nowrap col-money-cell cell-money-primary">${gVal.toLocaleString('vi-VN')} đ</td>`;
           } else if (col.id === 'daCoc') {
-            html += `<td class="text-center text-nowrap cell-money-secondary">${cCoc.toLocaleString('vi-VN')} đ</td>`;
+            html += `<td class="text-center text-nowrap col-money-cell cell-money-secondary">${cCoc.toLocaleString('vi-VN')} đ</td>`;
           } else if (col.id === 'chiPhi') {
-            html += `<td class="text-center text-nowrap cell-money-secondary">${cVal.toLocaleString('vi-VN')} đ</td>`;
+            html += `<td class="text-center text-nowrap col-money-cell cell-money-secondary">${cVal.toLocaleString('vi-VN')} đ</td>`;
           } else if (col.id === 'ttChiPhi') {
             const currentCostStatus = normalizeCostStatusLabel(j.ttChiPhi);
             const costPillClass = currentCostStatus === 'Đã thanh toán' ? 'status-pill-paid' : 'status-pill-unpaid';
@@ -6244,7 +7654,7 @@
           let gVal = j.luuTruGiaTri || parseMoney(j.giaTri);
           let cCoc = j.luuTruDaCoc || parseMoney(j.daCoc);
           let cVal = j.luuTruChiPhi || parseMoney(j.chiPhi);
-          const parsedDetail = splitJobDetail(j.chiTiet);
+          const parsedDetail = getJobTimeAndAddress(j);
           const thoiGianDisplay = parsedDetail.thoiGian || 'Chưa có giờ';
           const diaChiText = parsedDetail.diaChi || 'Chưa có địa chỉ';
           const mapBtnHtml = (j.mapLink && j.mapLink.trim() !== '')
@@ -6443,7 +7853,7 @@
         <div class="row g-2 mb-2">
           <div class="col-6">
             <label class="form-label">Công việc</label>
-            <input type="text" class="form-control extra-job-congviec" list="listCongViec" value="${escapeHtmlAttr(defaultJobType)}" placeholder="Nhập hoặc chọn..." autocomplete="off" oninput="if(this.value.length===1) this.value=capitalizeFirstLetter(this.value)" onblur="this.value=capitalizeFirstLetter(this.value)">
+            <input type="text" class="form-control extra-job-congviec" data-catalog-type="jobTypes" value="${escapeHtmlAttr(defaultJobType)}" placeholder="Nhập hoặc chọn..." autocomplete="off" oninput="if(this.value.length===1) this.value=capitalizeFirstLetter(this.value)" onblur="this.value=capitalizeFirstLetter(this.value)">
           </div>
           <div class="col-6">
             <label class="form-label">Tình trạng</label>
@@ -6454,11 +7864,11 @@
         <div class="row g-2 mb-2">
           <div class="col-6">
             <label class="form-label">Khách hàng</label>
-            <input type="text" class="form-control extra-job-khachhang" list="listKhachHang" value="${escapeHtmlAttr(defaultCustomer)}" placeholder="Nhập hoặc chọn..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)">
+            <input type="text" class="form-control extra-job-khachhang" data-catalog-type="customerList" value="${escapeHtmlAttr(defaultCustomer)}" placeholder="Nhập hoặc chọn..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)">
           </div>
           <div class="col-6">
             <label class="form-label">Người thực hiện</label>
-            <input type="text" class="form-control extra-job-nguoithuchien" list="listNguoiThucHien" value="${escapeHtmlAttr(defaultExecutor)}" placeholder="Nhập hoặc chọn..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)">
+            <input type="text" class="form-control extra-job-nguoithuchien" data-catalog-type="executorList" value="${escapeHtmlAttr(defaultExecutor)}" placeholder="Nhập hoặc chọn..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)">
           </div>
         </div>
 
@@ -6609,6 +8019,7 @@
     const delBtn = document.getElementById('btnDeleteInModal');
     if (delBtn) delBtn.classList.add('d-none');
     populateModalDropdowns("", "", "", "Chờ");
+    resetAiQuickBox(false);
     if (window.lucide) lucide.createIcons();
     jobModalInstance.show();
   }
@@ -6616,7 +8027,7 @@
   function openEditModal(rowNumber) {
     const j = allJobs.find(item => item.rowNumber === rowNumber);
     if (!j) return;
-    const parsedDetail = splitJobDetail(j.chiTiet);
+    const parsedDetail = getJobTimeAndAddress(j);
 
     document.getElementById('formRowNumber').value = j.rowNumber;
     resetExtraJobEntries();
@@ -6644,6 +8055,8 @@
     document.getElementById('modalTitle').innerText = `Sửa công việc ngày ${j.ngay}`;
     const delBtn = document.getElementById('btnDeleteInModal');
     if (delBtn) delBtn.classList.remove('d-none');
+    resetAiQuickBox(true);
+    if (window.lucide) lucide.createIcons();
     jobModalInstance.show();
   }
 
@@ -6651,16 +8064,15 @@
     const formEl = document.getElementById('jobForm');
     if (!formEl.checkValidity()) { formEl.reportValidity(); return; }
     
-    const thoiGianVal = document.getElementById('formThoiGian').value;
-    const diaChiVal = document.getElementById('formDiaChi').value;
+    const thoiGianVal = document.getElementById('formThoiGian').value.trim();
+    const diaChiVal = document.getElementById('formDiaChi').value.trim();
     const ghiChuVal = document.getElementById('formGhiChu').value.trim();
-    let combinedDetail = combineJobDetail(thoiGianVal, diaChiVal);
-    if (ghiChuVal) {
-      combinedDetail += ` [NOTE:${ghiChuVal.replace(/\]/g, ')')}]`;
-    }
-    document.getElementById('formChiTiet').value = combinedDetail;
+    document.getElementById('formChiTiet').value = '';
 
     const formData = Object.fromEntries(new FormData(formEl).entries());
+    formData.thoiGian = thoiGianVal;
+    formData.diaChi = diaChiVal;
+    formData.ghiChu = ghiChuVal;
     formData.congViec = capitalizeFirstLetter(formData.congViec || '');
     formData.khachHang = capitalizeAllWords(formData.khachHang || '');
     formData.nguoiThucHien = capitalizeAllWords(formData.nguoiThucHien || '');
@@ -6705,17 +8117,10 @@
           if (khachHangInp) khachHangInp.focus();
           return;
         }
-        if (!nthVal) {
-          showToast(`Vui lòng nhập Người thực hiện cho Công việc #${idxLabel}`, true);
-          if (nguoiThucHienInp) nguoiThucHienInp.focus();
-          return;
-        }
 
         const extraNote = (ghiChuInp?.value || '').trim();
-        let extraDetail = combineJobDetail(thoiGianInp?.value || '', diaChiInp?.value || '');
-        if (extraNote) {
-          extraDetail += ` [NOTE:${extraNote.replace(/\]/g, ')')}]`;
-        }
+        const extraThoiGian = (thoiGianInp?.value || '').trim();
+        const extraDiaChi = (diaChiInp?.value || '').trim();
 
         allJobsPayload.push({
           rowNumber: '',
@@ -6725,7 +8130,8 @@
           tinhTrang: (tinhTrangSel?.value || 'Chờ').trim(),
           khachHang: khVal,
           nguoiThucHien: nthVal,
-          chiTiet: extraDetail,
+          thoiGian: extraThoiGian,
+          diaChi: extraDiaChi,
           mapLink: (mapLinkInp?.value || '').trim(),
           ghiChu: extraNote,
           giaTri: giaTriInp?.value || '',
@@ -7031,8 +8437,8 @@
       totalValue += g;
       totalDeposit += c;
 
-      const parsed = splitJobDetail(j.chiTiet);
-      const cleanDetail = [parsed.thoiGian, parsed.diaChi].filter(Boolean).join(' - ');
+      const parsed = getJobTimeAndAddress(j);
+      const cleanDetail = [parsed.thoiGian, parsed.diaChi].filter(Boolean).join(' · ');
       const detailStr = (qrShowDetails && cleanDetail) ? ` (${cleanDetail})` : '';
 
       let lineStr = `${i + 1}. Ngày ${j.ngay}: ${j.congViec}${detailStr}`;
@@ -7097,8 +8503,8 @@
       let sal = j.luuTruChiPhi || parseMoney(j.chiPhi);
       totalSalary += sal;
 
-      const parsed = splitJobDetail(j.chiTiet);
-      const cleanDetail = [parsed.thoiGian, parsed.diaChi].filter(Boolean).join(' - ');
+      const parsed = getJobTimeAndAddress(j);
+      const cleanDetail = [parsed.thoiGian, parsed.diaChi].filter(Boolean).join(' · ');
       const detailStr = (qrShowDetails && cleanDetail) ? ` (${cleanDetail})` : '';
 
       let lineStr = `${i + 1}. Ngày ${j.ngay}: ${j.congViec || 'Công việc'}${detailStr}`;
@@ -7346,6 +8752,10 @@
     if (backdrop) backdrop.classList.remove('show');
     document.body.classList.remove('sidebar-mobile-open');
     if (button) button.setAttribute('aria-expanded', String(!mobileMode));
+    if (typeof applyTaskListView === 'function') {
+      isMobileCardView = mobileMode;
+      applyTaskListView();
+    }
   });
   function toggleShowInputPass(inputId, linkId) {
     const inp = document.getElementById(inputId);
@@ -8210,6 +9620,1372 @@
     }
   });
 
+  // =========================================================================
+  // TRỢ LÝ AI NHẬP / SỬA DỮ LIỆU CÔNG VIỆC (GEMINI API + AI NỘI BỘ TIẾNG VIỆT)
+  // =========================================================================
+  const AI_KEY_STORAGE = 'letan_ai_gemini_key';
+  const AI_MODEL_STORAGE = 'letan_ai_gemini_model';
+  const DEFAULT_AI_MODEL = 'gemini-3.5-flash-lite';
+  const AI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'];
+  const AI_DEPRECATED_MODELS = new Set(['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-2.5-pro']);
+  let aiLastFormSnapshot = null;
+
+  function getAiGeminiKey() {
+    try { return (localStorage.getItem(AI_KEY_STORAGE) || '').trim(); } catch (e) { return ''; }
+  }
+
+  function getAiGeminiModel() {
+    try {
+      const saved = (localStorage.getItem(AI_MODEL_STORAGE) || '').trim();
+      if (!saved || AI_DEPRECATED_MODELS.has(saved)) {
+        return DEFAULT_AI_MODEL;
+      }
+      return saved;
+    } catch (e) {
+      return DEFAULT_AI_MODEL;
+    }
+  }
+
+  function isModelUnavailableError(status, message) {
+    const msg = String(message || '').toLowerCase();
+    return status === 404 ||
+      msg.includes('no longer available') ||
+      msg.includes('not found') ||
+      msg.includes('not supported for generatecontent') ||
+      msg.includes('deprecated');
+  }
+
+  async function discoverAvailableGeminiModels(apiKey) {
+    try {
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (!resp.ok) return [];
+      const data = await resp.json();
+      const models = (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(name => /^gemini-/i.test(name) && !/embedding|imagen|veo|tts|audio|robotics/i.test(name));
+      // Ưu tiên các bản flash-lite / flash mới nhất
+      models.sort((a, b) => {
+        const score = (n) => {
+          let s = 0;
+          if (n.includes('3.5')) s += 40;
+          else if (n.includes('3.0') || n.includes('3-')) s += 30;
+          else if (n.includes('2.5')) s += 20;
+          if (n.includes('flash-lite')) s += 15;
+          else if (n.includes('flash')) s += 10;
+          if (n.includes('preview') || n.includes('exp')) s -= 3;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+      return models;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  async function callGeminiGenerateWithFallback(apiKey, preferredModel, payloadBody) {
+    const tried = new Set();
+    const queue = [];
+    if (preferredModel && preferredModel !== 'auto') queue.push(preferredModel);
+    AI_FALLBACK_MODELS.forEach(m => { if (!queue.includes(m)) queue.push(m); });
+
+    let lastError = null;
+    let discovered = false;
+
+    while (queue.length > 0) {
+      const model = queue.shift();
+      if (!model || tried.has(model)) continue;
+      tried.add(model);
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payloadBody)
+      });
+
+      if (resp.ok) {
+        const data = await resp.json();
+        // Nếu phải fallback sang model khác và model mới chạy ngon, tự lưu lại luôn
+        if (preferredModel !== 'auto' && model !== preferredModel) {
+          try { localStorage.setItem(AI_MODEL_STORAGE, model); } catch (e) {}
+          updateAiEngineBadge();
+    initCatalogSuggestDropdown();
+        }
+        return { data, modelUsed: model };
+      }
+
+      const errBody = await resp.json().catch(() => ({}));
+      const errMsg = errBody?.error?.message || `Gemini API lỗi HTTP ${resp.status}`;
+      lastError = new Error(errMsg);
+
+      if (isModelUnavailableError(resp.status, errMsg)) {
+        if (!discovered && queue.length === 0) {
+          discovered = true;
+          const liveModels = await discoverAvailableGeminiModels(apiKey);
+          liveModels.forEach(m => { if (!tried.has(m)) queue.push(m); });
+        }
+        continue;
+      }
+      // Lỗi khác (sai API key, hết quota 429, mạng...) thì dừng luôn
+      throw lastError;
+    }
+
+    throw lastError || new Error('Không tìm thấy model Gemini khả dụng cho API Key này');
+  }
+
+  function updateAiEngineBadge() {
+    const badge = document.getElementById('aiEngineBadge');
+    if (badge) {
+      badge.textContent = 'AI';
+      badge.classList.add('is-gemini');
+      badge.title = 'Trợ lý AI tự động phân tích & điền thông tin';
+    }
+    const cfgBtn = document.getElementById('btnAiConfigTrigger');
+    if (cfgBtn) {
+      cfgBtn.classList.toggle('d-none', !isAdminAccount);
+    }
+  }
+
+  function resetAiQuickBox(isEditMode) {
+    const box = document.getElementById('aiQuickFillBox');
+    const titleEl = document.getElementById('aiQuickTitle');
+    const inputEl = document.getElementById('aiQuickInput');
+    const btnLabelEl = document.getElementById('btnAiAnalyzeLabel');
+    const feedbackEl = document.getElementById('aiQuickFeedback');
+    const undoBtn = document.getElementById('btnAiUndo');
+
+    aiLastFormSnapshot = null;
+    if (undoBtn) undoBtn.classList.add('d-none');
+    if (feedbackEl) {
+      feedbackEl.classList.add('d-none');
+      feedbackEl.classList.remove('is-error');
+      feedbackEl.innerHTML = '';
+    }
+    if (inputEl) inputEl.value = '';
+
+    if (box) box.classList.toggle('is-edit-mode', !!isEditMode);
+    if (titleEl) {
+      titleEl.textContent = isEditMode ? 'Sửa nhanh bằng AI' : 'Nhập nhanh bằng AI';
+    }
+    if (btnLabelEl) {
+      btnLabelEl.textContent = isEditMode ? 'Phân tích & Sửa' : 'Phân tích & Điền';
+    }
+    if (inputEl) {
+      inputEl.placeholder = isEditMode
+        ? 'Dán tin nhắn khách báo thay đổi... VD: đổi sang chiều 21/2, chuyển về TP Hải Dương, cọc thêm 500k'
+        : 'Dán tin nhắn khách gửi... VD: chụp phóng sự Trang sáng 20/2 tại đoàn tùng thanh miện';
+    }
+    updateAiEngineBadge();
+    initCatalogSuggestDropdown();
+  }
+
+  function clearAiQuickInput() {
+    const inputEl = document.getElementById('aiQuickInput');
+    const feedbackEl = document.getElementById('aiQuickFeedback');
+    if (inputEl) {
+      inputEl.value = '';
+      inputEl.focus();
+    }
+    if (feedbackEl) {
+      feedbackEl.classList.add('d-none');
+      feedbackEl.classList.remove('is-error');
+      feedbackEl.innerHTML = '';
+    }
+  }
+
+  function handleAiQuickKeydown(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runAiJobAssistant();
+    }
+  }
+
+  function openAiConfigModal() {
+    if (!isAdminAccount) return;
+    const keyInp = document.getElementById('aiGeminiKeyInput');
+    const modelSel = document.getElementById('aiGeminiModelSelect');
+    const resEl = document.getElementById('aiConfigTestResult');
+    if (keyInp) {
+      keyInp.value = getAiGeminiKey();
+      keyInp.type = 'password';
+    }
+    const toggleLink = document.getElementById('toggleAiKeyVisibilityLink');
+    if (toggleLink) toggleLink.textContent = '👁️ Hiện key';
+    if (modelSel) modelSel.value = getAiGeminiModel();
+    if (resEl) {
+      resEl.classList.add('d-none');
+      resEl.textContent = '';
+    }
+    if (aiConfigModalInstance) aiConfigModalInstance.show();
+  }
+
+  function toggleAiKeyVisibility() {
+    const keyInp = document.getElementById('aiGeminiKeyInput');
+    const toggleLink = document.getElementById('toggleAiKeyVisibilityLink');
+    if (!keyInp) return;
+    const isPass = keyInp.type === 'password';
+    keyInp.type = isPass ? 'text' : 'password';
+    if (toggleLink) toggleLink.textContent = isPass ? '🙈 Ẩn key' : '👁️ Hiện key';
+  }
+
+  function saveAiGeminiConfig() {
+    const key = (document.getElementById('aiGeminiKeyInput')?.value || '').trim();
+    const model = (document.getElementById('aiGeminiModelSelect')?.value || DEFAULT_AI_MODEL).trim();
+    try {
+      if (key) localStorage.setItem(AI_KEY_STORAGE, key);
+      else localStorage.removeItem(AI_KEY_STORAGE);
+      localStorage.setItem(AI_MODEL_STORAGE, model);
+    } catch (e) {}
+    updateAiEngineBadge();
+    initCatalogSuggestDropdown();
+    if (aiConfigModalInstance) aiConfigModalInstance.hide();
+    showToast(key ? `Đã lưu cấu hình Gemini AI (${model})` : 'Đã chuyển sang chế độ AI Nội bộ');
+  }
+
+  function clearAiGeminiConfig() {
+    try {
+      localStorage.removeItem(AI_KEY_STORAGE);
+    } catch (e) {}
+    const keyInp = document.getElementById('aiGeminiKeyInput');
+    if (keyInp) keyInp.value = '';
+    updateAiEngineBadge();
+    initCatalogSuggestDropdown();
+    if (aiConfigModalInstance) aiConfigModalInstance.hide();
+    showToast('Đã chuyển sang AI Nội bộ (không cần API Key)');
+  }
+
+  async function testAiGeminiConnection() {
+    const key = (document.getElementById('aiGeminiKeyInput')?.value || '').trim();
+    const model = (document.getElementById('aiGeminiModelSelect')?.value || DEFAULT_AI_MODEL).trim();
+    const resEl = document.getElementById('aiConfigTestResult');
+    const btn = document.getElementById('btnTestAiKey');
+    if (!key) {
+      if (resEl) {
+        resEl.className = 'small mt-2 p-2 rounded-3 bg-warning-subtle text-warning-emphasis border';
+        resEl.textContent = 'Vui lòng dán Gemini API Key trước khi kiểm tra.';
+      }
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang thử...'; }
+    try {
+      const { modelUsed } = await callGeminiGenerateWithFallback(key, model, {
+        contents: [{ role: 'user', parts: [{ text: 'Trả về JSON {"ok":true}' }] }],
+        generationConfig: { temperature: 0, responseMimeType: 'application/json' }
+      });
+      const modelSel = document.getElementById('aiGeminiModelSelect');
+      if (modelSel && model !== 'auto' && modelUsed !== model) {
+        if (!Array.from(modelSel.options).some(o => o.value === modelUsed)) {
+          const opt = document.createElement('option');
+          opt.value = modelUsed;
+          opt.textContent = `${modelUsed} (Tự động tìm thấy)`;
+          modelSel.appendChild(opt);
+        }
+        modelSel.value = modelUsed;
+      }
+      if (resEl) {
+        resEl.className = 'small mt-2 p-2 rounded-3 bg-success-subtle text-success-emphasis border border-success-subtle';
+        resEl.textContent = `✓ Kết nối thành công với ${modelUsed}! Bấm "Lưu cấu hình" để sử dụng.`;
+      }
+    } catch (err) {
+      if (resEl) {
+        resEl.className = 'small mt-2 p-2 rounded-3 bg-danger-subtle text-danger-emphasis border border-danger-subtle';
+        resEl.textContent = `✗ Không kết nối được: ${err.message}`;
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Kiểm tra'; }
+    }
+  }
+
+  function parseMoneyNumberFromForm(val) {
+    const digits = String(val || '').replace(/[^\d]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  function formatMoneyForForm(num) {
+    const n = Number(num);
+    if (!Number.isFinite(n) || n <= 0) return '';
+    return Math.round(n).toLocaleString('vi-VN') + ' đ';
+  }
+
+  function captureJobFormSnapshot() {
+    return {
+      ngay: document.getElementById('formNgay')?.value || '',
+      congViec: document.getElementById('formCongViec')?.value || '',
+      tinhTrang: document.getElementById('formTinhTrang')?.value || 'Chờ',
+      khachHang: document.getElementById('formKhachHang')?.value || '',
+      nguoiThucHien: document.getElementById('formNguoiThucHien')?.value || '',
+      thoiGian: document.getElementById('formThoiGian')?.value || '',
+      diaChi: document.getElementById('formDiaChi')?.value || '',
+      mapLink: document.getElementById('formMapLink')?.value || '',
+      ghiChu: document.getElementById('formGhiChu')?.value || '',
+      giaTri: document.getElementById('formGiaTri')?.value || '',
+      daCoc: document.getElementById('formDaCoc')?.value || '',
+      chiPhi: document.getElementById('formChiPhi')?.value || ''
+    };
+  }
+
+  function undoAiLastFill() {
+    if (!aiLastFormSnapshot) return;
+    const s = aiLastFormSnapshot;
+    const map = [
+      ['formNgay', s.ngay],
+      ['formCongViec', s.congViec],
+      ['formTinhTrang', s.tinhTrang],
+      ['formKhachHang', s.khachHang],
+      ['formNguoiThucHien', s.nguoiThucHien],
+      ['formThoiGian', s.thoiGian],
+      ['formDiaChi', s.diaChi],
+      ['formMapLink', s.mapLink],
+      ['formGhiChu', s.ghiChu],
+      ['formGiaTri', s.giaTri],
+      ['formDaCoc', s.daCoc],
+      ['formChiPhi', s.chiPhi]
+    ];
+    map.forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+    if (s._hadExtraReset) {
+      resetExtraJobEntries();
+    }
+    aiLastFormSnapshot = null;
+    const undoBtn = document.getElementById('btnAiUndo');
+    if (undoBtn) undoBtn.classList.add('d-none');
+    const feedbackEl = document.getElementById('aiQuickFeedback');
+    if (feedbackEl) {
+      feedbackEl.classList.remove('d-none', 'is-error');
+      feedbackEl.textContent = '↺ Đã hoàn tác lại dữ liệu trước khi AI thay đổi.';
+    }
+    showToast('Đã hoàn tác thay đổi của AI');
+  }
+
+  function highlightAiUpdatedField(el) {
+    if (!el) return;
+    el.classList.remove('ai-field-updated');
+    void el.offsetWidth;
+    el.classList.add('ai-field-updated');
+  }
+
+  function formatIsoDateVn(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function aiRemoveDiacritics(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .toLowerCase();
+  }
+
+  function convertLunar2SolarApprox(lunarDay, lunarMonth, lunarYear) {
+    const startDate = new Date(lunarYear, 0, 1);
+    for (let offset = -30; offset <= 410; offset++) {
+      const d = new Date(startDate.getTime());
+      d.setDate(startDate.getDate() + offset);
+      const l = convertSolar2Lunar(d.getDate(), d.getMonth() + 1, d.getFullYear(), 7);
+      if (l && l.day === lunarDay && l.month === lunarMonth && l.year === lunarYear) {
+        return getLocalIsoDate(d);
+      }
+    }
+    return null;
+  }
+
+  function inferSmartYearForDayMonth(day, month, explicitYear) {
+    if (explicitYear) {
+      return explicitYear < 100 ? 2000 + explicitYear : explicitYear;
+    }
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const candidateThisYear = new Date(now.getFullYear(), month - 1, day);
+    const diffDays = (candidateThisYear - todayStart) / 86400000;
+    if (diffDays < -60) {
+      return now.getFullYear() + 1;
+    }
+    return now.getFullYear();
+  }
+
+  function parseVietnameseMoneyValue(rawNumStr, unitStr) {
+    const cleanUnit = aiRemoveDiacritics(unitStr || '').trim();
+    const s = String(rawNumStr || '').trim();
+    if (!s) return null;
+
+    // Dạng "4tr5" hoặc "1tr2"
+    const shorthandMatch = s.match(/^(\d+)(?:tr|trieu|m)(\d{1,2})$/i);
+    if (shorthandMatch) {
+      const major = parseInt(shorthandMatch[1], 10);
+      const minorStr = shorthandMatch[2];
+      const minor = parseInt(minorStr, 10) * (minorStr.length === 1 ? 100000 : 10000);
+      return major * 1000000 + minor;
+    }
+
+    if (cleanUnit.startsWith('tr') || cleanUnit === 'm' || cleanUnit === 'cu') {
+      const num = parseFloat(s.replace(',', '.'));
+      return Number.isFinite(num) ? Math.round(num * 1000000) : null;
+    }
+    if (cleanUnit === 'k' || cleanUnit === 'nghin' || cleanUnit === 'ngan') {
+      const num = parseFloat(s.replace(',', '.'));
+      return Number.isFinite(num) ? Math.round(num * 1000) : null;
+    }
+    // Dạng số đầy đủ có dấu chấm/phẩy phân tách hàng nghìn: 1.500.000 hoặc 500000
+    const digitsOnly = s.replace(/[.,\s]/g, '');
+    const intVal = parseInt(digitsOnly, 10);
+    if (!Number.isFinite(intVal)) return null;
+    return intVal;
+  }
+
+  function matchBestCatalogItem(candidateText, catalogArr) {
+    if (!candidateText || !Array.isArray(catalogArr) || catalogArr.length === 0) return null;
+    const normCand = aiRemoveDiacritics(candidateText).trim();
+    if (!normCand) return null;
+    for (const item of catalogArr) {
+      if (aiRemoveDiacritics(item).trim() === normCand) return item;
+    }
+    return null;
+  }
+
+  function formatVietnamesePlaceName(str) {
+    const cleaned = String(str || '')
+      .replace(/^[\s,:\-–]+|[\s,:\-–.]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned) return '';
+    const keepUpper = new Set(['tp', 'tp.', 'tt', 'tt.', 'tx', 'tx.', 'ql', 'cty', 'vn', 'hn', 'hcm', 'hd', 'thpt', 'thcs', 'ubnd', 'ktx', 'đh', 'cđ', 'bv']);
+    return cleaned.split(' ').map(word => {
+      const lower = word.toLowerCase();
+      if (keepUpper.has(lower)) return word.toUpperCase();
+      if (/^[A-ZÀ-Ỹ0-9]{2,}$/.test(word)) return word;
+      return word.charAt(0).toLocaleUpperCase('vi-VN') + word.slice(1);
+    }).join(' ');
+  }
+
+  function analyzeJobLocally(rawText, isEditMode, currentFormState) {
+    const result = {
+      ngay: null,
+      congViec: null,
+      tinhTrang: null,
+      khachHang: null,
+      nguoiThucHien: null,
+      thoiGian: null,
+      diaChi: null,
+      mapLink: null,
+      ghiChu: null,
+      giaTri: null,
+      daCoc: null,
+      chiPhi: null,
+      summary: ''
+    };
+
+    let work = String(rawText || '').trim();
+    if (!work) return result;
+
+    // 1. Tách Link Google Maps
+    const mapUrlRegex = /(https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|www\.google\.com\/maps|maps\.google\.com|g\.co\/kgs)[^\s,]*)/i;
+    const mapMatch = work.match(mapUrlRegex);
+    if (mapMatch) {
+      result.mapLink = mapMatch[1].trim();
+      work = work.replace(mapMatch[0], ' ');
+    }
+
+    // 2. Tách số điện thoại để đưa vào ghi chú (không làm nhiễu phân tích tiền/ngày)
+    const extractedPhones = [];
+    work = work.replace(/(?:sđt|sdt|đt|dt|lh|liên hệ|hotline)?\s*[:\-]?\s*(0\d{2,3}[\.\-\s]?\d{3}[\.\-\s]?\d{3,4})\b/gi, (m, phone) => {
+      extractedPhones.push(phone.replace(/\s+/g, ' ').trim());
+      return ' ';
+    });
+
+    // 3. Tách tiền (Giá trị, Đã cọc / Cọc thêm, Chi phí)
+    const moneyTokenPattern = '(\\d+(?:tr|trieu|triệu|m)\\d{1,2}|\\d+(?:[.,]\\d{3}){1,3}|\\d+(?:[.,]\\d+)?)\\s*(triệu|trieu|tr|m|củ|cu|k|nghìn|nghin|ngàn|ngan|đ|d|vnd)?(?=$|[\\s,.;:!?()\\-–/])';
+
+    // 3a. Cọc thêm (trong chế độ Sửa sẽ cộng dồn vào tiền cọc hiện tại)
+    const addDepositRegex = new RegExp(`(?:đã\\s*)?(?:cọc|đặt\\s*cọc|ck|chuyển\\s*khoản)\\s*(?:thêm|bổ\\s*sung)\\s*[:\\-]?\\s*${moneyTokenPattern}`, 'i');
+    const addDepMatch = work.match(addDepositRegex);
+    if (addDepMatch) {
+      const addedVal = parseVietnameseMoneyValue(addDepMatch[1], addDepMatch[2]);
+      if (addedVal !== null) {
+        const currentCoc = isEditMode ? parseMoneyNumberFromForm(currentFormState.daCoc) : 0;
+        result.daCoc = currentCoc + addedVal;
+        work = work.replace(addDepMatch[0], ' ');
+      }
+    }
+
+    // 3b. Bỏ cọc / xóa cọc
+    if (isEditMode && /(?:^|[\s,.;:!?()\-–/])(?:xóa|hủy|bỏ)\s*(?:tiền\s*)?cọc(?=$|[\s,.;:!?()\-–/])/i.test(work)) {
+      result.daCoc = 0;
+      work = work.replace(/(?:^|[\s,.;:!?()\-–/])(?:xóa|hủy|bỏ)\s*(?:tiền\s*)?cọc(?=$|[\s,.;:!?()\-–/])/i, ' ');
+    }
+
+    // 3c. Đã cọc / đặt cọc
+    if (result.daCoc === null) {
+      const depositRegex = new RegExp(`(?:đã\\s*cọc|đặt\\s*cọc|tiền\\s*cọc|cọc)\\s*[:\\-]?\\s*${moneyTokenPattern}`, 'i');
+      const depMatch = work.match(depositRegex);
+      if (depMatch) {
+        const val = parseVietnameseMoneyValue(depMatch[1], depMatch[2]);
+        if (val !== null) {
+          result.daCoc = val;
+          work = work.replace(depMatch[0], ' ');
+        }
+      }
+    }
+
+    // 3d. Chi phí / công thợ
+    const costRegex = new RegExp(`(?:chi\\s*phí|công\\s*thợ|trả\\s*thợ|lương\\s*thợ|phí\\s*thợ|xăng\\s*xe)\\s*[:\\-]?\\s*${moneyTokenPattern}`, 'i');
+    const costMatch = work.match(costRegex);
+    if (costMatch) {
+      const val = parseVietnameseMoneyValue(costMatch[1], costMatch[2]);
+      if (val !== null) {
+        result.chiPhi = val;
+        work = work.replace(costMatch[0], ' ');
+      }
+    }
+
+    // 3e. Giá trị / tổng / báo giá
+    const priceRegex = new RegExp(`(?:giá\\s*trị|báo\\s*giá|tổng\\s*tiền|tổng\\s*lên|tổng|thành\\s*tiền|hợp\\s*đồng|giá)\\s*[:\\-]?\\s*${moneyTokenPattern}`, 'i');
+    const priceMatch = work.match(priceRegex);
+    if (priceMatch) {
+      const val = parseVietnameseMoneyValue(priceMatch[1], priceMatch[2]);
+      if (val !== null) {
+        result.giaTri = val;
+        work = work.replace(priceMatch[0], ' ');
+      }
+    }
+
+    // 4. Tình trạng công việc (dùng ranh giới an toàn với tiếng Việt có dấu)
+    const doneStatusRx = /(?:^|[\s,.;:!?()\-–/])(đã\s*xong|hoàn\s*thành|đã\s*thanh\s*toán|đã\s*tt|thanh\s*toán\s*xong|xong\s*rồi)(?=$|[\s,.;:!?()\-–/])/i;
+    const unpaidStatusRx = /(?:^|[\s,.;:!?()\-–/])(chưa\s*thanh\s*toán|chưa\s*tt|còn\s*nợ)(?=$|[\s,.;:!?()\-–/])/i;
+    const waitStatusRx = /(?:^|[\s,.;:!?()\-–/])(trạng\s*thái\s*chờ|đang\s*chờ|chuyển\s*(?:sang|về)\s*chờ)(?=$|[\s,.;:!?()\-–/])/i;
+    if (doneStatusRx.test(work)) {
+      result.tinhTrang = 'Xong';
+      work = work.replace(doneStatusRx, ' ');
+    } else if (unpaidStatusRx.test(work)) {
+      result.tinhTrang = 'Chưa TT';
+      work = work.replace(unpaidStatusRx, ' ');
+    } else if (waitStatusRx.test(work)) {
+      result.tinhTrang = 'Chờ';
+      work = work.replace(waitStatusRx, ' ');
+    }
+
+    // 5. Ghi chú tường minh
+    let explicitNote = '';
+    let appendNoteMode = false;
+    const clearNoteRx = /(?:^|[\s,.;:!?()\-–/])(?:xóa|bỏ)\s*ghi\s*chú(?=$|[\s,.;:!?()\-–/])/i;
+    if (isEditMode && clearNoteRx.test(work)) {
+      result.ghiChu = '';
+      work = work.replace(clearNoteRx, ' ');
+    } else {
+      const noteRegex = /(thêm\s*ghi\s*chú|ghi\s*chú|lưu\s*ý|note|yêu\s*cầu)\s*[:\-]?\s*([^\n;]+)/i;
+      const noteMatch = work.match(noteRegex);
+      if (noteMatch) {
+        appendNoteMode = /thêm\s*ghi\s*chú/i.test(noteMatch[1]);
+        explicitNote = noteMatch[2].trim();
+        work = work.replace(noteMatch[0], ' ');
+      }
+    }
+
+    // 6. Ngày thực hiện (hỗ trợ cả Âm lịch, Dương lịch và ngày tương đối)
+    const lunarRegex = /(?:ngày|mùng|mồng)?\s*(\d{1,2})\s*(?:[\/\-]|tháng\s*)(\d{1,2})(?:\s*(?:[\/\-]|năm\s*)(\d{2,4}))?\s*(?:âm\s*lịch|âm|al)(?=$|[\s,.;:!?()\-–/])/i;
+    const lunarMatch = work.match(lunarRegex);
+    if (lunarMatch) {
+      const ld = parseInt(lunarMatch[1], 10);
+      const lm = parseInt(lunarMatch[2], 10);
+      const ly = inferSmartYearForDayMonth(ld, lm, lunarMatch[3] ? parseInt(lunarMatch[3], 10) : null);
+      if (ld >= 1 && ld <= 30 && lm >= 1 && lm <= 12) {
+        const solarIso = convertLunar2SolarApprox(ld, lm, ly);
+        if (solarIso) {
+          result.ngay = solarIso;
+          work = work.replace(lunarMatch[0], ' ');
+        }
+      }
+    }
+
+    if (!result.ngay) {
+      const solarSlashRegex = /(?:ngày\s*)?(?:^|[\s,.;:!?()\-–])(\d{1,2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{2,4}))?(?=$|[\s,.;:!?()\-–])/i;
+      const solarTextRegex = /(?:ngày\s*)(\d{1,2})\s*tháng\s*(\d{1,2})(?:\s*năm\s*(\d{2,4}))?(?=$|[\s,.;:!?()\-–])/i;
+      const sm = work.match(solarSlashRegex) || work.match(solarTextRegex);
+      if (sm) {
+        const d = parseInt(sm[1], 10);
+        const m = parseInt(sm[2], 10);
+        const y = inferSmartYearForDayMonth(d, m, sm[3] ? parseInt(sm[3], 10) : null);
+        if (d >= 1 && d <= 31 && m >= 1 && m <= 12) {
+          const dt = new Date(y, m - 1, d);
+          if (dt.getDate() === d && dt.getMonth() === m - 1) {
+            result.ngay = getLocalIsoDate(dt);
+            work = work.replace(sm[0], ' ');
+          }
+        }
+      }
+    }
+
+    if (!result.ngay) {
+      const now = new Date();
+      const relDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dayAfterTomorrowRx = /(?:^|[\s,.;:!?()\-–/])(?:ngày\s*kia|ngày\s*mốt)(?=$|[\s,.;:!?()\-–/])/i;
+      const tomorrowRx = /(?:^|[\s,.;:!?()\-–/])(sáng|chiều|tối)?\s*(?:ngày\s*)?mai(?=$|[\s,.;:!?()\-–/])/i;
+      const todayRx = /(?:^|[\s,.;:!?()\-–/])hôm\s*nay(?=$|[\s,.;:!?()\-–/])/i;
+      const weekdayRx = /(?:^|[\s,.;:!?()\-–/])(thứ\s*[2-7]|t[2-7]|chủ\s*nhật|cn)(?:\s*(tuần\s*sau|tuần\s*tới|tuần\s*này))?(?=$|[\s,.;:!?()\-–/])/i;
+      if (dayAfterTomorrowRx.test(work)) {
+        relDate.setDate(relDate.getDate() + 2);
+        result.ngay = getLocalIsoDate(relDate);
+        work = work.replace(dayAfterTomorrowRx, ' ');
+      } else if (tomorrowRx.test(work)) {
+        const m = work.match(tomorrowRx);
+        relDate.setDate(relDate.getDate() + 1);
+        result.ngay = getLocalIsoDate(relDate);
+        if (m && m[1]) result.thoiGian = capitalizeFirstLetter(m[1]);
+        work = work.replace(m[0], ' ');
+      } else if (todayRx.test(work)) {
+        result.ngay = getLocalIsoDate(relDate);
+        work = work.replace(todayRx, ' ');
+      } else {
+        const wdMatch = work.match(weekdayRx);
+        if (wdMatch) {
+          const token = aiRemoveDiacritics(wdMatch[1]).replace(/\s+/g, '');
+          const mapDay = { 't2': 1, 'thu2': 1, 't3': 2, 'thu3': 2, 't4': 3, 'thu4': 3, 't5': 4, 'thu5': 4, 't6': 5, 'thu6': 5, 't7': 6, 'thu7': 6, 'cn': 0, 'chunhat': 0 };
+          const targetDow = mapDay[token];
+          if (targetDow !== undefined) {
+            const curDow = relDate.getDay();
+            let delta = (targetDow - curDow + 7) % 7;
+            if (wdMatch[2] && /sau|tới/i.test(wdMatch[2])) delta += 7;
+            else if (delta === 0) delta = 7;
+            relDate.setDate(relDate.getDate() + delta);
+            result.ngay = getLocalIsoDate(relDate);
+            work = work.replace(wdMatch[0], ' ');
+          }
+        }
+      }
+    }
+
+    // 7. Thời gian (ưu tiên khoảng giờ bắt đầu - kết thúc như "7h - 11h", "từ 7h đến 11h", sau đó đến buổi + giờ hoặc chỉ buổi/giờ)
+    if (!result.thoiGian) {
+      const timeRangeRx = /(?:^|[\s,.;:!?()\-–/])(?:từ\s+)?(\d{1,2}\s*(?:[hH]\s*\d{0,2}|:\s*\d{2}))\s*(?:[-–~]|đến|tới)\s*(\d{1,2}\s*(?:[hH]\s*\d{0,2}|:\s*\d{2}))(?:\s*(sáng|chiều|tối|trưa))?(?=$|[\s,.;:!?()\-–/])/i;
+      const rangeMatch = work.match(timeRangeRx);
+      if (rangeMatch) {
+        const startT = rangeMatch[1].replace(/\s+/g, '').replace(/H/g, 'h');
+        const endT = rangeMatch[2].replace(/\s+/g, '').replace(/H/g, 'h');
+        const periodSuffix = rangeMatch[3] ? ` ${rangeMatch[3].toLowerCase()}` : '';
+        result.thoiGian = `${startT} - ${endT}${periodSuffix}`;
+        work = work.replace(rangeMatch[0], ' ');
+      }
+    }
+
+    if (!result.thoiGian) {
+      const timePatterns = [
+        /(?:^|[\s,.;:!?()\-–/])((?:sáng|chiều|tối|trưa)\s+\d{1,2}\s*[hH:]\s*\d{0,2})(?=$|[\s,.;:!?()\-–/])/i,
+        /(?:^|[\s,.;:!?()\-–/])(\d{1,2}\s*[hH:]\s*\d{0,2}\s*(?:sáng|chiều|tối|trưa))(?=$|[\s,.;:!?()\-–/])/i,
+        /(?:^|[\s,.;:!?()\-–/])(\d{1,2}\s*[hH]\s*\d{1,2}|\d{1,2}:\d{2}|\d{1,2}\s*[hH])(?=$|[\s,.;:!?()\-–/])/i,
+        /(?:^|[\s,.;:!?()\-–/])(cả\s*ngày|sáng\s*chiều|sáng|chiều|tối|trưa)(?=$|[\s,.;:!?()\-–/])/i
+      ];
+      for (const rx of timePatterns) {
+        const tm = work.match(rx);
+        if (tm) {
+          result.thoiGian = capitalizeFirstLetter(tm[1].replace(/\s+/g, ' ').trim());
+          work = work.replace(tm[0], ' ');
+          break;
+        }
+      }
+    }
+
+    // 8. Địa chỉ (tại / ở / địa chỉ / chuyển về / đổi địa chỉ...)
+    const addrPatterns = [
+      /(?:đổi\s*địa\s*chỉ|chuyển\s*địa\s*chỉ|địa\s*chỉ|địa\s*điểm|đ\/c|đc)\s*(?:sang|về|thành|tại|ở)?\s*[:\-]?\s*([^,\n;]+(?:,\s*[^,\n;]+)*)/i,
+      /(?:^|[\s,.;:!?()\-–/])(?:tại|ở|chỗ|chuyển\s*về|đổi\s*về)\s*[:\-]?\s*([^,\n;]+(?:,\s*[^,\n;]+)*)/i
+    ];
+    for (const rx of addrPatterns) {
+      const am = work.match(rx);
+      if (am && am[1]) {
+        // Cắt nếu phía sau dính từ khóa nhân sự / khách hàng
+        let rawAddr = am[1].split(/(?:^|[\s,.;:!?()\-–/])(?:thợ|nhân\s*sự|người\s*thực\s*hiện|khách\s*hàng|khách)(?=$|[\s,.;:!?()\-–/])/i)[0].trim();
+        rawAddr = rawAddr.replace(/^[\s,:\-–]+|[\s,:\-–]+$/g, '');
+        if (rawAddr) {
+          result.diaChi = formatVietnamesePlaceName(rawAddr);
+          work = work.replace(am[0].slice(0, am[0].indexOf(am[1]) + rawAddr.length), ' ');
+          break;
+        }
+      }
+    }
+
+    // 9. Người thực hiện (nhân sự)
+    const execMarkerRegex = /(?:đổi\s*thợ|chuyển\s*thợ|đổi\s*người\s*thực\s*hiện|người\s*thực\s*hiện|nhân\s*sự|giao\s*cho|thợ)\s*(?:sang|cho|thành)?\s*[:\-]?\s*([^,\n;]+)/i;
+    const execMarkerMatch = work.match(execMarkerRegex);
+    if (execMarkerMatch && execMarkerMatch[1]) {
+      const rawExec = execMarkerMatch[1].trim();
+      const matchedCatalogExec = matchBestCatalogItem(rawExec, executorList);
+      result.nguoiThucHien = matchedCatalogExec || capitalizeAllWords(rawExec);
+      work = work.replace(execMarkerMatch[0], ' ');
+    } else if (Array.isArray(executorList) && executorList.length > 0) {
+      const sortedExecs = [...executorList].filter(Boolean).sort((a, b) => b.length - a.length);
+      const normWork = aiRemoveDiacritics(work);
+      for (const ex of sortedExecs) {
+        const normEx = aiRemoveDiacritics(ex).trim();
+        if (normEx.length < 2) continue;
+        const idx = normWork.indexOf(normEx);
+        if (idx !== -1) {
+          const beforeOk = idx === 0 || /[\s,.\-:]/.test(normWork[idx - 1]);
+          const afterOk = idx + normEx.length === normWork.length || /[\s,.\-:]/.test(normWork[idx + normEx.length]);
+          if (beforeOk && afterOk) {
+            result.nguoiThucHien = ex;
+            work = work.slice(0, idx) + ' ' + work.slice(idx + normEx.length);
+            break;
+          }
+        }
+      }
+    }
+
+    // 10. Công việc (ưu tiên cụm nhiều từ cụ thể trước để không bị rút gọn "Chụp ăn hỏi" -> "Chụp")
+    const sortedJobs = [...(jobTypes || [])].filter(Boolean).sort((a, b) => b.length - a.length);
+    const multiWordCatalogJobs = sortedJobs.filter(jt => jt.trim().includes(' '));
+    const singleWordCatalogJobs = sortedJobs.filter(jt => !jt.trim().includes(' '));
+
+    for (const jt of multiWordCatalogJobs) {
+      const escaped = jt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const rx = new RegExp(`(?:^|[\\s,.;:!?()\\-–/])(?:đổi\\s*(?:công\\s*việc|cv)\\s*(?:sang|thành)?\\s*)?(${escaped})(?=$|[\\s,.;:!?()\\-–/])`, 'i');
+      if (rx.test(work)) {
+        result.congViec = jt;
+        work = work.replace(rx, ' ');
+        break;
+      }
+    }
+
+    if (!result.congViec) {
+      const jobSynonyms = [
+        { rx: /(?:^|[\s,.;:!?()\-–/])(quay\s*chụp\s*phóng\s*sự\s*cưới|quay\s*chụp\s*phóng\s*sự|quay\s*chụp\s*psc|chụp\s*quay\s*psc|quay\s*&\s*chụp\s*psc)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Quay chụp PSC', fallback: 'Quay chụp PSC' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(chụp\s*phóng\s*sự\s*cưới|chụp\s*phóng\s*sự|chụp\s*psc|psc\s*chụp)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Chụp PSC', fallback: 'Chụp phóng sự' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(quay\s*phóng\s*sự\s*cưới|quay\s*phóng\s*sự|quay\s*psc|psc\s*quay)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Quay PSC', fallback: 'Quay phóng sự' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(chụp\s*sự\s*kiện|chụp\s*sk)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Chụp SK', fallback: 'Chụp sự kiện' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(quay\s*sự\s*kiện|quay\s*sk)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Quay SK', fallback: 'Quay sự kiện' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(quay\s*chụp\s*ăn\s*hỏi|chụp\s*ăn\s*hỏi|quay\s*ăn\s*hỏi)(?=$|[\s,.;:!?()\-–/])/i, prefer: null, fallback: null },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(ăn\s*hỏi|lễ\s*ăn\s*hỏi)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Ăn hỏi', fallback: 'Ăn hỏi' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(chụp\s*kỷ\s*yếu|chụp\s*kỷ|kỷ\s*yếu)(?=$|[\s,.;:!?()\-–/])/i, prefer: 'Chụp kỷ yếu', fallback: 'Chụp kỷ yếu' },
+        { rx: /(?:^|[\s,.;:!?()\-–/])(quay\s*chụp\s*truyền\s*thống|chụp\s*truyền\s*thống|quay\s*truyền\s*thống|quay\s*chụp\s*cưới|chụp\s*cưới|quay\s*cưới|chụp\s*prewedding|chụp\s*ngoại\s*cảnh|chụp\s*khai\s*trương|chụp\s*tiệc|quay\s*tiệc|chụp\s*studio|chụp\s*ảnh\s*cưới|chụp\s*ảnh\s*thẻ|flycam|livestream|makeup|trang\s*điểm)(?=$|[\s,.;:!?()\-–/])/i, prefer: null, fallback: null }
+      ];
+      for (const syn of jobSynonyms) {
+        const jm = work.match(syn.rx);
+        if (jm) {
+          if (syn.prefer && matchBestCatalogItem(syn.prefer, jobTypes)) {
+            result.congViec = matchBestCatalogItem(syn.prefer, jobTypes);
+          } else {
+            result.congViec = syn.fallback || capitalizeFirstLetter(jm[1].trim());
+          }
+          work = work.replace(jm[0], ' ');
+          break;
+        }
+      }
+    }
+
+    if (!result.congViec) {
+      for (const jt of singleWordCatalogJobs) {
+        const escaped = jt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const rx = new RegExp(`(?:^|[\\s,.;:!?()\\-–/])(?:đổi\\s*(?:công\\s*việc|cv)\\s*(?:sang|thành)?\\s*)?(${escaped})(?=$|[\\s,.;:!?()\\-–/])`, 'i');
+        if (rx.test(work)) {
+          result.congViec = jt;
+          work = work.replace(rx, ' ');
+          break;
+        }
+      }
+    }
+
+    // 11. Khách hàng
+    const custMarkerRegex = /(?:đổi\s*khách(?:\s*hàng)?|khách\s*hàng|khách|studio|dâu\s*rể|cdcr|cô\s*dâu|chú\s*rể)\s*(?:sang|thành)?\s*[:\-]?\s*([^,\n;]+)/i;
+    const custMarkerMatch = work.match(custMarkerRegex);
+    if (custMarkerMatch && custMarkerMatch[1]) {
+      const rawCust = custMarkerMatch[1].replace(/(?:^|[\s,.;:!?()\-–/])(?:báo|nhắn|đổi|chuyển|hủy|xin)(?=$|[\s,.;:!?()\-–/]).*$/i, '').trim();
+      if (rawCust) {
+        result.khachHang = matchBestCatalogItem(rawCust, customerList) || capitalizeAllWords(rawCust);
+        work = work.replace(custMarkerMatch[0], ' ');
+      }
+    }
+
+    if (!result.khachHang && Array.isArray(customerList) && customerList.length > 0) {
+      const sortedCusts = [...customerList].filter(Boolean).sort((a, b) => b.length - a.length);
+      const normWork = aiRemoveDiacritics(work);
+      for (const c of sortedCusts) {
+        const normC = aiRemoveDiacritics(c).trim();
+        if (normC.length < 2) continue;
+        const idx = normWork.indexOf(normC);
+        if (idx !== -1) {
+          const beforeOk = idx === 0 || /[\s,.\-:]/.test(normWork[idx - 1]);
+          const afterOk = idx + normC.length === normWork.length || /[\s,.\-:]/.test(normWork[idx + normC.length]);
+          if (beforeOk && afterOk) {
+            result.khachHang = c;
+            work = work.slice(0, idx) + ' ' + work.slice(idx + normC.length);
+            break;
+          }
+        }
+      }
+    }
+
+    // Nếu ở chế độ Thêm mới mà vẫn còn phần tên ngắn gọn sạch sẽ (VD: "Trang"), nhận diện là Khách hàng
+    if (!result.khachHang && !isEditMode) {
+      let leftover = work
+        .replace(/(?:^|[\s,.;:!?()\-–/])(?:ngày|lúc|vào|tại|ở|của|cho|và|để|nhé|nha|ạ|nhờ|báo|đặt|lịch)(?=$|[\s,.;:!?()\-–/])/gi, ' ')
+        .replace(/[,;:\-–•|/\\()]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (leftover && leftover.length >= 2 && leftover.length <= 45) {
+        result.khachHang = capitalizeAllWords(leftover);
+      }
+    }
+
+    // 12. Tổng hợp ghi chú (ghi chú tường minh + SĐT nếu có)
+    const noteParts = [];
+    if (explicitNote) noteParts.push(explicitNote);
+    if (extractedPhones.length > 0) noteParts.push(`SĐT: ${extractedPhones.join(', ')}`);
+    if (noteParts.length > 0) {
+      const joinedNewNote = noteParts.join(' · ');
+      if (isEditMode && (appendNoteMode || (!explicitNote && extractedPhones.length > 0)) && currentFormState.ghiChu) {
+        result.ghiChu = currentFormState.ghiChu.includes(joinedNewNote)
+          ? currentFormState.ghiChu
+          : `${currentFormState.ghiChu} · ${joinedNewNote}`;
+      } else {
+        result.ghiChu = joinedNewNote;
+      }
+    }
+
+    // 13. Hỗ trợ tự động tách nhiều ngày thực hiện (trong chế độ Thêm mới)
+    if (!isEditMode) {
+      const multiDateRx = /(?:^|[\s,.;:!?()\-–])(\d{1,2})[\/\-\.](\d{1,2})(?:[\/\-\.](\d{2,4}))?(?:\s*(âm\s*lịch|âm|al))?(?=$|[\s,.;:!?()\-–])/gi;
+      const dateMatches = [];
+      let dm;
+      while ((dm = multiDateRx.exec(rawText)) !== null) {
+        const d = parseInt(dm[1], 10);
+        const m = parseInt(dm[2], 10);
+        const y = inferSmartYearForDayMonth(d, m, dm[3] ? parseInt(dm[3], 10) : null);
+        if (d < 1 || d > 31 || m < 1 || m > 12) continue;
+        let iso = null;
+        if (dm[4]) {
+          iso = convertLunar2SolarApprox(d, m, y);
+        } else {
+          const dt = new Date(y, m - 1, d);
+          if (dt.getDate() === d && dt.getMonth() === m - 1) iso = getLocalIsoDate(dt);
+        }
+        if (iso && !dateMatches.some(x => x.iso === iso)) {
+          dateMatches.push({ iso, index: dm.index, endIndex: dm.index + dm[0].length });
+        }
+      }
+
+      if (dateMatches.length >= 2) {
+        // Tìm các cặp "sự kiện + địa chỉ" kiểu: "ăn hỏi ở tứ kỳ, cưới bình giang"
+        const eventKeywords = ['ăn hỏi', 'đám hỏi', 'lễ hỏi', 'cưới', 'đám cưới', 'tiệc cưới', 'rước dâu', 'đón dâu', 'vu quy', 'tân hôn', 'thành hôn', 'ngoại cảnh', 'phóng sự'];
+        const eventLocationMap = {};
+        const clauses = String(rawText).split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+        for (const cl of clauses) {
+          for (const kw of eventKeywords) {
+            const kwEsc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const locRx = new RegExp(`^(?:lễ\\s*)?${kwEsc}\\s*(?:ở|tại|:|\\-|\\s)\\s*(.+)$`, 'i');
+            const lm = cl.match(locRx);
+            if (lm && lm[1]) {
+              const candLoc = lm[1].replace(/^\s*(?:ở|tại|chỗ)\s+/i, '').trim();
+              if (candLoc && !/^\d{1,2}[\/\-\.]\d{1,2}/.test(candLoc) && !/^\d{1,2}\s*[hH:]/.test(candLoc)) {
+                eventLocationMap[kw] = formatVietnamesePlaceName(candLoc);
+              }
+            }
+          }
+        }
+
+        const jobsList = dateMatches.map((entry, idx) => {
+          const nextStart = idx + 1 < dateMatches.length ? dateMatches[idx + 1].index : rawText.length;
+          const seg = rawText.slice(entry.endIndex, nextStart).split(/\n/)[0].trim();
+          let segTime = null;
+          const segRangeMatch = seg.match(/(?:^|[\s,.;:!?()\-–/])(?:từ\s+)?(\d{1,2}\s*(?:[hH]\s*\d{0,2}|:\s*\d{2}))\s*(?:[-–~]|đến|tới)\s*(\d{1,2}\s*(?:[hH]\s*\d{0,2}|:\s*\d{2}))(?:\s*(sáng|chiều|tối|trưa))?(?=$|[\s,.;:!?()\-–/])/i);
+          if (segRangeMatch) {
+            const st = segRangeMatch[1].replace(/\s+/g, '').replace(/H/g, 'h');
+            const et = segRangeMatch[2].replace(/\s+/g, '').replace(/H/g, 'h');
+            const ps = segRangeMatch[3] ? ` ${segRangeMatch[3].toLowerCase()}` : '';
+            segTime = `${st} - ${et}${ps}`;
+          }
+          const segTimePatterns = [
+            /(?:^|[\s,.;:!?()\-–/])((?:sáng|chiều|tối|trưa)\s+\d{1,2}\s*[hH:]\s*\d{0,2})(?=$|[\s,.;:!?()\-–/])/i,
+            /(?:^|[\s,.;:!?()\-–/])(\d{1,2}\s*[hH:]\s*\d{0,2}\s*(?:sáng|chiều|tối|trưa))(?=$|[\s,.;:!?()\-–/])/i,
+            /(?:^|[\s,.;:!?()\-–/])(\d{1,2}\s*[hH]\s*\d{1,2}|\d{1,2}:\d{2}|\d{1,2}\s*[hH])(?=$|[\s,.;:!?()\-–/])/i,
+            /(?:^|[\s,.;:!?()\-–/])(cả\s*ngày|sáng\s*chiều|sáng|chiều|tối|trưa)(?=$|[\s,.;:!?()\-–/])/i
+          ];
+          if (!segTime) {
+            for (const rx of segTimePatterns) {
+              const tm = seg.match(rx);
+              if (tm) { segTime = capitalizeFirstLetter(tm[1].replace(/\s+/g, ' ').trim()); break; }
+            }
+          }
+
+          let matchedEvent = null;
+          let segAddr = null;
+          for (const kw of eventKeywords) {
+            if (aiRemoveDiacritics(seg).includes(aiRemoveDiacritics(kw))) {
+              matchedEvent = capitalizeFirstLetter(kw);
+              if (eventLocationMap[kw]) segAddr = eventLocationMap[kw];
+              break;
+            }
+          }
+          if (!segAddr) {
+            const inlineAddr = seg.match(/(?:^|[\s,.;:!?()\-–/])(?:tại|ở)\s*[:\-]?\s*([^,\n;]+)/i);
+            if (inlineAddr && inlineAddr[1]) segAddr = formatVietnamesePlaceName(inlineAddr[1]);
+          }
+
+          const segNoteParts = [];
+          if (matchedEvent) segNoteParts.push(matchedEvent);
+          if (result.ghiChu && !segNoteParts.includes(result.ghiChu)) segNoteParts.push(result.ghiChu);
+
+          return {
+            ngay: entry.iso,
+            congViec: result.congViec,
+            tinhTrang: result.tinhTrang,
+            khachHang: result.khachHang,
+            nguoiThucHien: result.nguoiThucHien,
+            thoiGian: segTime || result.thoiGian,
+            diaChi: segAddr || result.diaChi,
+            mapLink: result.mapLink,
+            ghiChu: segNoteParts.join(' · ') || null,
+            giaTri: idx === 0 ? result.giaTri : null,
+            daCoc: idx === 0 ? result.daCoc : null,
+            chiPhi: idx === 0 ? result.chiPhi : null
+          };
+        });
+
+        result.jobs = jobsList;
+        Object.assign(result, jobsList[0]);
+      }
+    }
+
+    return result;
+  }
+
+  async function analyzeJobWithGemini(rawText, isEditMode, currentFormState) {
+    const apiKey = getAiGeminiKey();
+    const model = getAiGeminiModel();
+    const today = new Date();
+    const todayIso = getLocalIsoDate(today);
+    const todayLunar = convertSolar2Lunar(today.getDate(), today.getMonth() + 1, today.getFullYear(), 7);
+    const weekdays = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+
+    const systemInstruction = [
+      'Bạn là trợ lý AI trích xuất và cập nhật dữ liệu lịch làm việc (chụp ảnh / quay phim cưới & sự kiện) tại Việt Nam.',
+      `Hôm nay là ${weekdays[today.getDay()]}, dương lịch ${todayIso}, âm lịch ${todayLunar.day}/${todayLunar.month}/${todayLunar.year}.`,
+      `Danh mục Công việc hiện có: ${JSON.stringify(jobTypes || [])}.`,
+      `Danh mục Khách hàng hiện có: ${JSON.stringify(customerList || [])}.`,
+      `Danh mục Người thực hiện hiện có: ${JSON.stringify(executorList || [])}.`,
+      'Tình trạng hợp lệ chỉ gồm: "Chờ", "Chưa TT", "Xong".',
+      'Quy tắc bắt buộc:',
+      '- Trả về DUY NHẤT một JSON object hợp lệ (không markdown, không giải thích ngoài JSON).',
+      '- Các key của JSON: ngay, congViec, tinhTrang, khachHang, nguoiThucHien, thoiGian, diaChi, mapLink, ghiChu, giaTri, daCoc, chiPhi, jobs, summary.',
+      '- Trường nào KHÔNG được nhắc tới hoặc KHÔNG cần thay đổi thì để null.',
+      '- ngay: định dạng "YYYY-MM-DD". Nếu khách không nói năm, chọn năm gần nhất hợp lý ở tương lai gần (nếu ngày đó trong năm nay đã qua hơn 60 ngày thì lấy năm sau). Nếu khách ghi âm lịch, tự quy đổi sang dương lịch.',
+      '- congViec: giữ ĐẦY ĐỦ tên công việc cụ thể mà khách nêu (VD: "Chụp ăn hỏi", "Quay ăn hỏi", "Chụp kỷ yếu", "Chụp truyền thống", "Chụp cưới", "Quay chụp PSC"). TUYỆT ĐỐI KHÔNG cắt ngắn thành từ chung chung như chỉ "Chụp" hoặc "Quay" khi khách đã ghi rõ loại công việc phía sau. Chỉ quy đổi sang mục trong danh mục Công việc hiện có khi ĐỒNG NGHĨA HOÀN TOÀN (VD: "chụp phóng sự" -> "Chụp PSC" nếu "Chụp PSC" có trong danh mục).',
+      '- khachHang, nguoiThucHien: viết hoa chữ cái đầu mỗi từ, ưu tiên khớp danh mục hiện có nếu cùng tên.',
+      '- diaChi: viết hoa tên địa danh tiếng Việt gọn đẹp (VD: "Đoàn Tùng, Thanh Miện").',
+      '- thoiGian: nếu khách ghi khoảng thời gian bắt đầu và kết thúc (VD: "7h - 11h", "từ 7h đến 11h", "7h30 - 11h30", "14h-17h"), giữ đủ cả giờ bắt đầu và giờ kết thúc theo dạng "7h - 11h" (hoặc "7h30 - 11h30") trong ô thoiGian, tuyệt đối không cắt mất giờ kết thúc sang ô diaChi.',
+      '- giaTri, daCoc, chiPhi: số nguyên VND (VD: 4tr -> 4000000, 500k -> 500000). Nếu không nhắc thì để null.',
+      '- ĐẶC BIỆT CHO NHIỀU NGÀY (CHẾ ĐỘ TẠO MỚI): Nếu tin nhắn có từ 2 ngày thực hiện khác nhau trở lên (VD: "Quay chụp psc Hoàng Trang 21/3 10h ăn hỏi, 22/3 14h cưới; ăn hỏi ở tứ kỳ, cưới bình giang" hoặc "chụp 2 ngày 21/3 và 22/3"), HÃY TÁCH THÀNH MẢNG "jobs" gồm từng công việc riêng cho mỗi ngày. MỖI phần tử trong "jobs" đều phải có đủ thông tin chung (congViec, khachHang, nguoiThucHien, tinhTrang...) VÀ thông tin riêng của ngày đó (ngay, thoiGian, diaChi, ghiChu như "Ăn hỏi" / "Cưới", giaTri/daCoc/chiPhi nếu ghi riêng từng ngày). Nếu chỉ có 1 ngày, để "jobs": null.',
+      '- summary: tóm tắt ngắn gọn 1 câu tiếng Việt những gì đã phân tích/sửa.'
+    ].join('\n');
+
+    const userPrompt = isEditMode
+      ? `CHẾ ĐỘ SỬA CÔNG VIỆC HIỆN CÓ.\nDữ liệu công việc hiện tại:\n${JSON.stringify(currentFormState, null, 2)}\n\nNội dung khách báo thay đổi:\n"""${rawText}"""\n\nHãy phân tích và CHỈ điền giá trị mới vào các trường cần sửa (trường không thay đổi để null, luôn để "jobs": null). Nếu khách nói "cọc thêm X", hãy cộng X vào daCoc hiện tại. Nếu khách nói "thêm ghi chú Y", hãy giữ ghi chú cũ và nối thêm Y. Nếu khách nói "xóa ghi chú", trả về ghiChu: "".`
+      : `CHẾ ĐỘ TẠO CÔNG VIỆC MỚI.\nTin nhắn / thông tin khách gửi:\n"""${rawText}"""\n\nHãy trích xuất đầy đủ các thông tin có trong tin nhắn vào các trường JSON tương ứng. Nếu có 2 hoặc nhiều ngày thực hiện khác nhau, hãy trả về mảng "jobs" đầy đủ cho từng ngày với cùng nội dung công việc/khách hàng và giờ/địa chỉ/ghi chú riêng từng ngày.`;
+
+    const { data } = await callGeminiGenerateWithFallback(apiKey, model, {
+      contents: [{ role: 'user', parts: [{ text: systemInstruction + '\n\n' + userPrompt }] }],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: 'application/json'
+      }
+    });
+
+    const rawContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const cleanedJson = rawContent.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+    return JSON.parse(cleanedJson);
+  }
+
+  function populateExtraJobCardFromAi(cardEl, item) {
+    if (!cardEl || !item) return;
+    const setCardField = (selector, val, formatter) => {
+      if (val === null || val === undefined) return;
+      const el = cardEl.querySelector(selector);
+      if (!el) return;
+      const finalVal = formatter ? formatter(val) : String(val);
+      if (finalVal === '') return;
+      el.value = finalVal;
+      highlightAiUpdatedField(el);
+    };
+
+    if (item.ngay && /^\d{4}-\d{2}-\d{2}$/.test(String(item.ngay).trim())) {
+      setCardField('.extra-job-ngay', String(item.ngay).trim());
+    }
+    if (item.congViec) setCardField('.extra-job-congviec', capitalizeFirstLetter(item.congViec));
+    if (item.tinhTrang && FIXED_EDIT_STATUSES.includes(item.tinhTrang)) {
+      setCardField('.extra-job-tinhtrang', item.tinhTrang);
+    }
+    if (item.khachHang) setCardField('.extra-job-khachhang', capitalizeAllWords(item.khachHang));
+    if (item.nguoiThucHien) setCardField('.extra-job-nguoithuchien', capitalizeAllWords(item.nguoiThucHien));
+    if (item.thoiGian) setCardField('.extra-job-thoigian', String(item.thoiGian).trim());
+    if (item.diaChi) setCardField('.extra-job-diachi', String(item.diaChi).trim());
+    if (item.mapLink) setCardField('.extra-job-maplink', String(item.mapLink).trim());
+    if (item.ghiChu) setCardField('.extra-job-ghichu', String(item.ghiChu).trim());
+    if (item.giaTri !== null && item.giaTri !== undefined) {
+      setCardField('.extra-job-giatri', formatMoneyForForm(item.giaTri));
+    }
+    if (item.daCoc !== null && item.daCoc !== undefined) {
+      setCardField('.extra-job-dacoc', formatMoneyForForm(item.daCoc));
+    }
+    if (item.chiPhi !== null && item.chiPhi !== undefined) {
+      setCardField('.extra-job-chiphi', formatMoneyForForm(item.chiPhi));
+    }
+  }
+
+  function applyAiParsedDataToForm(parsed, isEditMode) {
+    if (!parsed || typeof parsed !== 'object') return { changes: [], multiCount: 0, multiLabels: [] };
+
+    const multiJobs = (!isEditMode && Array.isArray(parsed.jobs) && parsed.jobs.length > 1)
+      ? parsed.jobs.filter(j => j && typeof j === 'object')
+      : null;
+
+    const primaryItem = multiJobs ? multiJobs[0] : parsed;
+    const changes = [];
+    const setField = (id, label, newVal, formatter) => {
+      if (newVal === null || newVal === undefined) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prevVal = el.value || '';
+      const finalVal = formatter ? formatter(newVal) : String(newVal);
+      if (finalVal === prevVal) return;
+      el.value = finalVal;
+      highlightAiUpdatedField(el);
+      if (isEditMode) {
+        const prevDisplay = id === 'formNgay' ? formatIsoDateVn(prevVal) : (prevVal || 'trống');
+        const nextDisplay = id === 'formNgay' ? formatIsoDateVn(finalVal) : (finalVal || 'trống');
+        changes.push(`${label} (${prevDisplay} → ${nextDisplay})`);
+      } else {
+        changes.push(label);
+      }
+    };
+
+    if (primaryItem.ngay && /^\d{4}-\d{2}-\d{2}$/.test(String(primaryItem.ngay).trim())) {
+      setField('formNgay', 'Ngày', String(primaryItem.ngay).trim());
+    }
+    if (primaryItem.congViec !== null && primaryItem.congViec !== undefined && String(primaryItem.congViec).trim() !== '') {
+      setField('formCongViec', 'Công việc', capitalizeFirstLetter(primaryItem.congViec));
+    }
+    if (primaryItem.tinhTrang && FIXED_EDIT_STATUSES.includes(primaryItem.tinhTrang)) {
+      setField('formTinhTrang', 'Tình trạng', primaryItem.tinhTrang);
+    }
+    if (primaryItem.khachHang !== null && primaryItem.khachHang !== undefined && String(primaryItem.khachHang).trim() !== '') {
+      setField('formKhachHang', 'Khách hàng', capitalizeAllWords(primaryItem.khachHang));
+    }
+    if (primaryItem.nguoiThucHien !== null && primaryItem.nguoiThucHien !== undefined && String(primaryItem.nguoiThucHien).trim() !== '') {
+      setField('formNguoiThucHien', 'Người thực hiện', capitalizeAllWords(primaryItem.nguoiThucHien));
+    }
+    if (primaryItem.thoiGian !== null && primaryItem.thoiGian !== undefined && (isEditMode || String(primaryItem.thoiGian).trim() !== '')) {
+      setField('formThoiGian', 'Thời gian', String(primaryItem.thoiGian).trim());
+    }
+    if (primaryItem.diaChi !== null && primaryItem.diaChi !== undefined && (isEditMode || String(primaryItem.diaChi).trim() !== '')) {
+      setField('formDiaChi', 'Địa chỉ', String(primaryItem.diaChi).trim());
+    }
+    if (primaryItem.mapLink !== null && primaryItem.mapLink !== undefined && (isEditMode || String(primaryItem.mapLink).trim() !== '')) {
+      setField('formMapLink', 'Link Maps', String(primaryItem.mapLink).trim());
+    }
+    if (primaryItem.ghiChu !== null && primaryItem.ghiChu !== undefined && (isEditMode || String(primaryItem.ghiChu).trim() !== '')) {
+      setField('formGhiChu', 'Ghi chú', String(primaryItem.ghiChu).trim());
+    }
+    if (primaryItem.giaTri !== null && primaryItem.giaTri !== undefined) {
+      setField('formGiaTri', 'Giá trị', formatMoneyForForm(primaryItem.giaTri));
+      const chips = document.getElementById('chipsGiaTri');
+      if (chips) chips.innerHTML = '';
+    }
+    if (primaryItem.daCoc !== null && primaryItem.daCoc !== undefined) {
+      setField('formDaCoc', 'Đã cọc', formatMoneyForForm(primaryItem.daCoc));
+      const chips = document.getElementById('chipsDaCoc');
+      if (chips) chips.innerHTML = '';
+    }
+    if (primaryItem.chiPhi !== null && primaryItem.chiPhi !== undefined) {
+      setField('formChiPhi', 'Chi phí', formatMoneyForForm(primaryItem.chiPhi));
+      const chips = document.getElementById('chipsChiPhi');
+      if (chips) chips.innerHTML = '';
+    }
+
+    const multiLabels = [];
+    if (multiJobs && multiJobs.length > 1) {
+      resetExtraJobEntries();
+      const formatLabel = (j) => {
+        const dStr = j.ngay ? formatIsoDateVn(String(j.ngay).trim()) : 'Chưa rõ ngày';
+        const extraInfo = [j.thoiGian, j.diaChi].filter(Boolean).join(' · ');
+        return extraInfo ? `${dStr} (${extraInfo})` : dStr;
+      };
+      multiLabels.push(formatLabel(primaryItem));
+
+      const container = document.getElementById('extraJobEntriesContainer');
+      for (let i = 1; i < multiJobs.length; i++) {
+        const item = Object.assign({}, multiJobs[i]);
+        // Kế thừa thông tin chung từ công việc đầu nếu ngày sau bị thiếu
+        if (!item.congViec) item.congViec = primaryItem.congViec;
+        if (!item.khachHang) item.khachHang = primaryItem.khachHang;
+        if (!item.nguoiThucHien) item.nguoiThucHien = primaryItem.nguoiThucHien;
+        if (!item.tinhTrang) item.tinhTrang = primaryItem.tinhTrang || 'Chờ';
+
+        addExtraJobEntry();
+        const cards = container ? container.querySelectorAll('.extra-job-entry-card') : [];
+        const newCard = cards[cards.length - 1];
+        populateExtraJobCardFromAi(newCard, item);
+        multiLabels.push(formatLabel(item));
+      }
+      updateMultiJobModalState();
+      return { changes, multiCount: multiJobs.length, multiLabels };
+    }
+
+    return { changes, multiCount: 0, multiLabels };
+  }
+
+  async function runAiJobAssistant() {
+    const inputEl = document.getElementById('aiQuickInput');
+    const btn = document.getElementById('btnAiAnalyze');
+    const btnLabel = document.getElementById('btnAiAnalyzeLabel');
+    const feedbackEl = document.getElementById('aiQuickFeedback');
+    const undoBtn = document.getElementById('btnAiUndo');
+
+    const rawText = (inputEl?.value || '').trim();
+    if (!rawText) {
+      showToast('Vui lòng dán hoặc nhập thông tin để AI phân tích', true);
+      if (inputEl) inputEl.focus();
+      return;
+    }
+
+    const isEditMode = !!(document.getElementById('formRowNumber')?.value || '').trim();
+    const currentSnapshot = captureJobFormSnapshot();
+    const hasGeminiKey = !!getAiGeminiKey();
+
+    if (btn) btn.disabled = true;
+    if (btnLabel) btnLabel.textContent = 'Đang phân tích...';
+    if (feedbackEl) {
+      feedbackEl.classList.add('d-none');
+      feedbackEl.classList.remove('is-error');
+    }
+
+    let parsed = null;
+
+    try {
+      if (hasGeminiKey) {
+        try {
+          parsed = await analyzeJobWithGemini(rawText, isEditMode, currentSnapshot);
+        } catch (geminiErr) {
+          console.warn('AI cloud fallback to local parser:', geminiErr);
+          parsed = analyzeJobLocally(rawText, isEditMode, currentSnapshot);
+        }
+      } else {
+        parsed = analyzeJobLocally(rawText, isEditMode, currentSnapshot);
+      }
+
+      aiLastFormSnapshot = currentSnapshot;
+      const applyRes = applyAiParsedDataToForm(parsed, isEditMode);
+      const changes = applyRes.changes || [];
+      const multiCount = applyRes.multiCount || 0;
+      const multiLabels = applyRes.multiLabels || [];
+      if (multiCount > 1) aiLastFormSnapshot._hadExtraReset = true;
+
+      if (multiCount > 1) {
+        if (undoBtn) undoBtn.classList.remove('d-none');
+        if (feedbackEl) {
+          feedbackEl.classList.remove('d-none', 'is-error');
+          feedbackEl.textContent = `✓ Đã tự động tạo ${multiCount} công việc (AI): ${multiLabels.join(' | ')}`;
+        }
+        showToast(`AI đã tự động tạo ${multiCount} công việc theo ${multiCount} ngày`);
+      } else if (changes.length > 0) {
+        if (undoBtn) undoBtn.classList.remove('d-none');
+        if (feedbackEl) {
+          feedbackEl.classList.remove('d-none', 'is-error');
+          const actionVerb = isEditMode ? 'Đã sửa' : 'Đã điền';
+          feedbackEl.textContent = `✓ ${actionVerb} (AI): ${changes.join(', ')}`;
+        }
+        showToast(isEditMode ? `AI đã cập nhật ${changes.length} mục` : `AI đã điền ${changes.length} mục`);
+      } else {
+        aiLastFormSnapshot = null;
+        if (undoBtn) undoBtn.classList.add('d-none');
+        if (feedbackEl) {
+          feedbackEl.classList.remove('d-none');
+          feedbackEl.classList.add('is-error');
+          feedbackEl.textContent = `Chưa nhận diện được thông tin cần ${isEditMode ? 'sửa' : 'điền'} từ đoạn văn bản trên. Bạn có thể ghi rõ hơn (VD: ngày, buổi, địa chỉ, giá tiền).`;
+        }
+      }
+    } catch (err) {
+      if (feedbackEl) {
+        feedbackEl.classList.remove('d-none');
+        feedbackEl.classList.add('is-error');
+        feedbackEl.textContent = `Lỗi phân tích AI: ${err.message}`;
+      }
+      showToast('Lỗi phân tích AI: ' + err.message, true);
+    } finally {
+      if (btn) btn.disabled = false;
+      if (btnLabel) btnLabel.textContent = isEditMode ? 'Phân tích & Sửa' : 'Phân tích & Điền';
+    }
+  }
+
+  // =========================================================================
+  // MENU GỢI Ý DANH MỤC TÙY CHỈNH CHO CÁC Ô CÔNG VIỆC / KHÁCH HÀNG / NHÂN SỰ
+  // =========================================================================
+  let catalogSuggestMenuEl = null;
+  let catalogSuggestActiveInput = null;
+  let catalogSuggestActiveIndex = -1;
+
+  function getCatalogItemsForType(type) {
+    if (type === 'jobTypes') return [...(jobTypes || [])].filter(Boolean);
+    if (type === 'customerList') return [...(customerList || [])].filter(Boolean);
+    if (type === 'executorList') return [...(executorList || [])].filter(Boolean);
+    return [];
+  }
+
+  function hideCatalogSuggestMenu() {
+    if (catalogSuggestMenuEl) {
+      catalogSuggestMenuEl.classList.add('d-none');
+      catalogSuggestMenuEl.innerHTML = '';
+    }
+    catalogSuggestActiveInput = null;
+    catalogSuggestActiveIndex = -1;
+  }
+
+  function positionCatalogSuggestMenu(inputEl) {
+    if (!catalogSuggestMenuEl || !inputEl) return;
+    const rect = inputEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const spaceBelow = vh - rect.bottom;
+    const menuMaxH = vw < 768 ? 230 : 210;
+    const menuWidth = Math.min(rect.width, vw - 16);
+    const leftPos = Math.max(8, Math.min(rect.left, vw - menuWidth - 8));
+    catalogSuggestMenuEl.style.width = `${menuWidth}px`;
+    catalogSuggestMenuEl.style.left = `${leftPos}px`;
+    if (spaceBelow < 160 && rect.top > spaceBelow) {
+      catalogSuggestMenuEl.style.top = 'auto';
+      catalogSuggestMenuEl.style.bottom = `${vh - rect.top + 4}px`;
+      catalogSuggestMenuEl.style.maxHeight = `${Math.min(menuMaxH, rect.top - 12)}px`;
+    } else {
+      catalogSuggestMenuEl.style.bottom = 'auto';
+      catalogSuggestMenuEl.style.top = `${rect.bottom + 4}px`;
+      catalogSuggestMenuEl.style.maxHeight = `${Math.min(menuMaxH, Math.max(120, spaceBelow - 12))}px`;
+    }
+  }
+
+  function renderCatalogSuggestMenu(inputEl, showAllOnExactOrOpen = false) {
+    if (!inputEl || !catalogSuggestMenuEl) return;
+    const catType = inputEl.getAttribute('data-catalog-type');
+    if (!catType) return;
+
+    const allItems = getCatalogItemsForType(catType);
+    if (allItems.length === 0) {
+      hideCatalogSuggestMenu();
+      return;
+    }
+
+    const rawVal = String(inputEl.value || '').trim();
+    const normVal = aiRemoveDiacritics(rawVal);
+    let itemsToShow = allItems;
+
+    if (normVal && !showAllOnExactOrOpen) {
+      const filtered = allItems.filter(it => aiRemoveDiacritics(it).includes(normVal));
+      itemsToShow = filtered.length > 0 ? filtered : [];
+    }
+
+    if (itemsToShow.length === 0) {
+      hideCatalogSuggestMenu();
+      return;
+    }
+
+    catalogSuggestActiveInput = inputEl;
+    catalogSuggestActiveIndex = -1;
+
+    catalogSuggestMenuEl.innerHTML = itemsToShow.map((item, idx) => {
+      const isSel = aiRemoveDiacritics(item) === normVal && normVal !== '';
+      return `<button type="button" class="catalog-suggest-item ${isSel ? 'is-selected' : ''}" data-idx="${idx}" data-val="${escapeHtmlAttr(item)}">${escapeHtmlAttr(item)}</button>`;
+    }).join('');
+
+    catalogSuggestMenuEl.classList.remove('d-none');
+    positionCatalogSuggestMenu(inputEl);
+  }
+
+  function selectCatalogSuggestValue(val) {
+    if (!catalogSuggestActiveInput) return;
+    const targetInput = catalogSuggestActiveInput;
+    targetInput.value = val;
+    targetInput.dispatchEvent(new Event('change', { bubbles: true }));
+    hideCatalogSuggestMenu();
+  }
+
+  function initCatalogSuggestDropdown() {
+    if (document.getElementById('catalogSuggestMenu')) return;
+    catalogSuggestMenuEl = document.createElement('div');
+    catalogSuggestMenuEl.id = 'catalogSuggestMenu';
+    catalogSuggestMenuEl.className = 'catalog-suggest-menu d-none';
+    document.body.appendChild(catalogSuggestMenuEl);
+
+    catalogSuggestMenuEl.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      const btn = e.target.closest('.catalog-suggest-item');
+      if (btn) {
+        selectCatalogSuggestValue(btn.getAttribute('data-val') || '');
+      }
+    });
+
+    const jobModalEl = document.getElementById('jobModal');
+    if (jobModalEl) {
+      jobModalEl.addEventListener('focusin', function(e) {
+        const inp = e.target.closest('input[data-catalog-type]');
+        if (inp) renderCatalogSuggestMenu(inp, true);
+      });
+      jobModalEl.addEventListener('click', function(e) {
+        const inp = e.target.closest('input[data-catalog-type]');
+        if (inp) renderCatalogSuggestMenu(inp, true);
+      });
+      jobModalEl.addEventListener('input', function(e) {
+        const inp = e.target.closest('input[data-catalog-type]');
+        if (inp) renderCatalogSuggestMenu(inp, false);
+      });
+      jobModalEl.addEventListener('keydown', function(e) {
+        const inp = e.target.closest('input[data-catalog-type]');
+        if (!inp || !catalogSuggestMenuEl || catalogSuggestMenuEl.classList.contains('d-none')) return;
+        const items = Array.from(catalogSuggestMenuEl.querySelectorAll('.catalog-suggest-item'));
+        if (items.length === 0) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          catalogSuggestActiveIndex = (catalogSuggestActiveIndex + 1) % items.length;
+          items.forEach((el, i) => el.classList.toggle('is-active', i === catalogSuggestActiveIndex));
+          items[catalogSuggestActiveIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          catalogSuggestActiveIndex = (catalogSuggestActiveIndex - 1 + items.length) % items.length;
+          items.forEach((el, i) => el.classList.toggle('is-active', i === catalogSuggestActiveIndex));
+          items[catalogSuggestActiveIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' && catalogSuggestActiveIndex >= 0 && items[catalogSuggestActiveIndex]) {
+          e.preventDefault();
+          selectCatalogSuggestValue(items[catalogSuggestActiveIndex].getAttribute('data-val') || '');
+        } else if (e.key === 'Escape') {
+          hideCatalogSuggestMenu();
+        }
+      });
+      jobModalEl.addEventListener('hidden.bs.modal', hideCatalogSuggestMenu);
+      const modalBody = jobModalEl.querySelector('.modal-body');
+      if (modalBody) {
+        modalBody.addEventListener('scroll', function() {
+          if (catalogSuggestActiveInput && catalogSuggestMenuEl && !catalogSuggestMenuEl.classList.contains('d-none')) {
+            positionCatalogSuggestMenu(catalogSuggestActiveInput);
+          }
+        });
+      }
+    }
+
+    document.addEventListener('mousedown', function(e) {
+      if (!catalogSuggestMenuEl || catalogSuggestMenuEl.classList.contains('d-none')) return;
+      if (!e.target.closest('#catalogSuggestMenu') && !e.target.closest('input[data-catalog-type]')) {
+        hideCatalogSuggestMenu();
+      }
+    });
+    window.addEventListener('resize', function() {
+      if (catalogSuggestActiveInput && catalogSuggestMenuEl && !catalogSuggestMenuEl.classList.contains('d-none')) {
+        positionCatalogSuggestMenu(catalogSuggestActiveInput);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     initCustomDialog();
     loadCategoriesPrefs();
@@ -8222,6 +10998,17 @@
     selfAccountModalInstance = new bootstrap.Modal(document.getElementById('selfAccountModal'));
     reportModalInstance = new bootstrap.Modal(document.getElementById('reportModal'));
     jobInfoPopupModalInstance = new bootstrap.Modal(document.getElementById('jobInfoPopupModal'));
+    aiConfigModalInstance = new bootstrap.Modal(document.getElementById('aiConfigModal'));
+    const aiConfigModalEl = document.getElementById('aiConfigModal');
+    if (aiConfigModalEl) {
+      aiConfigModalEl.addEventListener('hidden.bs.modal', function() {
+        if (document.getElementById('jobModal')?.classList.contains('show')) {
+          document.body.classList.add('modal-open');
+        }
+      });
+    }
+    updateAiEngineBadge();
+    initCatalogSuggestDropdown();
     loadTablePrefs();
     renderCalendar();
     renderSelectedDayJobs();
