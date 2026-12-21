@@ -3359,7 +3359,7 @@
                 </span>
                 <span id="aiEngineBadge" class="ai-engine-badge">AI</span>
               </div>
-              <button type="button" id="btnAiConfigTrigger" class="ai-config-trigger d-none" onclick="openAiConfigModal()" title="Cấu hình AI (Chỉ Admin)">
+              <button type="button" id="btnAiConfigTrigger" class="ai-config-trigger" onclick="openAiConfigModal()" title="Cấu hình Gemini AI">
                 <i data-lucide="settings-2"></i>
                 <span>Cài đặt AI</span>
               </button>
@@ -6088,7 +6088,7 @@
         const btnExportBackup = document.getElementById('btnMenuExportBackup');
         if (btnExportBackup) btnExportBackup.classList.toggle('d-none', !isAdminAccount);
         const btnAiCfg = document.getElementById('btnAiConfigTrigger');
-        if (btnAiCfg) btnAiCfg.classList.toggle('d-none', !isAdminAccount);
+        if (btnAiCfg) btnAiCfg.classList.remove('d-none');
         const filterAuthSelect = document.getElementById('filterAuthCodeCalendar');
         if (filterAuthSelect) filterAuthSelect.classList.toggle('d-none', !isAdminAccount);
 
@@ -9744,7 +9744,7 @@
     }
     const cfgBtn = document.getElementById('btnAiConfigTrigger');
     if (cfgBtn) {
-      cfgBtn.classList.toggle('d-none', !isAdminAccount);
+      cfgBtn.classList.remove('d-none');
     }
   }
 
@@ -9803,7 +9803,6 @@
   }
 
   function openAiConfigModal() {
-    if (!isAdminAccount) return;
     const keyInp = document.getElementById('aiGeminiKeyInput');
     const modelSel = document.getElementById('aiGeminiModelSelect');
     const resEl = document.getElementById('aiConfigTestResult');
