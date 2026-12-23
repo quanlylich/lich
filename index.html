@@ -3899,18 +3899,26 @@
     }
     #jobModal #formNgay,
     #jobModal .extra-job-ngay {
+      display: flex !important;
+      align-items: center !important;
       width: auto !important;
       min-width: 132px;
-      padding-left: 10px !important;
-      padding-right: 34px !important;
+      padding: 0 34px 0 10px !important;
+      line-height: normal !important;
       text-align: center !important;
     }
     #jobModal #formNgay::-webkit-date-and-time-value,
     #jobModal .extra-job-ngay::-webkit-date-and-time-value {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
       text-align: center;
     }
     #jobModal #formNgay::-webkit-datetime-edit,
     #jobModal .extra-job-ngay::-webkit-datetime-edit {
+      padding: 0;
+      line-height: 1.2;
       text-align: center;
     }
     .date-input-wrap {
