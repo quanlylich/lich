@@ -3878,10 +3878,10 @@
   }
 
   @media (max-width: 575.98px) {
-    /* Trong Popup Thêm/Sửa Job: thu gọn Thời gian (98px) để mở rộng Ngày thực hiện hiển thị đầy đủ trên iOS */
+    /* Trong Popup Thêm/Sửa Job: ô Ngày co vừa đủ nội dung, Thời gian tự giãn phần còn lại */
     #jobModal .job-datetime-row {
       display: grid !important;
-      grid-template-columns: minmax(0, 1fr) 98px !important;
+      grid-template-columns: max-content minmax(92px, 1fr) !important;
       column-gap: 8px !important;
       row-gap: 0 !important;
       margin-left: 0 !important;
@@ -3893,10 +3893,25 @@
       padding-left: 0 !important;
       padding-right: 0 !important;
     }
+    #jobModal .job-datetime-row .date-input-wrap {
+      flex: 0 0 auto !important;
+      width: auto !important;
+    }
     #jobModal #formNgay,
     #jobModal .extra-job-ngay {
-      padding-left: 7px !important;
-      padding-right: 32px !important;
+      width: auto !important;
+      min-width: 132px;
+      padding-left: 10px !important;
+      padding-right: 34px !important;
+      text-align: center !important;
+    }
+    #jobModal #formNgay::-webkit-date-and-time-value,
+    #jobModal .extra-job-ngay::-webkit-date-and-time-value {
+      text-align: center;
+    }
+    #jobModal #formNgay::-webkit-datetime-edit,
+    #jobModal .extra-job-ngay::-webkit-datetime-edit {
+      text-align: center;
     }
     .date-input-wrap {
       position: relative;
