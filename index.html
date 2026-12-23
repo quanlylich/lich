@@ -1747,7 +1747,9 @@
       padding: 9px 11px;
       border-radius: 10px;
       background-color: #f8fafc;
-      resize: vertical;
+      min-height: 88px;
+      overflow-y: hidden;
+      resize: none;
     }
     #jobInfoPopupModal #infoPopupGhiChuInput {
       font-size: 13px;
@@ -2402,10 +2404,6 @@
     align-items: center;
     justify-content: center;
   }
-  #jobModal .job-money-row {
-    padding-top: 11px;
-    border-top: 1px solid #f1f5f9;
-  }
   #jobModal .ai-quick-actions .btn,
   #jobModal .btn-ai-analyze,
   #jobInfoPopupModal .ai-quick-actions .btn,
@@ -2703,7 +2701,7 @@
     #jobModal .extra-job-chiphi {
       padding-left: 8px !important;
       padding-right: 8px !important;
-      font-size: 12.5px !important;
+      font-size: 14px !important;
     }
   }
 
@@ -2863,11 +2861,11 @@
       align-items: center !important;
     }
     /* Thanh công cụ bộ lọc tab Danh sách công việc: đồng bộ chiều cao 38px thẳng hàng */
-    #tabChitiet > .card:first-of-type {
+    #tabChitietToolbarCard {
       padding: 14px 16px !important;
       margin-bottom: 14px !important;
     }
-    #tabChitiet > .card:first-of-type > .d-flex:first-child > .d-flex {
+    #tabChitietToolbarCard > .d-flex:first-child > .d-flex {
       width: 100%;
       align-items: center !important;
       gap: 8px !important;
@@ -2922,18 +2920,13 @@
       margin-left: 0 !important;
       padding: 12px 12px calc(24px + env(safe-area-inset-bottom)) !important;
     }
-    /* Header ghim nhẹ trên cùng có nền mờ để nút menu góc phải không bao giờ đè lên nội dung khi cuộn */
+    /* Header liền mạch trực tiếp trên nền trang, không tạo dải nền/viền riêng */
     .top-header-bar {
-      position: sticky;
-      top: 0;
-      z-index: 1015;
-      background: rgba(248, 250, 252, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      margin: -12px -12px 12px -12px !important;
-      padding: max(12px, env(safe-area-inset-top)) 58px 10px 12px !important;
-      min-height: 54px !important;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
     }
     .page-title {
       font-size: 19px !important;
@@ -2953,7 +2946,14 @@
       height: 38px !important;
       border-radius: 11px !important;
       background: #ffffff !important;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+      border: 1px solid #e6e1e3 !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    }
+    .hamburger-menu-btn > svg {
+      width: 19px !important;
+      height: 19px !important;
+      stroke-width: 2.2 !important;
+      color: #3f3a3c !important;
     }
 
     /* Sidebar Drawer trên Mobile có safe-area chuẩn & dropdown tài khoản không tràn */
@@ -3020,11 +3020,11 @@
     }
 
     /* Thanh công cụ bộ lọc tab Danh sách công việc trên Mobile: lưới 2 cột cân đối */
-    #tabChitiet > .card:first-of-type {
+    #tabChitietToolbarCard {
       padding: 12px !important;
       margin-bottom: 12px !important;
     }
-    #tabChitiet > .card:first-of-type > .d-flex:first-child > .d-flex {
+    #tabChitietToolbarCard > .d-flex:first-child > .d-flex {
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 8px !important;
@@ -3047,7 +3047,7 @@
       line-height: 38px !important;
       font-size: 13px !important;
     }
-    #tabChitiet > .card:first-of-type .dropdown {
+    #tabChitietToolbarCard > .d-flex:first-child .dropdown {
       width: 100%;
     }
     #monthFilterDropdownWrap {
@@ -3078,7 +3078,7 @@
       font-size: 12px !important;
       padding: 0 8px !important;
     }
-    #tabChitiet > .card:first-of-type .fst-italic {
+    #tabChitietToolbarCard .fst-italic {
       display: none !important;
     }
     .column-visibility-dropdown {
@@ -3126,11 +3126,23 @@
       min-width: 0;
       word-break: break-word;
     }
-    #reportModal #reportMonthSelect {
-      width: 100% !important;
+    #reportModal .statement-filter-card {
+      padding: 10px 12px !important;
+      justify-content: center !important;
     }
     #reportModal .statement-filter-card > div:first-child {
       width: 100%;
+      justify-content: center !important;
+      gap: 10px !important;
+    }
+    #reportModal #reportMonthSelect {
+      width: auto !important;
+      min-width: 145px;
+      max-width: 175px;
+      height: 36px !important;
+      min-height: 36px !important;
+      line-height: 34px !important;
+      font-size: 13px !important;
     }
 
     /* Giữ nguyên bố cục 2 cột gọn gàng cho thẻ công việc chi tiết ngày trên điện thoại giống giao diện mẫu */
@@ -3264,6 +3276,713 @@
       line-height: 1.3;
     }
   }
+
+  /* =========================================================================
+     MOBILE UX POLISH PASS (<= 767.98px) — CHỐNG TRÀN, CHỐNG ĐÈ, ĐIỀU HƯỚNG 1 TAY
+     ========================================================================= */
+  .sidebar-mobile-close {
+    display: none;
+  }
+  .mobile-bottom-nav {
+    display: none;
+  }
+  .mobile-col-filters-bar {
+    display: none;
+  }
+  .mobile-view-segmented {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .mobile-view-seg-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .mobile-view-seg-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .mobile-view-seg-btn.is-active {
+    background: #7b1113;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(123, 17, 19, 0.22);
+  }
+
+  @media (max-width: 767.98px) {
+    /* 1. Toast gọn trong khung màn hình, tự xuống dòng khi thông báo dài */
+    .app-toast {
+      top: max(12px, env(safe-area-inset-top));
+      max-width: calc(100vw - 24px);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      padding: 9px 14px;
+      font-size: 12.5px;
+    }
+
+    /* 2. Màn hình Đăng nhập / Đăng ký cuộn được khi màn hình thấp hoặc bật bàn phím */
+    .login-overlay {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      align-items: flex-start;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    }
+    .login-card {
+      margin: auto;
+      width: min(400px, calc(100vw - 28px));
+      padding: 24px 18px;
+      border-radius: 20px;
+    }
+    .login-card .form-control {
+      font-size: 15px !important;
+      min-height: 44px !important;
+      height: 44px !important;
+    }
+    #loginSignInForm .d-flex.justify-content-between {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 3. Không gian nội dung chính + chừa khoảng cho thanh điều hướng đáy */
+    .main-content {
+      padding: 12px 12px calc(82px + env(safe-area-inset-bottom)) !important;
+    }
+    .top-header-bar,
+    #tabChitiet .top-header-bar {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      margin: 0 0 14px 0 !important;
+      padding: 2px 46px !important;
+      min-height: 40px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+    #calendarPageTitle {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .calendar-brand-header {
+      gap: 0 !important;
+      max-width: 100%;
+      text-align: center;
+    }
+    .calendar-brand-header .brand-copy {
+      min-width: 0;
+      gap: 3px;
+      align-items: center;
+    }
+    .calendar-brand-header .brand-name {
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .calendar-brand-header .brand-caption {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+    .fixed-menu-wrapper {
+      top: max(10px, env(safe-area-inset-top)) !important;
+      left: 12px !important;
+      right: auto !important;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    body.sidebar-mobile-open .fixed-menu-wrapper {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+    }
+
+    /* 4. Sidebar Drawer không bị nút menu đè, có nút đóng riêng rõ ràng */
+    .app-sidebar {
+      width: min(308px, 84vw) !important;
+      overscroll-behavior: contain;
+    }
+    .sidebar-brand {
+      justify-content: space-between;
+      padding: 0 2px !important;
+      margin-bottom: 18px !important;
+    }
+    .sidebar-mobile-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #e6e4e8;
+      background: #f8fafc;
+      color: #475569;
+      flex-shrink: 0;
+      margin-left: auto;
+      cursor: pointer;
+    }
+    .sidebar-mobile-close:active {
+      background: #fee2e2;
+      color: #7b1113;
+    }
+    .sidebar-mobile-close svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* 5. Thanh điều hướng đáy (Bottom Navigation Bar) tiện thao tác 1 tay */
+    .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      gap: 4px;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1018;
+      height: calc(62px + env(safe-area-inset-bottom));
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+    }
+    .mobile-bottom-nav-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 48px;
+      border-radius: 12px;
+      padding: 4px 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mobile-bottom-nav-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2;
+    }
+    .mobile-bottom-nav-btn.is-active {
+      color: #7b1113;
+      background: #fff1f2;
+    }
+    .mobile-bottom-nav-btn.is-primary-action {
+      background: linear-gradient(135deg, #8b1c20, #7b1113);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(123, 17, 19, 0.25);
+    }
+    .mobile-bottom-nav-btn.is-primary-action:active {
+      transform: scale(0.96);
+    }
+
+    /* 6. Tab Lịch làm việc: Thẻ thống kê thẳng hàng, Lịch luôn hiện Âm lịch */
+    #tabLich .calendar-summary-grid {
+      width: 100% !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      margin-bottom: 12px !important;
+    }
+    #tabLich .summary-card {
+      width: 100% !important;
+      aspect-ratio: auto !important;
+      min-height: 0 !important;
+      height: auto !important;
+      padding: 11px 6px !important;
+      gap: 5px !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+    #tabLich .summary-card > div:last-child {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    #tabLich .summary-card span {
+      font-size: 10.5px !important;
+      line-height: 1.25 !important;
+      min-height: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #tabLich .summary-card strong {
+      font-size: 20px !important;
+      line-height: 1.1 !important;
+      margin-top: 2px !important;
+    }
+    .calendar-card {
+      padding: 12px 9px !important;
+    }
+    .calendar-header {
+      gap: 6px !important;
+      margin-bottom: 10px !important;
+    }
+    #calendarMonthTitle {
+      font-size: 14.5px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .calendar-today-button {
+      white-space: nowrap !important;
+      padding: 0 9px !important;
+      font-size: 11.5px !important;
+    }
+    .calendar-grid {
+      gap: 3px !important;
+    }
+    .calendar-day {
+      height: 60px !important;
+      min-height: 60px !important;
+      max-height: 60px !important;
+      padding: 3px 1px !important;
+      border-radius: 10px !important;
+      gap: 1.5px !important;
+    }
+    .day-number {
+      width: 22px !important;
+      height: 22px !important;
+      min-height: 22px !important;
+      font-size: 12px !important;
+    }
+    .lunar-date {
+      display: block !important;
+      font-size: 8.5px !important;
+      line-height: 1.05 !important;
+      letter-spacing: -0.02em;
+    }
+    .event-badge {
+      font-size: 8.5px !important;
+      padding: 1px 5px !important;
+      line-height: 1.2 !important;
+    }
+
+    /* 7. Chi tiết ngày & Thẻ công việc: Không bóp nghẹt địa chỉ trên điện thoại */
+    .day-detail-panel > .d-flex:first-child {
+      gap: 8px;
+      align-items: flex-start !important;
+    }
+    .day-detail-panel > .d-flex:first-child > div:first-child {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    #selectedDateHeader {
+      font-size: 15px !important;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .event-item-card {
+      padding: 13px 12px !important;
+      border-radius: 14px !important;
+    }
+    .event-card-header {
+      align-items: flex-start !important;
+      gap: 8px !important;
+      margin-bottom: 8px !important;
+    }
+    .event-card-customer {
+      font-size: 14.5px !important;
+      line-height: 1.3;
+    }
+    .event-card-layout {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+    }
+    .event-card-main {
+      width: 100% !important;
+    }
+    .event-card-time {
+      font-size: 13px !important;
+    }
+    .event-card-addr {
+      font-size: 12.5px !important;
+      line-height: 1.45 !important;
+    }
+    .event-card-right-badges {
+      width: 100% !important;
+      max-width: 100% !important;
+      align-items: flex-start !important;
+      padding-top: 6px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .event-weather-slot {
+      width: 100%;
+      justify-content: flex-start !important;
+    }
+    .event-weather-wrap {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      width: 100%;
+      gap: 4px;
+    }
+    .event-weather-badge {
+      font-size: 11.5px !important;
+      padding: 4px 9px !important;
+      white-space: normal !important;
+    }
+    .event-weather-advice {
+      width: 100% !important;
+      min-width: 0 !important;
+      font-size: 11.5px !important;
+      line-height: 1.4 !important;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+    .event-weather-advice.is-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    /* 8. Tab Danh sách công việc: Bộ lọc cột dạng chip trên mobile + Thẻ đầy đủ & gọn */
+    #tabChitiet .card-view-active #colVisDropdownWrap {
+      display: none !important;
+    }
+    #tabChitiet .card-view-active #quickFilterDropdownWrap {
+      grid-column: 1 / -1 !important;
+    }
+    .mobile-col-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .mobile-filter-chip-btn {
+      height: 32px !important;
+      padding: 0 10px !important;
+      font-size: 11.5px !important;
+      font-weight: 650 !important;
+      border-radius: 999px !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #f8fafc !important;
+      color: #334155 !important;
+      max-width: 100%;
+    }
+    .mobile-filter-chip-btn.is-filtered {
+      background: #fff1f2 !important;
+      border-color: #fda4af !important;
+      color: #9f1239 !important;
+    }
+    .mobile-filter-chip-btn span.chip-text {
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .mobile-scroll-hint {
+      padding: 8px 10px !important;
+      margin-bottom: 10px !important;
+      border-radius: 12px !important;
+      font-size: 11.5px !important;
+      gap: 8px !important;
+    }
+    .mobile-job-card {
+      padding: 13px 12px !important;
+      margin-bottom: 10px !important;
+    }
+    .mobile-card-grid {
+      gap: 6px !important;
+      padding: 8px !important;
+    }
+    .mobile-card-grid > div {
+      min-width: 0;
+    }
+    .mobile-card-stat-label {
+      font-size: 10px !important;
+    }
+    .mobile-card-stat-val {
+      font-size: 12px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-card-note {
+      font-size: 12px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    #masterTableCard {
+      min-height: calc(100dvh - 260px) !important;
+    }
+    #masterTableContainer {
+      max-height: calc(100dvh - 300px) !important;
+      padding-bottom: 48px !important;
+    }
+
+    /* 9. Chuẩn hóa toàn bộ Modal trên Mobile */
+    .modal .modal-dialog {
+      margin: 8px auto !important;
+      max-width: calc(100vw - 16px) !important;
+    }
+    .modal .modal-content {
+      max-height: calc(100dvh - 16px) !important;
+      border-radius: 18px !important;
+    }
+    .modal .modal-header {
+      padding: 13px 15px !important;
+    }
+    .modal .modal-body {
+      padding: 14px 15px !important;
+    }
+    .modal .modal-footer {
+      padding: 10px 15px calc(10px + env(safe-area-inset-bottom)) !important;
+    }
+    #jobModal .form-control,
+    #jobModal .form-select,
+    .modal .form-control,
+    .modal select.form-select {
+      font-size: 14px !important;
+    }
+    #jobModal .form-control:not(textarea),
+    #jobModal .form-select,
+    .modal .form-control:not(textarea),
+    .modal select.form-select {
+      height: 42px !important;
+      min-height: 42px !important;
+    }
+    #jobModal .form-select,
+    .modal select.form-select {
+      line-height: 40px !important;
+    }
+    #jobModal .input-group .btn {
+      height: 42px !important;
+    }
+    #jobModal #btnAddExtraJobEntry {
+      width: 42px !important;
+      height: 42px !important;
+    }
+
+    /* Popup Chi tiết công việc: 4 nút chân trang cân đối, không bị tràn 360px */
+    #jobInfoPopupModal .modal-footer {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px !important;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
+    }
+    #jobInfoPopupModal .modal-footer > .d-flex {
+      display: contents !important;
+    }
+    #jobInfoPopupModal .info-popup-action {
+      width: 100%;
+      min-width: 0 !important;
+      height: 38px !important;
+      padding: 0 6px !important;
+      font-size: 12.5px !important;
+    }
+
+    /* Popup Bảng kê & đối soát */
+    #debtQrModal #qrStatementText {
+      min-height: 150px;
+      max-height: 220px;
+      font-size: 12px !important;
+    }
+    #debtQrModal .modal-footer .btn {
+      min-height: 38px;
+      font-size: 12.5px !important;
+    }
+
+    /* Popup Báo cáo tài chính: số tiền lớn không bị xuống dòng xấu */
+    #reportModal .report-stat-card {
+      padding: 14px 10px !important;
+      border-radius: 14px !important;
+    }
+    #reportModal .report-stat-label {
+      font-size: 10.5px !important;
+    }
+    #reportModal .report-stat-value {
+      font-size: clamp(14.5px, 4.4vw, 18.5px) !important;
+      word-break: break-word;
+    }
+
+    /* Popup Quản lý danh mục & Quản lý tài khoản */
+    #manageCatalogsModal .catalog-item-row {
+      gap: 8px;
+    }
+    #manageCatalogsModal .catalog-item-row > span {
+      min-width: 0;
+      word-break: break-word;
+    }
+    #manageAuthCodesModal .auth-create-button {
+      height: 42px !important;
+      font-size: 13.5px !important;
+    }
+    #manageAuthCodesModal .catalog-item-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px;
+    }
+    #manageAuthCodesModal .catalog-item-row > div:last-child {
+      padding-top: 6px;
+      border-top: 1px dashed #e2e8f0;
+      justify-content: flex-end;
+    }
+
+    /* Popup Cấu hình AI: 3 nút chân trang không bị tràn */
+    #aiConfigModal .modal-footer {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+    #aiConfigModal .modal-footer > .btn {
+      flex: 1 1 100%;
+      order: 2;
+      min-height: 36px;
+    }
+    #aiConfigModal .modal-footer > .d-flex {
+      width: 100%;
+      order: 1;
+    }
+    #aiConfigModal .modal-footer > .d-flex .btn {
+      flex: 1 1 0;
+      min-height: 38px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    /* Trong Popup Thêm/Sửa Job: giữ Ngày thực hiện & Thời gian gọn trên 1 hàng */
+    #jobModal .job-datetime-row {
+      --bs-gutter-x: 8px !important;
+      row-gap: 0 !important;
+    }
+    #jobModal #formNgay,
+    #jobModal .extra-job-ngay {
+      padding-left: 8px !important;
+      padding-right: 34px !important;
+    }
+    .date-input-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .date-input-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+      display: none;
+      -webkit-appearance: none;
+    }
+    .date-picker-trigger-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      background: #f8fafc;
+      color: #7b1113;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .date-picker-trigger-btn:hover,
+    .date-picker-trigger-btn:active {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+    .date-picker-trigger-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+    #jobModal #btnAddExtraJobEntry {
+      width: 38px !important;
+      height: 42px !important;
+    }
+    #jobModal .job-money-row,
+    #jobModal .row:has(.extra-job-giatri) {
+      --bs-gutter-x: 6px !important;
+    }
+    #jobModal .job-money-row input[name="giaTri"],
+    #jobModal .job-money-row input[name="daCoc"],
+    #jobModal .job-money-row input[name="chiPhi"],
+    #jobModal .extra-job-giatri,
+    #jobModal .extra-job-dacoc,
+    #jobModal .extra-job-chiphi {
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+      font-size: 14px !important;
+      text-overflow: clip !important;
+    }
+    .money-quick-chips {
+      gap: 3px;
+    }
+    .money-chip {
+      font-size: 10.5px;
+      padding: 2.5px 6px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    #calendarMonthTitle {
+      font-size: 13.5px !important;
+    }
+    .calendar-today-button {
+      padding: 0 7px !important;
+      font-size: 11px !important;
+    }
+    .calendar-nav-button {
+      width: 28px !important;
+    }
+    .calendar-day {
+      height: 56px !important;
+      min-height: 56px !important;
+      max-height: 56px !important;
+    }
+    .lunar-date {
+      display: block !important;
+      font-size: 8px !important;
+    }
+    .event-badge {
+      font-size: 7.5px !important;
+      padding: 1px 4px !important;
+    }
+    #tabLich .summary-card {
+      padding: 8px 4px !important;
+    }
+    #tabLich .summary-card strong {
+      font-size: 18px !important;
+    }
+  }
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
@@ -3339,7 +4058,7 @@
 
 <div class="app-layout flex min-h-screen bg-slate-50">
   <aside id="appSidebar" class="app-sidebar flex shrink-0 flex-col" aria-label="Điều hướng chính">
-    <div class="sidebar-brand flex items-center gap-3"><div class="brand-mark"><i data-lucide="calendar-check-2"></i></div><div class="brand-copy"><span class="brand-name">Quản lý lịch</span><span class="brand-caption">By LETAN · 0966.220.002</span></div></div>
+    <div class="sidebar-brand flex items-center gap-3"><div class="brand-mark"><i data-lucide="calendar-check-2"></i></div><div class="brand-copy"><span class="brand-name">Quản lý lịch</span><span class="brand-caption">By LETAN · 0966.220.002</span></div><button type="button" class="sidebar-mobile-close" onclick="closeSidebar()" aria-label="Đóng menu"><i data-lucide="x"></i></button></div>
         <div class="sidebar-scroll-content">
       <div class="sidebar-section-label">KHÔNG GIAN LÀM VIỆC</div>
       <nav class="sidebar-nav flex flex-col gap-1">
@@ -3382,8 +4101,12 @@
     <!-- TAB 1 -->
     <div id="tabLich">
       <div class="mb-3 top-header-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div class="page-title mb-0" id="calendarPageTitle">Lịch làm việc</div>
-        
+        <div class="calendar-brand-header flex items-center">
+          <div class="brand-copy">
+            <span class="brand-name" id="calendarPageTitle">Quản lý lịch</span>
+            <span class="brand-caption">By LETAN · 0966.220.002</span>
+          </div>
+        </div>
       </div>
 
       <section class="calendar-summary-grid grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Tóm tắt lịch trong tháng">
@@ -3447,7 +4170,7 @@
         </div>
       </div>
 
-      <div class="card border-0 shadow-sm p-3 mb-3">
+      <div id="tabChitietToolbarCard" class="card border-0 shadow-sm p-3 mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div class="d-flex align-items-center flex-wrap gap-2">
             <select id="filterMonthTable" class="d-none" onchange="renderMasterTable(false)">
@@ -3472,7 +4195,7 @@
             </div>
 
             <!-- Nút Cột hiển thị -->
-            <div class="dropdown">
+            <div class="dropdown" id="colVisDropdownWrap">
               <button class="btn btn-sm dropdown-toggle btn-toolbar-modern" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i data-lucide="columns-3"></i>
                 <span>Cột hiển thị</span>
@@ -3481,7 +4204,7 @@
             </div>
 
             <!-- Nút Bộ lọc hiển thị -->
-            <div class="dropdown">
+            <div class="dropdown" id="quickFilterDropdownWrap">
               <button class="btn btn-sm dropdown-toggle btn-toolbar-modern" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                 <i data-lucide="sliders-horizontal"></i>
                 <span>Bộ lọc hiển thị</span>
@@ -3530,6 +4253,9 @@
 
         </div>
 
+        <!-- Bộ lọc nhanh theo cột cho điện thoại (khi xem dạng Thẻ vẫn lọc đầy đủ) -->
+        <div id="mobileColumnFiltersBar" class="mobile-col-filters-bar"></div>
+
         <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top" style="font-size: 12px;">
           <small class="text-muted fw-medium" id="tableStatusHint"></small>
           <small class="text-muted fst-italic">💡 Mẹo: Kéo thả các tiêu đề cột để thay đổi vị trí</small>
@@ -3538,10 +4264,15 @@
 
       <div id="masterTableCard" class="card border-0 shadow-sm p-3 mb-3">
         <div class="mobile-scroll-hint" id="mobileViewBar">
-          <span>↔️ Vuốt ngang bảng để xem hết các cột hoặc đổi chế độ xem:</span>
-          <button type="button" id="btnToggleMobileCards" class="btn btn-sm py-1 px-2.5 fw-bold text-white flex-shrink-0" style="background-color: #7b1113; font-size: 11.5px; border-radius: 8px;" onclick="toggleMobileListView()">
-            Xem dạng Thẻ
-          </button>
+          <span id="mobileViewHintText">Hiển thị dạng thẻ chi tiết</span>
+          <div class="mobile-view-segmented" role="group" aria-label="Chế độ xem danh sách">
+            <button type="button" id="btnMobileViewCard" class="mobile-view-seg-btn is-active" onclick="setMobileListView(true)">
+              <i data-lucide="layout-list"></i><span>Thẻ</span>
+            </button>
+            <button type="button" id="btnMobileViewTable" class="mobile-view-seg-btn" onclick="setMobileListView(false)">
+              <i data-lucide="table-2"></i><span>Bảng</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-responsive" id="masterTableContainer">
@@ -3560,9 +4291,29 @@
   </main>
 </div>
 
-<!-- Nút Menu cố định góc trên bên phải -->
+<!-- Thanh điều hướng đáy cho điện thoại (<= 767.98px) -->
+<nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Điều hướng nhanh trên điện thoại">
+  <button type="button" id="mob-nav-lich" class="mobile-bottom-nav-btn is-active" onclick="switchTab('lich')">
+    <i data-lucide="calendar-days"></i>
+    <span>Lịch</span>
+  </button>
+  <button type="button" id="mob-nav-chitiet" class="mobile-bottom-nav-btn" onclick="switchTab('chitiet')">
+    <i data-lucide="table-2"></i>
+    <span>Danh sách</span>
+  </button>
+  <button type="button" class="mobile-bottom-nav-btn is-primary-action" onclick="openAddModal()">
+    <i data-lucide="plus"></i>
+    <span>Thêm việc</span>
+  </button>
+  <button type="button" class="mobile-bottom-nav-btn" onclick="openDebtQrModal()">
+    <i data-lucide="receipt"></i>
+    <span>Bảng kê</span>
+  </button>
+</nav>
+
+<!-- Nút Menu cố định -->
 <div id="floatingMenuBubble" class="fixed-menu-wrapper">
-  <button type="button" class="hamburger-menu-btn" id="assistiveBtn" onclick="toggleSidebar(event)" title="Ẩn hoặc hiện thanh điều hướng" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-controls="appSidebar" aria-expanded="false"><i data-lucide="panel-left"></i></button>
+  <button type="button" class="hamburger-menu-btn" id="assistiveBtn" onclick="toggleSidebar(event)" title="Ẩn hoặc hiện thanh điều hướng" aria-label="Ẩn hoặc hiện thanh điều hướng" aria-controls="appSidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
 </div>
 <!-- Modal Popup Hiển thị Thông tin Công việc & Copy gửi Zalo -->
 <div class="modal fade" id="jobInfoPopupModal" tabindex="-1">
@@ -3575,7 +4326,7 @@
       <div class="modal-body">
         <div class="info-popup-block">
           <label for="infoPopupZaloText" class="info-popup-label">Nội dung công việc:</label>
-          <textarea id="infoPopupZaloText" class="form-control font-monospace" rows="5" autocomplete="off"></textarea>
+          <textarea id="infoPopupZaloText" class="form-control font-monospace" rows="4" oninput="autoResizeInfoPopupZaloText()" autocomplete="off"></textarea>
         </div>
 
         <div class="info-popup-block">
@@ -3706,14 +4457,17 @@
             <select class="form-select form-select-sm fw-bold" name="maDangNhap" id="formMaDangNhap"></select>
           </div>
 
-          <div class="row">
+          <div class="row job-datetime-row">
             <div class="col-7">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label mb-0" id="primaryJobSectionLabel">Ngày thực hiện</label>
                 <span id="multiJobCountBadge" class="badge rounded-pill d-none" style="background: #fff1f2; color: #7b1113; border: 1px solid #fecdd3; font-size: 11px;">1 công việc</span>
               </div>
-              <div class="d-flex align-items-center gap-2">
-                <input type="date" class="form-control fw-semibold" name="ngay" id="formNgay" style="flex: 1 1 auto; min-width: 0;" required autocomplete="off">
+              <div class="d-flex align-items-center gap-1.5">
+                <div class="date-input-wrap">
+                  <input type="date" class="form-control fw-semibold" name="ngay" id="formNgay" style="width: 100%; min-width: 0;" required autocomplete="off">
+                  <button type="button" class="date-picker-trigger-btn" onclick="openDatePickerForInput('formNgay')" title="Mở lịch chọn ngày" aria-label="Mở lịch chọn ngày"><i data-lucide="calendar"></i></button>
+                </div>
                 <button type="button" id="btnAddExtraJobEntry" class="btn fw-bold d-inline-flex align-items-center justify-content-center" style="width: 39px; height: 39px; padding: 0; border-radius: 10px; border: 1px solid #fecdd3; background: #fff1f2; color: #7b1113; flex: 0 0 auto;" onclick="addExtraJobEntry()" title="Thêm công việc với ngày thực hiện khác" aria-label="Thêm công việc với ngày thực hiện khác">
                   <i data-lucide="plus"></i>
                 </button>
@@ -3893,16 +4647,14 @@
             </div>
           </div>
         </div>
-        <textarea id="qrStatementText" class="form-control font-monospace statement-textarea mb-3" rows="9" autocomplete="off"></textarea>
-
-        <div class="d-flex justify-content-between align-items-center gap-2 mt-2">
-          <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-light border btn-sm px-3" id="btnCopyDebtText" onclick="copyDebtText(this)">Copy</button>
-            <button type="button" class="btn btn-success btn-sm px-3 fw-bold text-white" id="btnPayStatementJobs" onclick="confirmPayStatementJobs()">Thanh toán</button>
-          </div>
-          <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Đóng</button>
-        </div>
+        <textarea id="qrStatementText" class="form-control font-monospace statement-textarea" rows="8" autocomplete="off"></textarea>
       </div>
+      <div class="modal-footer justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-light border btn-sm px-3" id="btnCopyDebtText" onclick="copyDebtText(this)">Copy</button>
+          <button type="button" class="btn btn-success btn-sm px-3 fw-bold text-white" id="btnPayStatementJobs" onclick="confirmPayStatementJobs()">Thanh toán</button>
+        </div>
+        <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Đóng</button>
       </div>
     </div>
   </div>
@@ -3920,12 +4672,12 @@
         <!-- Thanh chọn bộ lọc thời gian -->
         <div class="statement-filter-card mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
           <div class="d-flex align-items-center gap-2">
-            <label class="form-label small fw-bold text-secondary mb-0">📅 Kỳ báo cáo:</label>
-            <select id="reportMonthSelect" class="form-select form-select-sm fw-semibold shadow-sm" style="width: 185px;" onchange="updateFinancialReport()">
+            <label class="form-label small fw-bold text-secondary mb-0 text-nowrap flex-shrink-0">📅 Kỳ báo cáo:</label>
+            <select id="reportMonthSelect" class="form-select form-select-sm fw-semibold shadow-sm" style="width: 165px;" onchange="updateFinancialReport()">
               <option value="">Tất cả các tháng</option>
             </select>
           </div>
-          <div class="text-muted small" id="reportSubtitleModal" style="font-weight: 600;"></div>
+          <div class="text-muted small d-none" id="reportSubtitleModal" style="font-weight: 600;"></div>
         </div>
 
         <div class="row g-3 text-center">
@@ -4002,13 +4754,13 @@
         <div class="statement-filter-card mb-3">
           <label class="form-label small fw-bold text-secondary mb-1.5">Cấp phép trực tiếp tài khoản mới:</label>
           <div class="row g-2">
-            <div class="col-4">
+            <div class="col-6 col-sm-4">
               <input type="text" id="newAuthNoteInput" class="form-control" placeholder="Tài khoản..." autocomplete="username">
             </div>
-            <div class="col-4">
+            <div class="col-6 col-sm-4">
               <input type="password" id="newAuthCodeInput" class="form-control" placeholder="Mật khẩu..." autocomplete="new-password">
             </div>
-            <div class="col-4">
+            <div class="col-12 col-sm-4">
               <button type="button" class="btn btn-brand-primary w-100 h-100 auth-create-button" onclick="addAuthorizedCode()">Tạo tài khoản</button>
             </div>
           </div>
@@ -5229,11 +5981,26 @@
   function applyTaskListView() {
     const tableWrap = document.getElementById('masterTableContainer');
     const cardsWrap = document.getElementById('mobileCardsContainer');
-    const btn = document.getElementById('btnToggleMobileCards');
+    const toolbarCard = document.getElementById('tabChitietToolbarCard');
+    const hintText = document.getElementById('mobileViewHintText');
+    const btnCard = document.getElementById('btnMobileViewCard');
+    const btnTable = document.getElementById('btnMobileViewTable');
     if (!tableWrap || !cardsWrap) return;
     tableWrap.classList.toggle('d-none', isMobileCardView);
     cardsWrap.classList.toggle('d-none', !isMobileCardView);
-    if (btn) btn.innerText = isMobileCardView ? 'Xem dạng Bảng' : 'Xem dạng Thẻ';
+    if (toolbarCard) toolbarCard.classList.toggle('card-view-active', isMobileCardView);
+    if (hintText) {
+      hintText.innerText = isMobileCardView
+        ? 'Hiển thị dạng thẻ chi tiết'
+        : '↔️ Vuốt ngang bảng để xem đủ cột';
+    }
+    if (btnCard) btnCard.classList.toggle('is-active', isMobileCardView);
+    if (btnTable) btnTable.classList.toggle('is-active', !isMobileCardView);
+  }
+
+  function setMobileListView(useCardView) {
+    isMobileCardView = Boolean(useCardView);
+    applyTaskListView();
   }
 
   function toggleMobileListView() {
@@ -5785,6 +6552,19 @@
     return lines.join('\n');
   }
 
+  function autoResizeInfoPopupZaloText() {
+    const ta = document.getElementById('infoPopupZaloText');
+    if (!ta) return;
+    ta.style.height = 'auto';
+    const measured = ta.scrollHeight;
+    if (measured > 0) {
+      ta.style.height = Math.max(88, measured + 6) + 'px';
+      if (ta.scrollHeight > ta.clientHeight) {
+        ta.style.height = (ta.scrollHeight + 8) + 'px';
+      }
+    }
+  }
+
   function syncNoteToPopupZaloText() {
     const noteInp = document.getElementById('infoPopupGhiChuInput');
     const rowNumber = Number(noteInp.getAttribute('data-row'));
@@ -5792,6 +6572,7 @@
     if (!j) return;
     const savedMapLink = (j.mapLink || '').trim();
     document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink, noteInp.value);
+    autoResizeInfoPopupZaloText();
   }
 
   function openJobInfoPopup(rowNumber) {
@@ -5817,11 +6598,14 @@
     };
 
     document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink);
+    autoResizeInfoPopupZaloText();
 
     infoPopupCurrentRowNumber = rowNumber;
     resetInfoPopupAiBox();
     if (window.lucide) lucide.createIcons();
     jobInfoPopupModalInstance.show();
+    requestAnimationFrame(autoResizeInfoPopupZaloText);
+    setTimeout(autoResizeInfoPopupZaloText, 220);
   }
 
   let infoPopupCurrentRowNumber = null;
@@ -5869,6 +6653,7 @@
     const noteInp = document.getElementById('infoPopupGhiChuInput');
     if (noteInp) noteInp.value = getJobNote(j);
     document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink);
+    autoResizeInfoPopupZaloText();
   }
 
   async function runInfoPopupAiCommand() {
@@ -6295,6 +7080,10 @@
 
   function switchTab(tabKey) {
     document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+    const mobLich = document.getElementById('mob-nav-lich');
+    const mobChitiet = document.getElementById('mob-nav-chitiet');
+    if (mobLich) mobLich.classList.toggle('is-active', tabKey === 'lich');
+    if (mobChitiet) mobChitiet.classList.toggle('is-active', tabKey === 'chitiet');
     document.getElementById('tabLich').classList.add('d-none');
     document.getElementById('tabChitiet').classList.add('d-none');
 
@@ -6309,6 +7098,7 @@
       if (labelEl) labelEl.innerText = 'Quản lý & Danh sách';
       renderCalendar();
       if (window.lucide) lucide.createIcons();
+      if (isMobileSidebarViewport()) window.scrollTo({ top: 0, behavior: 'instant' });
     } else if (tabKey === 'chitiet') {
       const navChitiet = document.getElementById('nav-chitiet');
       if (navChitiet) navChitiet.classList.add('active');
@@ -6318,6 +7108,7 @@
       renderColumnVisibilityMenu();
       renderMasterTable();
       if (window.lucide) lucide.createIcons();
+      if (isMobileSidebarViewport()) window.scrollTo({ top: 0, behavior: 'instant' });
       if (document.getElementById('toggleScrollToToday')?.checked) {
         setTimeout(() => scrollToTodayInTaskList(false), 80);
       }
@@ -7342,11 +8133,12 @@
       }
     });
 
-    let subtitle = "";
-    if (reportMonth) subtitle += `(Tháng ${reportMonth})`;
-    if (selectedExecutor) subtitle += ` - Nhân sự: ${selectedExecutor}`;
-
-    document.getElementById('reportSubtitleModal').innerText = subtitle;
+    const subtitle = selectedExecutor ? `Nhân sự: ${selectedExecutor}` : '';
+    const subtitleEl = document.getElementById('reportSubtitleModal');
+    if (subtitleEl) {
+      subtitleEl.innerText = subtitle;
+      subtitleEl.classList.toggle('d-none', !subtitle);
+    }
     document.getElementById('repTotalRevenue').innerText = sumGiaTri.toLocaleString('vi-VN') + ' đ';
     document.getElementById('repTotalJobCount').innerText = `${filteredJobCount} công việc`;
     document.getElementById('repTotalCost').innerText = sumChiPhi.toLocaleString('vi-VN') + ' đ';
@@ -8077,6 +8869,29 @@
       });
       const csMenu = document.getElementById('menuFilterCostStatus');
       if (csMenu) csMenu.innerHTML = costStatusMenuHtml;
+
+      // Đồng bộ thanh chip lọc nhanh cho điện thoại (dùng được ngay cả khi xem dạng Thẻ)
+      const mobileFiltersBar = document.getElementById('mobileColumnFiltersBar');
+      if (mobileFiltersBar) {
+        const buildMobChip = (label, activeVal, menuHtml) => `
+          <div class="dropdown">
+            <button class="btn btn-sm dropdown-toggle mobile-filter-chip-btn ${activeVal ? 'is-filtered' : ''}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="chip-text">${activeVal ? escapeHtmlAttr(activeVal) : label}</span>
+              <span style="font-size: 9px; opacity: 0.7;">▾</span>
+            </button>
+            <ul class="dropdown-menu shadow-sm py-1" style="font-size: 13px; max-height: 240px; overflow-y: auto;">${menuHtml}</ul>
+          </div>
+        `;
+        const hasColFilter = Boolean(selectedCust || selectedExecutor || selectedStatus || selectedCostStatus);
+        mobileFiltersBar.innerHTML =
+          buildMobChip('Khách hàng', selectedCust, custMenuHtml) +
+          buildMobChip('Nhân sự', selectedExecutor, execMenuHtml) +
+          buildMobChip('Tình trạng', selectedStatus, statusMenuHtml) +
+          buildMobChip('TT Chi phí', selectedCostStatus, costStatusMenuHtml) +
+          (hasColFilter
+            ? `<button type="button" class="btn btn-sm mobile-filter-chip-btn is-filtered" onclick="filterJobTypeVal='';filterCustomerVal='';filterExecutorVal='';filterStatusVal='';filterCostStatusVal='';renderMasterTable(false);">✕ Bỏ lọc</button>`
+            : '');
+      }
     }, 50);
 
     let displayItems = [];
@@ -8373,15 +9188,19 @@
 
           const isCustFiltered = selectedCust && j.khachHang && j.khachHang.trim().toLowerCase() === selectedCust.toLowerCase();
           const safeCust = escapeJsQuotes(j.khachHang || '');
+          const mobileNoteStr = getJobNote(j);
+          const mobileNoteHtml = mobileNoteStr
+            ? `<div class="mobile-card-note">📝 <strong>Ghi chú:</strong> ${escapeHtmlAttr(mobileNoteStr).replace(/\n/g, '<br>')}</div>`
+            : '';
 
           cardsHtml += `
             <div ${mobileTodayIdAttr} class="mobile-job-card ${isToday ? 'card-today' : ''}">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <div class="d-flex align-items-center gap-1.5">
+              <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                <div class="d-flex align-items-center flex-wrap gap-1.5">
                   <span class="fw-bold text-dark" style="font-size: 13.5px;">${item.thu}, ${j.ngay}</span>
                   ${todayBadge}
                 </div>
-                <div class="dropdown">
+                <div class="dropdown flex-shrink-0">
                   <button class="dropdown-toggle status-pill ${statusPillClass}" type="button" data-bs-toggle="dropdown">
                     <span class="status-dot"></span>
                     <span>${j.tinhTrang}</span>
@@ -8405,6 +9224,7 @@
 
               <div class="small text-dark fw-semibold mb-1">⏰ Thời gian: <span class="fw-normal">${thoiGianDisplay}</span></div>
               <div class="small text-secondary mb-2">📍 Địa chỉ: ${diaChiText} ${mapBtnHtml}</div>
+              ${mobileNoteHtml}
 
               <div class="mobile-card-grid">
                 <div>
@@ -8509,6 +9329,18 @@
     }
   }
 
+  function openDatePickerForInput(inputOrBtn) {
+    const inp = typeof inputOrBtn === 'string'
+      ? document.getElementById(inputOrBtn)
+      : inputOrBtn?.closest('.date-input-wrap')?.querySelector('input[type="date"]');
+    if (!inp) return;
+    inp.focus();
+    if (typeof inp.showPicker === 'function') {
+      try { inp.showPicker(); return; } catch (e) {}
+    }
+    inp.click();
+  }
+
   function addExtraJobEntry() {
     const container = document.getElementById('extraJobEntriesContainer');
     if (!container) return;
@@ -8538,10 +9370,13 @@
           <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 11px; border-radius: 7px;" onclick="removeExtraJobEntry(${entryId})" title="Xóa công việc này">✕ Xóa</button>
         </div>
 
-        <div class="row g-2 mb-2">
+        <div class="row g-2 mb-2 job-datetime-row">
           <div class="col-7">
             <label class="form-label">Ngày thực hiện</label>
-            <input type="date" class="form-control fw-semibold extra-job-ngay" value="${defaultNextDate}" required autocomplete="off">
+            <div class="date-input-wrap">
+              <input type="date" class="form-control fw-semibold extra-job-ngay" value="${defaultNextDate}" required autocomplete="off">
+              <button type="button" class="date-picker-trigger-btn" onclick="openDatePickerForInput(this)" title="Mở lịch chọn ngày" aria-label="Mở lịch chọn ngày"><i data-lucide="calendar"></i></button>
+            </div>
           </div>
           <div class="col-5">
             <label class="form-label">Thời gian</label>
@@ -8613,6 +9448,7 @@
     `;
 
     container.insertAdjacentHTML('beforeend', cardHtml);
+    if (window.lucide) lucide.createIcons();
     updateMultiJobModalState();
     const addedCard = document.getElementById(`extraJobCard_${entryId}`);
     if (addedCard) {
@@ -10092,9 +10928,9 @@
     const sidebarUserName = document.getElementById('sidebarUserName');
     if (sidebarUserName) sidebarUserName.textContent = nameToShow || 'Chưa đăng nhập';
     if (nameToShow !== '') {
-      titleEl.innerText = `Lịch của ${nameToShow}`;
+      titleEl.innerText = `Quản lý lịch / ${nameToShow}`;
     } else {
-      titleEl.innerText = 'Lịch làm việc';
+      titleEl.innerText = 'Quản lý lịch';
     }
   }
 
@@ -11527,22 +12363,25 @@
   function positionCatalogSuggestMenu(inputEl) {
     if (!catalogSuggestMenuEl || !inputEl) return;
     const rect = inputEl.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const spaceBelow = vh - rect.bottom;
-    const menuMaxH = vw < 768 ? 230 : 210;
+    const vv = window.visualViewport;
+    const vw = vv ? vv.width : window.innerWidth;
+    const vh = vv ? vv.height : window.innerHeight;
+    const vTop = vv ? vv.offsetTop : 0;
+    const spaceBelow = (vTop + vh) - rect.bottom;
+    const spaceAbove = rect.top - vTop;
+    const menuMaxH = vw < 768 ? 220 : 210;
     const menuWidth = Math.min(rect.width, vw - 16);
     const leftPos = Math.max(8, Math.min(rect.left, vw - menuWidth - 8));
     catalogSuggestMenuEl.style.width = `${menuWidth}px`;
     catalogSuggestMenuEl.style.left = `${leftPos}px`;
-    if (spaceBelow < 160 && rect.top > spaceBelow) {
+    if (spaceBelow < 150 && spaceAbove > spaceBelow) {
       catalogSuggestMenuEl.style.top = 'auto';
-      catalogSuggestMenuEl.style.bottom = `${vh - rect.top + 4}px`;
-      catalogSuggestMenuEl.style.maxHeight = `${Math.min(menuMaxH, rect.top - 12)}px`;
+      catalogSuggestMenuEl.style.bottom = `${window.innerHeight - rect.top + 4}px`;
+      catalogSuggestMenuEl.style.maxHeight = `${Math.min(menuMaxH, Math.max(100, spaceAbove - 12))}px`;
     } else {
       catalogSuggestMenuEl.style.bottom = 'auto';
       catalogSuggestMenuEl.style.top = `${rect.bottom + 4}px`;
-      catalogSuggestMenuEl.style.maxHeight = `${Math.min(menuMaxH, Math.max(120, spaceBelow - 12))}px`;
+      catalogSuggestMenuEl.style.maxHeight = `${Math.min(menuMaxH, Math.max(110, spaceBelow - 12))}px`;
     }
   }
 
@@ -11679,6 +12518,10 @@
     selfAccountModalInstance = new bootstrap.Modal(document.getElementById('selfAccountModal'));
     reportModalInstance = new bootstrap.Modal(document.getElementById('reportModal'));
     jobInfoPopupModalInstance = new bootstrap.Modal(document.getElementById('jobInfoPopupModal'));
+    const jobInfoPopupEl = document.getElementById('jobInfoPopupModal');
+    if (jobInfoPopupEl) {
+      jobInfoPopupEl.addEventListener('shown.bs.modal', autoResizeInfoPopupZaloText);
+    }
     aiConfigModalInstance = new bootstrap.Modal(document.getElementById('aiConfigModal'));
     const aiConfigModalEl = document.getElementById('aiConfigModal');
     if (aiConfigModalEl) {
