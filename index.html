@@ -1003,6 +1003,112 @@
       border-radius: 6px;
     }
 
+    .event-card-layout {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .event-card-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .event-card-right-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+      max-width: 240px;
+    }
+
+    .event-weather-wrap {
+      display: inline-grid;
+      grid-template-columns: max-content;
+      justify-items: end;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .event-weather-badge {
+      grid-column: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: default;
+      transition: all 0.18s ease;
+    }
+    .event-weather-advice {
+      grid-column: 1;
+      width: 0;
+      min-width: 100%;
+      font-size: 11.5px;
+      line-height: 1.35;
+      text-align: left;
+      font-weight: 500;
+      color: #92400e;
+      word-break: break-word;
+    }
+    .event-weather-advice.is-danger {
+      color: #b91c1c;
+    }
+    @media (max-width: 480px) {
+      .event-card-layout {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .event-card-right-badges {
+        align-items: flex-start;
+        max-width: 100%;
+      }
+      .event-weather-wrap {
+        justify-items: start;
+        max-width: 100%;
+      }
+      .event-weather-advice {
+        text-align: left;
+      }
+    }
+    .event-weather-badge.is-loading {
+      background: #f8fafc;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      font-weight: 500;
+    }
+    .event-weather-badge.is-good {
+      background: #f0f9ff;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+    .event-weather-badge.is-warn {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    .event-weather-badge.is-danger {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+    .event-weather-badge.is-muted {
+      background: #f8fafc;
+      color: #64748b;
+      border-color: #e2e8f0;
+      font-weight: 500;
+    }
+
     /* Bảng Quản Lý (Tab 2): Bỏ đường kẻ dọc rườm rà, tăng padding thoáng đãng */
     #tabChitiet > .card {
       border-radius: 18px !important;
@@ -1596,6 +1702,61 @@
     }
 
     /* Chi tiết thông tin công việc card */
+    #jobInfoPopupModal .modal-header {
+      padding: 13px 18px 11px !important;
+    }
+    #jobInfoPopupModal .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px !important;
+    }
+    #jobInfoPopupModal .info-popup-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    #jobInfoPopupModal .info-popup-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin: 0;
+    }
+    #jobInfoPopupModal #infoPopupZaloText {
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      resize: vertical;
+    }
+    #jobInfoPopupModal #infoPopupGhiChuInput {
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background-color: #ffffff;
+      resize: vertical;
+    }
+    #jobInfoPopupModal #infoPopupAiBox {
+      margin-bottom: 0 !important;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    #jobInfoPopupModal .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 18px !important;
+      gap: 8px;
+    }
+    #jobInfoPopupModal .info-popup-action {
+      min-height: 32px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 0 13px;
+    }
     .info-detail-card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -2125,11 +2286,51 @@
   }
 
   /* Fix đồng bộ chiều cao & chống xuống dòng / lỗi mũi tên cho các ô nhập và select */
+  #jobModal #jobForm {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  /* Khoảng cách dọc giữa các ô do gap của form quyết định -> đều nhau tuyệt đối */
+  #jobModal #jobForm > .row {
+    --bs-gutter-x: 10px;
+    --bs-gutter-y: 0px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  #jobModal #jobForm > .row > [class*="col"] {
+    margin-top: 0 !important;
+  }
+  #jobModal .ai-quick-box {
+    margin-bottom: 0;
+  }
   #jobModal .form-label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     display: block;
+    height: 18px;
+    line-height: 18px !important;
+    margin-bottom: 5px !important;
+  }
+  /* Hàng nhãn "Ngày thực hiện" + badge cao bằng các nhãn khác */
+  #jobModal #jobForm .d-flex:has(> #primaryJobSectionLabel) {
+    height: 18px;
+    margin-bottom: 5px !important;
+  }
+  #jobModal #jobForm .d-flex:has(> #primaryJobSectionLabel) .form-label {
+    margin-bottom: 0 !important;
+  }
+  #jobModal #multiJobCountBadge {
+    line-height: 1;
+    padding: 3px 8px;
+  }
+  /* Chip tiền rỗng không chiếm chỗ -> ô tiền không bị hụt/lệch dưới */
+  #jobModal .money-quick-chips:empty {
+    display: none;
+  }
+  #jobModal #extraJobEntriesContainer {
+    margin-top: 0 !important;
   }
   #jobModal .form-control:not(textarea),
   #jobModal .form-select,
@@ -2164,17 +2365,27 @@
   }
   #jobModal .input-group {
     flex-wrap: nowrap !important;
+    gap: 8px;
+    align-items: center;
   }
   #jobModal .input-group .form-control {
     min-width: 0;
+    border-radius: 10px !important;
   }
   #jobModal .input-group .btn {
     height: 39px !important;
+    min-width: 92px;
+    border-radius: 10px !important;
+    margin-left: 0 !important;
     white-space: nowrap !important;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+  #jobModal .job-money-row {
+    padding-top: 11px;
+    border-top: 1px solid #f1f5f9;
   }
   #jobModal .ai-quick-actions .btn,
   #jobModal .btn-ai-analyze,
@@ -2457,23 +2668,13 @@
   }
 
   @media (max-width: 575.98px) {
-    /* Trên điện thoại nhỏ, cho Thời gian và Địa chỉ (+ nút Tạo map) xuống riêng 2 hàng để đủ chỗ nhập */
-    #jobModal #formThoiGian,
-    #jobModal .extra-job-thoigian {
-      width: 100%;
-    }
-    #jobModal .row:has(#formDiaChi) > .col-4,
-    #jobModal .row:has(#formDiaChi) > .col-8,
-    #jobModal .row:has(.extra-job-diachi) > .col-4,
-    #jobModal .row:has(.extra-job-diachi) > .col-8 {
-      flex: 0 0 100% !important;
-      max-width: 100% !important;
-      width: 100% !important;
+    #jobModal .input-group .btn {
+      min-width: 86px;
     }
     /* 3 ô tiền Giá trị / Đã cọc / Chi phí gọn gàng trên 1 hàng, không bị cắt số */
     #jobModal .row:has(#formGiaTri),
     #jobModal .row:has(.extra-job-giatri) {
-      --bs-gutter-x: 0.45rem !important;
+      --bs-gutter-x: 8px !important;
     }
     #jobModal input[name="giaTri"],
     #jobModal input[name="daCoc"],
@@ -2481,8 +2682,8 @@
     #jobModal .extra-job-giatri,
     #jobModal .extra-job-dacoc,
     #jobModal .extra-job-chiphi {
-      padding-left: 6px !important;
-      padding-right: 6px !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
       font-size: 12.5px !important;
     }
   }
@@ -3019,6 +3220,7 @@
       </div>
       <div class="dropdown-menu dropdown-menu-end sidebar-account-dropdown">
         <button type="button" class="menu-action-item" id="btnMenuSelfAccount" onclick="closeSidebarAccountMenu(); openSelfAccountModal(); closeSidebar()"><span class="menu-icon-wrap"><i data-lucide="user-cog"></i></span><span>Quản lý tài khoản</span></button>
+        <button type="button" class="menu-action-item" id="btnMenuAiConfig" onclick="closeSidebarAccountMenu(); openAiConfigModal(); closeSidebar()"><span class="menu-icon-wrap"><i data-lucide="sparkles"></i></span><span>Cấu hình trợ lý AI</span></button>
         <button type="button" class="menu-action-item danger" onclick="closeSidebarAccountMenu(); logoutCode(); closeSidebar()"><span class="menu-icon-wrap"><i data-lucide="log-out"></i></span><span>Đăng xuất</span></button>
       </div>
     </div>  </aside>
@@ -3221,42 +3423,18 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        <div class="info-detail-card">
-          <div class="job-info-row">
-            <div class="job-info-label">Ngày thực hiện</div>
-            <div class="job-info-val fw-bold text-dark" id="infoPopupNgay">-</div>
-          </div>
-          <div class="job-info-row">
-            <div class="job-info-label">Công việc</div>
-            <div class="job-info-val"><span class="badge rounded-pill px-2.5 py-1" style="background:#fff1f2; color:#9f1239; border:1px solid #fecdd3; font-size: 12px; font-weight: 700;" id="infoPopupCongViec">-</span></div>
-          </div>
-          <div class="job-info-row">
-            <div class="job-info-label">Thời gian</div>
-            <div class="job-info-val" id="infoPopupThoiGian">-</div>
-          </div>
-          <div class="job-info-row">
-            <div class="job-info-label">Địa chỉ</div>
-            <div class="job-info-val" id="infoPopupDiaChi">-</div>
-          </div>
-          <div class="job-info-row">
-            <div class="job-info-label">Khách hàng</div>
-            <div class="job-info-val text-primary fw-bold" id="infoPopupKhachHang">-</div>
-          </div>
-          <div class="job-info-row">
-            <div class="job-info-label">Người thực hiện</div>
-            <div class="job-info-val text-success fw-semibold" id="infoPopupNguoiThucHien">-</div>
-          </div>
-          <div class="job-info-row align-items-start">
-            <div class="job-info-label pt-1">Ghi chú</div>
-            <div class="job-info-val">
-              <textarea id="infoPopupGhiChuInput" class="form-control form-control-sm" rows="2" placeholder="Nhập hoặc sửa ghi chú trực tiếp tại đây..." oninput="onInfoPopupNoteInput(this)" style="font-size: 13px; background-color: #ffffff;" autocomplete="off"></textarea>
+        <div class="info-popup-block">
+          <label for="infoPopupZaloText" class="info-popup-label">Nội dung công việc:</label>
+          <textarea id="infoPopupZaloText" class="form-control font-monospace" rows="5" autocomplete="off"></textarea>
+        </div>
 
-            </div>
-          </div>
+        <div class="info-popup-block">
+          <label for="infoPopupGhiChuInput" class="info-popup-label">Ghi chú:</label>
+          <textarea id="infoPopupGhiChuInput" class="form-control" rows="2" placeholder="Nhập hoặc sửa ghi chú trực tiếp tại đây..." oninput="onInfoPopupNoteInput(this)" autocomplete="off"></textarea>
         </div>
 
         <!-- Mục nhập lệnh cho AI thực hiện trực tiếp trong Chi Tiết Thông Tin Công Việc -->
-        <div id="infoPopupAiBox" class="ai-quick-box is-edit-mode mb-2.5">
+        <div id="infoPopupAiBox" class="ai-quick-box is-edit-mode">
           <div class="ai-quick-header">
             <div class="ai-quick-title-wrap">
               <span class="ai-quick-title">
@@ -3282,19 +3460,15 @@
           </div>
           <div id="infoPopupAiFeedback" class="ai-result-summary d-none"></div>
         </div>
-
-        <label class="form-label small fw-bold text-secondary mb-1.5">Nội dung tin nhắn gửi Zalo:</label>
-        <textarea id="infoPopupZaloText" class="form-control font-monospace mb-3" rows="6" style="font-size: 12.5px; background-color: #f8fafc;" autocomplete="off"></textarea>
-
-        <div class="d-flex justify-content-between align-items-center">
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light border btn-sm px-3 info-popup-action" id="btnEditFromInfoPopup">Sửa</button>
-            <button type="button" class="btn btn-light border btn-sm px-3 info-popup-action text-danger" id="btnDeleteFromInfoPopup">Xoá</button>
-          </div>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-light border btn-sm px-3 info-popup-action" id="btnCopyJobInfoZalo" onclick="copyJobInfoZalo(this)">Copy</button>
-            <button type="button" class="btn btn-light border btn-sm px-3 info-popup-action" data-bs-dismiss="modal">Đóng</button>
-          </div>
+      </div>
+      <div class="modal-footer">
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-light border btn-sm info-popup-action" id="btnEditFromInfoPopup">Sửa</button>
+          <button type="button" class="btn btn-light border btn-sm info-popup-action text-danger" id="btnDeleteFromInfoPopup">Xoá</button>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-light border btn-sm info-popup-action" id="btnCopyJobInfoZalo" onclick="copyJobInfoZalo(this)">Copy</button>
+          <button type="button" class="btn btn-light border btn-sm info-popup-action" data-bs-dismiss="modal">Đóng</button>
         </div>
       </div>
       
@@ -3359,10 +3533,6 @@
                 </span>
                 <span id="aiEngineBadge" class="ai-engine-badge">AI</span>
               </div>
-              <button type="button" id="btnAiConfigTrigger" class="ai-config-trigger" onclick="openAiConfigModal()" title="Cấu hình Gemini AI">
-                <i data-lucide="settings-2"></i>
-                <span>Cài đặt AI</span>
-              </button>
             </div>
             <textarea id="aiQuickInput" class="form-control ai-quick-textarea" rows="2" placeholder="Dán tin nhắn khách gửi... VD: chụp phóng sự Trang sáng 20/2 tại đoàn tùng thanh miện" onkeydown="handleAiQuickKeydown(event)" autocomplete="off"></textarea>
             <div class="ai-quick-actions">
@@ -3381,26 +3551,31 @@
             <div id="aiQuickFeedback" class="ai-result-summary d-none"></div>
           </div>
           
-          <div class="row g-2.5 mb-2.5">
-            <div class="col-12 d-none mb-2" id="adminOwnerCodeGroup">
-              <label class="form-label text-danger">👤 Tài khoản (Tài khoản)</label>
-              <select class="form-select form-select-sm fw-bold" name="maDangNhap" id="formMaDangNhap"></select>
-            </div>
-            <div class="col-12 mb-2">
+          <div class="d-none" id="adminOwnerCodeGroup">
+            <label class="form-label text-danger">👤 Tài khoản (Tài khoản)</label>
+            <select class="form-select form-select-sm fw-bold" name="maDangNhap" id="formMaDangNhap"></select>
+          </div>
+
+          <div class="row">
+            <div class="col-7">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label mb-0" id="primaryJobSectionLabel">Ngày thực hiện</label>
                 <span id="multiJobCountBadge" class="badge rounded-pill d-none" style="background: #fff1f2; color: #7b1113; border: 1px solid #fecdd3; font-size: 11px;">1 công việc</span>
               </div>
               <div class="d-flex align-items-center gap-2">
-                <input type="date" class="form-control fw-semibold" name="ngay" id="formNgay" style="width: 168px; max-width: calc(100% - 48px); flex: 0 0 auto;" required autocomplete="off">
+                <input type="date" class="form-control fw-semibold" name="ngay" id="formNgay" style="flex: 1 1 auto; min-width: 0;" required autocomplete="off">
                 <button type="button" id="btnAddExtraJobEntry" class="btn fw-bold d-inline-flex align-items-center justify-content-center" style="width: 39px; height: 39px; padding: 0; border-radius: 10px; border: 1px solid #fecdd3; background: #fff1f2; color: #7b1113; flex: 0 0 auto;" onclick="addExtraJobEntry()" title="Thêm công việc với ngày thực hiện khác" aria-label="Thêm công việc với ngày thực hiện khác">
                   <i data-lucide="plus"></i>
                 </button>
               </div>
             </div>
+            <div class="col-5">
+              <label class="form-label">Thời gian</label>
+              <input type="text" class="form-control" name="thoiGian" id="formThoiGian" placeholder="VD: 7h - 11h" autocomplete="off">
+            </div>
           </div>
 
-          <div class="row g-2.5 mb-2.5">
+          <div class="row">
             <div class="col-6">
               <label class="form-label">Công việc</label>
               <input type="text" class="form-control" name="congViec" id="formCongViec" data-catalog-type="jobTypes" placeholder="Nhập hoặc chọn công việc..." autocomplete="off" oninput="if(this.value.length===1) this.value=capitalizeFirstLetter(this.value)" onblur="this.value=capitalizeFirstLetter(this.value)" required>
@@ -3416,7 +3591,7 @@
             </div>
           </div>
 
-          <div class="row g-2.5 mb-2.5">
+          <div class="row">
             <div class="col-6">
               <label class="form-label">Khách hàng</label>
               <input type="text" class="form-control" name="khachHang" id="formKhachHang" data-catalog-type="customerList" placeholder="Nhập hoặc chọn khách hàng..." autocomplete="off" oninput="this.value=this.value.replace(/(^|\s+)(\S)/g, (m, s, c) => s + c.toLocaleUpperCase('vi-VN'))" onblur="this.value=capitalizeAllWords(this.value)" required>
@@ -3428,35 +3603,29 @@
               <datalist id="listNguoiThucHien"></datalist>
             </div>
           </div>
-          
-          <div class="row g-2.5 mb-2.5">
-            <div class="col-4">
-              <label class="form-label">Thời gian</label>
-              <input type="text" class="form-control" name="thoiGian" id="formThoiGian" autocomplete="off">
-            </div>
-            <div class="col-8">
-              <label class="form-label">Địa chỉ</label>
-              <div class="input-group">
-                <input type="text" class="form-control" name="diaChi" id="formDiaChi" autocomplete="off">
-                <button class="btn btn-outline-secondary" type="button" onclick="generateMapLinkFromDetail(this)" title="Tạo link Google Maps từ địa chỉ">Tạo map</button>
-              </div>
+
+          <div>
+            <label class="form-label">Địa chỉ</label>
+            <div class="input-group">
+              <input type="text" class="form-control" name="diaChi" id="formDiaChi" placeholder="Nhập địa chỉ thực hiện..." autocomplete="off">
+              <button class="btn btn-outline-secondary" type="button" onclick="generateMapLinkFromDetail(this)" title="Tạo link Google Maps từ địa chỉ">Tạo map</button>
             </div>
           </div>
-          
-          <div class="mb-2.5">
+
+          <div>
             <label class="form-label text-success">Link Google Maps</label>
             <div class="input-group">
-              <input type="text" class="form-control" name="mapLink" id="formMapLink" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+              <input type="text" class="form-control" name="mapLink" id="formMapLink" placeholder="Dán link Google Maps..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
               <button class="btn btn-outline-success" type="button" onclick="fetchAddressFromMap(this)" title="Trích xuất địa chỉ tự động vào ô Địa chỉ">Lấy địa chỉ</button>
             </div>
           </div>
 
-          <div class="mb-2.5">
+          <div>
             <label class="form-label">Ghi chú công việc</label>
             <textarea class="form-control" name="ghiChu" id="formGhiChu" rows="2" placeholder="Nhập ghi chú thêm cho công việc (nếu có)..." autocomplete="off"></textarea>
           </div>
 
-          <div class="row g-2.5 pt-1">
+          <div class="row job-money-row">
             <div class="col-4">
               <label class="form-label">Giá trị</label>
               <input type="text" inputmode="numeric" class="form-control fw-semibold text-primary" name="giaTri" id="formGiaTri" oninput="handleMoneyInput(this, 'chipsGiaTri')" onblur="formatMoneyBlur(this)" autocomplete="off">
@@ -3474,7 +3643,7 @@
             </div>
           </div>
 
-          <div id="extraJobEntriesContainer" class="mt-3 d-none"></div>
+          <div id="extraJobEntriesContainer" class="mt-2 d-none"></div>
         </form>
       </div>
       <div class="modal-footer justify-content-between">
@@ -5479,21 +5648,8 @@
     const j = allJobs.find(item => item.rowNumber === rowNumber);
     if (!j) return;
 
-    const parsed = getJobTimeAndAddress(j);
-    const ngayFull = j.thu ? `${j.thu}, ${j.ngay}` : j.ngay;
-    const congViecStr = j.congViec || 'Chưa cập nhật';
-    const thoiGianStr = parsed.thoiGian || 'Chưa cập nhật';
-    const diaChiText = parsed.diaChi || 'Chưa cập nhật';
-    const khachHangStr = j.khachHang || 'Chưa cập nhật';
-    const nguoiThucHienStr = j.nguoiThucHien || 'Chưa phân công';
     const savedMapLink = (j.mapLink || '').trim();
-
-    document.getElementById('infoPopupNgay').innerText = ngayFull;
-    document.getElementById('infoPopupCongViec').innerText = congViecStr;
-    document.getElementById('infoPopupThoiGian').innerText = thoiGianStr;
     const ghiChuStr = getJobNote(j);
-    document.getElementById('infoPopupKhachHang').innerText = khachHangStr;
-    document.getElementById('infoPopupNguoiThucHien').innerText = nguoiThucHienStr;
     const noteInp = document.getElementById('infoPopupGhiChuInput');
     noteInp.value = ghiChuStr;
     noteInp.setAttribute('data-row', rowNumber);
@@ -5510,11 +5666,6 @@
       deleteJobFromTable(rowNumber);
     };
 
-    let addrHtml = `<span>${diaChiText}</span>`;
-    if (savedMapLink) {
-      addrHtml += `<div class="mt-1.5"><a href="${savedMapLink}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold text-decoration-none" style="font-size: 10px; border-radius: 7px;">📍 Mở Bản Đồ</a></div>`;
-    }
-    document.getElementById('infoPopupDiaChi').innerHTML = addrHtml;
     document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink);
 
     infoPopupCurrentRowNumber = rowNumber;
@@ -5564,21 +5715,9 @@
   function refreshOpenJobInfoPopupFields(rowNumber) {
     const j = allJobs.find(item => item.rowNumber === rowNumber);
     if (!j) return;
-    const parsed = getJobTimeAndAddress(j);
-    const ngayFull = j.thu ? `${j.thu}, ${j.ngay}` : j.ngay;
     const savedMapLink = (j.mapLink || '').trim();
-    document.getElementById('infoPopupNgay').innerText = ngayFull;
-    document.getElementById('infoPopupCongViec').innerText = j.congViec || 'Chưa cập nhật';
-    document.getElementById('infoPopupThoiGian').innerText = parsed.thoiGian || 'Chưa cập nhật';
-    document.getElementById('infoPopupKhachHang').innerText = j.khachHang || 'Chưa cập nhật';
-    document.getElementById('infoPopupNguoiThucHien').innerText = j.nguoiThucHien || 'Chưa phân công';
     const noteInp = document.getElementById('infoPopupGhiChuInput');
     if (noteInp) noteInp.value = getJobNote(j);
-    let addrHtml = `<span>${parsed.diaChi || 'Chưa cập nhật'}</span>`;
-    if (savedMapLink) {
-      addrHtml += `<div class="mt-1.5"><a href="${savedMapLink}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold text-decoration-none" style="font-size: 10px; border-radius: 7px;">📍 Mở Bản Đồ</a></div>`;
-    }
-    document.getElementById('infoPopupDiaChi').innerHTML = addrHtml;
     document.getElementById('infoPopupZaloText').value = buildZaloJobText(j, savedMapLink);
   }
 
@@ -6087,8 +6226,6 @@
         if (btnManageAuth) btnManageAuth.classList.toggle('d-none', !isAdminAccount);
         const btnExportBackup = document.getElementById('btnMenuExportBackup');
         if (btnExportBackup) btnExportBackup.classList.toggle('d-none', !isAdminAccount);
-        const btnAiCfg = document.getElementById('btnAiConfigTrigger');
-        if (btnAiCfg) btnAiCfg.classList.remove('d-none');
         const filterAuthSelect = document.getElementById('filterAuthCodeCalendar');
         if (filterAuthSelect) filterAuthSelect.classList.toggle('d-none', !isAdminAccount);
 
@@ -6257,6 +6394,405 @@
     renderSelectedDayJobs();
   }
 
+  const VN_LOCATION_COORDS = {
+    'ha noi': { lat: 21.0285, lon: 105.8542, label: 'Hà Nội' },
+    'hai duong': { lat: 20.9373, lon: 106.3146, label: 'Hải Dương' },
+    'hung yen': { lat: 20.6464, lon: 106.0511, label: 'Hưng Yên' },
+    'hai phong': { lat: 20.8449, lon: 106.6881, label: 'Hải Phòng' },
+    'bac ninh': { lat: 21.1861, lon: 106.0763, label: 'Bắc Ninh' },
+    'bac giang': { lat: 21.2731, lon: 106.1946, label: 'Bắc Giang' },
+    'thai binh': { lat: 20.4463, lon: 106.3366, label: 'Thái Bình' },
+    'nam dinh': { lat: 20.4388, lon: 106.1621, label: 'Nam Định' },
+    'ninh binh': { lat: 20.2506, lon: 105.9745, label: 'Ninh Bình' },
+    'ha nam': { lat: 20.5411, lon: 105.9139, label: 'Hà Nam' },
+    'quang ninh': { lat: 21.0064, lon: 107.2925, label: 'Quảng Ninh' },
+    'ha long': { lat: 20.9599, lon: 107.0425, label: 'Hạ Long' },
+    'vinh phuc': { lat: 21.3089, lon: 105.6049, label: 'Vĩnh Phúc' },
+    'phu tho': { lat: 21.3227, lon: 105.4020, label: 'Phú Thọ' },
+    'thai nguyen': { lat: 21.5942, lon: 105.8482, label: 'Thái Nguyên' },
+    'lang son': { lat: 21.8537, lon: 106.7615, label: 'Lạng Sơn' },
+    'hoa binh': { lat: 20.8133, lon: 105.3383, label: 'Hòa Bình' },
+    'thanh hoa': { lat: 19.8067, lon: 105.7852, label: 'Thanh Hóa' },
+    'nghe an': { lat: 18.6796, lon: 105.6813, label: 'Nghệ An' },
+    'ha tinh': { lat: 18.3428, lon: 105.9057, label: 'Hà Tĩnh' },
+    'hue': { lat: 16.4637, lon: 107.5909, label: 'Huế' },
+    'da nang': { lat: 16.0544, lon: 108.2022, label: 'Đà Nẵng' },
+    'nha trang': { lat: 12.2388, lon: 109.1967, label: 'Nha Trang' },
+    'da lat': { lat: 11.9404, lon: 108.4583, label: 'Đà Lạt' },
+    'vung tau': { lat: 10.3460, lon: 107.0843, label: 'Vũng Tàu' },
+    'ho chi minh': { lat: 10.8231, lon: 106.6297, label: 'TP.HCM' },
+    'sai gon': { lat: 10.8231, lon: 106.6297, label: 'TP.HCM' },
+    'tp hcm': { lat: 10.8231, lon: 106.6297, label: 'TP.HCM' },
+    'can tho': { lat: 10.0452, lon: 105.7469, label: 'Cần Thơ' },
+    'thanh mien': { lat: 20.7806, lon: 106.2378, label: 'Thanh Miện, Hải Dương' },
+    'cam giang': { lat: 20.9508, lon: 106.2206, label: 'Cẩm Giàng, Hải Dương' },
+    'phuc dien': { lat: 20.9425, lon: 106.2156, label: 'KCN Phúc Điền, Hải Dương' },
+    'gia loc': { lat: 20.8696, lon: 106.3017, label: 'Gia Lộc, Hải Dương' },
+    'binh giang': { lat: 20.8758, lon: 106.1917, label: 'Bình Giang, Hải Dương' },
+    'tu ky': { lat: 20.8208, lon: 106.4050, label: 'Tứ Kỳ, Hải Dương' },
+    'ninh giang': { lat: 20.7317, lon: 106.3944, label: 'Ninh Giang, Hải Dương' },
+    'nam sach': { lat: 20.9994, lon: 106.3389, label: 'Nam Sách, Hải Dương' },
+    'chi linh': { lat: 21.1167, lon: 106.3833, label: 'Chí Linh, Hải Dương' },
+    'kinh mon': { lat: 20.9903, lon: 106.5494, label: 'Kinh Môn, Hải Dương' },
+    'kim thanh': { lat: 20.9564, lon: 106.5067, label: 'Kim Thành, Hải Dương' },
+    'thanh ha': { lat: 20.8969, lon: 106.4472, label: 'Thanh Hà, Hải Dương' }
+  };
+
+  const JOB_GEO_CACHE_KEY = 'letan_weather_geo_cache_v1';
+  const JOB_WEATHER_CACHE_KEY = 'letan_weather_data_cache_v2';
+  const jobGeoMemCache = {};
+  const jobGeoPending = {};
+  const jobWeatherMemCache = {};
+  const jobWeatherPending = {};
+  let weatherRenderToken = 0;
+
+  function normalizeWeatherLocationKey(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9\s,]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function escapeHtmlAttr(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function readLocalCacheEntry(storageKey, entryKey, ttlMs) {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return null;
+      const store = JSON.parse(raw);
+      const item = store && store[entryKey];
+      if (!item || !item.ts) return null;
+      if (Date.now() - item.ts > ttlMs) return null;
+      return item.val;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeLocalCacheEntry(storageKey, entryKey, val, maxEntries = 80) {
+    try {
+      let store = {};
+      const raw = localStorage.getItem(storageKey);
+      if (raw) store = JSON.parse(raw) || {};
+      store[entryKey] = { ts: Date.now(), val };
+      const keys = Object.keys(store);
+      if (keys.length > maxEntries) {
+        keys.sort((a, b) => (store[a].ts || 0) - (store[b].ts || 0));
+        keys.slice(0, keys.length - maxEntries).forEach(k => delete store[k]);
+      }
+      localStorage.setItem(storageKey, JSON.stringify(store));
+    } catch (e) {}
+  }
+
+  function extractCoordsFromMapLinkDirect(mapLink) {
+    const raw = String(mapLink || '').trim();
+    if (!raw) return null;
+    let decoded = raw;
+    try { decoded = decodeURIComponent(raw); } catch (e) {}
+    const patterns = [
+      /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+      /(?:query|q|ll|center|daddr|saddr)=(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/,
+      /\/search\/(-?\d+\.\d+)\s*,\s*\+?(-?\d+\.\d+)/,
+      /@(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/,
+      /^\(?(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\)?$/
+    ];
+    for (const re of patterns) {
+      const m = decoded.match(re);
+      if (m) {
+        const lat = parseFloat(m[1]);
+        const lon = parseFloat(m[2]);
+        if (!isNaN(lat) && !isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+          return { lat, lon, label: '' };
+        }
+      }
+    }
+    return null;
+  }
+
+  function lookupBuiltinVnLocation(normAddr) {
+    if (!normAddr) return null;
+    if (VN_LOCATION_COORDS[normAddr]) return VN_LOCATION_COORDS[normAddr];
+    const clean = normAddr.replace(/^(tp|tinh|huyen|thi xa|quan|xa|phuong)\s+/i, '').trim();
+    if (VN_LOCATION_COORDS[clean]) return VN_LOCATION_COORDS[clean];
+    const keys = Object.keys(VN_LOCATION_COORDS).sort((a, b) => b.length - a.length);
+    for (const k of keys) {
+      if (normAddr.includes(k)) return VN_LOCATION_COORDS[k];
+    }
+    return null;
+  }
+
+  async function resolveJobWeatherCoords(diaChi, mapLink) {
+    const direct = extractCoordsFromMapLinkDirect(mapLink);
+    if (direct) {
+      return { lat: direct.lat, lon: direct.lon, label: (diaChi || '').trim() || 'Vị trí trên bản đồ' };
+    }
+
+    const rawAddr = String(diaChi || '').trim();
+    if (!rawAddr) return null;
+
+    const normKey = normalizeWeatherLocationKey(rawAddr);
+    if (!normKey) return null;
+
+    if (VN_LOCATION_COORDS[normKey]) return VN_LOCATION_COORDS[normKey];
+    const strippedDirect = normKey.replace(/^(tp|tinh|huyen|thi xa|quan)\s+/i, '').trim();
+    if (VN_LOCATION_COORDS[strippedDirect]) return VN_LOCATION_COORDS[strippedDirect];
+
+    if (jobGeoMemCache[normKey] !== undefined) return jobGeoMemCache[normKey];
+    const cached = readLocalCacheEntry(JOB_GEO_CACHE_KEY, normKey, 30 * 24 * 3600 * 1000);
+    if (cached) {
+      jobGeoMemCache[normKey] = cached;
+      return cached;
+    }
+
+    if (jobGeoPending[normKey]) return jobGeoPending[normKey];
+
+    const promise = (async () => {
+      try {
+        const candidates = [rawAddr];
+        const commaParts = rawAddr.split(/[,-]/).map(s => s.trim()).filter(Boolean);
+        if (commaParts.length >= 2) {
+          candidates.push(commaParts.slice(-2).join(', '));
+          candidates.push(commaParts[commaParts.length - 1]);
+        }
+
+        for (const q of candidates) {
+          try {
+            const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=vn&limit=1&accept-language=vi&q=${encodeURIComponent(q)}`;
+            const res = await window.fetch(nomUrl);
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data) && data.length > 0 && data[0].lat && data[0].lon) {
+                const found = {
+                  lat: parseFloat(data[0].lat),
+                  lon: parseFloat(data[0].lon),
+                  label: q
+                };
+                jobGeoMemCache[normKey] = found;
+                writeLocalCacheEntry(JOB_GEO_CACHE_KEY, normKey, found);
+                return found;
+              }
+            }
+          } catch (e) {}
+        }
+
+        try {
+          const omQuery = commaParts.length > 0 ? commaParts[commaParts.length - 1] : rawAddr;
+          const omUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(omQuery)}&count=1&language=vi&countryCode=VN`;
+          const omRes = await window.fetch(omUrl);
+          if (omRes.ok) {
+            const omData = await omRes.json();
+            if (omData && Array.isArray(omData.results) && omData.results.length > 0) {
+              const r = omData.results[0];
+              const found = { lat: r.latitude, lon: r.longitude, label: r.name || omQuery };
+              jobGeoMemCache[normKey] = found;
+              writeLocalCacheEntry(JOB_GEO_CACHE_KEY, normKey, found);
+              return found;
+            }
+          }
+        } catch (e) {}
+
+        const builtin = lookupBuiltinVnLocation(normKey);
+        if (builtin) {
+          jobGeoMemCache[normKey] = builtin;
+          writeLocalCacheEntry(JOB_GEO_CACHE_KEY, normKey, builtin);
+          return builtin;
+        }
+      } finally {
+        delete jobGeoPending[normKey];
+      }
+      jobGeoMemCache[normKey] = null;
+      return null;
+    })();
+
+    jobGeoPending[normKey] = promise;
+    return promise;
+  }
+
+  function classifyJobWeather(daily, locationLabel) {
+    const code = Number(daily.weather_code?.[0] ?? -1);
+    const tMax = daily.temperature_2m_max?.[0];
+    const tMin = daily.temperature_2m_min?.[0];
+    const rainProb = Number(daily.precipitation_probability_max?.[0] ?? 0);
+    const rainMm = Number(daily.precipitation_sum?.[0] ?? 0);
+    const windMax = Number(daily.wind_speed_10m_max?.[0] ?? 0);
+
+    const tempStr = (typeof tMin === 'number' && typeof tMax === 'number')
+      ? `${Math.round(tMin)}–${Math.round(tMax)}°C`
+      : (typeof tMax === 'number' ? `${Math.round(tMax)}°C` : '');
+
+    let desc = 'Thời tiết ổn định';
+    let icon = '🌤️';
+    let level = 'is-good';
+    let advice = '';
+
+    const isThunder = [95, 96, 99].includes(code);
+    const isHeavyRain = [65, 82].includes(code) || rainMm >= 15;
+    const isRain = [51, 53, 55, 56, 57, 61, 63, 66, 67, 80, 81].includes(code) || rainProb >= 50 || rainMm >= 1.5;
+    const isFog = [45, 48].includes(code);
+    const isOvercast = code === 3;
+    const isPartlyCloudy = code === 2;
+    const isClear = code === 0 || code === 1;
+
+    if (isThunder) {
+      icon = '⛈️';
+      desc = 'Giông bão';
+      level = 'is-danger';
+      advice = 'Lưu ý: Có giông sét, cần che chắn thiết bị & di chuyển sớm.';
+    } else if (isHeavyRain) {
+      icon = '🌧️';
+      desc = 'Mưa lớn';
+      level = 'is-danger';
+      advice = 'Lưu ý: Mưa lớn, nên mang áo mưa, bọc máy & phương án dự phòng.';
+    } else if (windMax >= 40) {
+      icon = '💨';
+      desc = 'Gió mạnh';
+      level = 'is-danger';
+      advice = 'Lưu ý: Gió lớn, cẩn thận chân đèn, flycam & phụ kiện ngoài trời.';
+    } else if (isRain) {
+      icon = '🌦️';
+      desc = rainProb > 0 ? `Tỉ lệ mưa ${rainProb}%` : 'Tỉ lệ mưa';
+      level = 'is-warn';
+      advice = 'Lưu ý: Khả năng có mưa, nên mang theo đồ che máy và ô/áo mưa.';
+    } else if (typeof tMax === 'number' && tMax >= 36) {
+      icon = '🥵';
+      desc = 'Nắng nóng';
+      level = 'is-warn';
+      advice = 'Lưu ý: Trời nắng gắt, chú ý bảo vệ thiết bị tránh quá nhiệt.';
+    } else if (typeof tMin === 'number' && tMin <= 12) {
+      icon = '🥶';
+      desc = 'Trời rét';
+      level = 'is-warn';
+      advice = 'Lưu ý: Nhiệt độ thấp, mặc đủ ấm khi làm việc sớm/ngoài trời.';
+    } else if (isFog) {
+      icon = '🌫️';
+      desc = 'Sương mù';
+      level = 'is-good';
+    } else if (isOvercast) {
+      icon = '☁️';
+      desc = 'Nhiều mây';
+      level = 'is-good';
+    } else if (isPartlyCloudy) {
+      icon = '⛅';
+      desc = 'Ít mây';
+      level = 'is-good';
+    } else if (isClear) {
+      icon = '☀️';
+      desc = 'Nắng đẹp';
+      level = 'is-good';
+    }
+
+    const shortText = tempStr ? `${icon} ${desc} · ${tempStr}` : `${icon} ${desc}`;
+    const tooltipLines = [
+      `Thời tiết ${locationLabel ? 'tại ' + locationLabel : ''}`.trim(),
+      `• Tình trạng: ${desc}`,
+      tempStr ? `• Nhiệt độ: ${tempStr}` : '',
+      `• Tỉ lệ mưa: ${rainProb}% (${rainMm.toFixed(1)} mm)`,
+      `• Gió tối đa: ${Math.round(windMax)} km/h`,
+      advice ? `• ${advice}` : ''
+    ].filter(Boolean);
+
+    return {
+      level,
+      shortText,
+      advice,
+      tooltip: tooltipLines.join('\n')
+    };
+  }
+
+  async function fetchJobWeatherData(coords, isoDate) {
+    const cacheKey = `${coords.lat.toFixed(2)},${coords.lon.toFixed(2)}_${isoDate}`;
+    if (jobWeatherMemCache[cacheKey]) return jobWeatherMemCache[cacheKey];
+
+    const cached = readLocalCacheEntry(JOB_WEATHER_CACHE_KEY, cacheKey, 3 * 3600 * 1000);
+    if (cached) {
+      jobWeatherMemCache[cacheKey] = cached;
+      return cached;
+    }
+
+    if (jobWeatherPending[cacheKey]) return jobWeatherPending[cacheKey];
+
+    const promise = (async () => {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FHo_Chi_Minh&start_date=${isoDate}&end_date=${isoDate}`;
+        const res = await window.fetch(url);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || !data.daily || !Array.isArray(data.daily.time) || data.daily.time.length === 0) return null;
+        const parsed = classifyJobWeather(data.daily, coords.label);
+        jobWeatherMemCache[cacheKey] = parsed;
+        writeLocalCacheEntry(JOB_WEATHER_CACHE_KEY, cacheKey, parsed);
+        return parsed;
+      } catch (e) {
+        return null;
+      } finally {
+        delete jobWeatherPending[cacheKey];
+      }
+    })();
+
+    jobWeatherPending[cacheKey] = promise;
+    return promise;
+  }
+
+  async function hydrateSelectedDayWeatherBadges(tasks, renderToken) {
+    if (!Array.isArray(tasks) || tasks.length === 0) return;
+
+    const today = new Date();
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    await Promise.all(tasks.map(async task => {
+      const slotEl = document.getElementById(task.slotId);
+      if (!slotEl || renderToken !== weatherRenderToken) return;
+
+      const [y, m, d] = task.isoDate.split('-').map(Number);
+      const targetStart = new Date(y, m - 1, d);
+      const diffDays = Math.round((targetStart - todayStart) / 86400000);
+
+      if (diffDays > 15) {
+        slotEl.innerHTML = `<span class="event-weather-badge is-muted">🗓️ Dự báo trước 16 ngày</span>`;
+        return;
+      }
+      if (diffDays < -90) {
+        slotEl.innerHTML = '';
+        return;
+      }
+
+      const coords = await resolveJobWeatherCoords(task.diaChi, task.mapLink);
+      if (renderToken !== weatherRenderToken) return;
+      const elAfterGeo = document.getElementById(task.slotId);
+      if (!elAfterGeo) return;
+
+      if (!coords) {
+        elAfterGeo.innerHTML = `<span class="event-weather-badge is-muted">☁️ Chưa rõ vị trí</span>`;
+        return;
+      }
+
+      const weather = await fetchJobWeatherData(coords, task.isoDate);
+      if (renderToken !== weatherRenderToken) return;
+      const elFinal = document.getElementById(task.slotId);
+      if (!elFinal) return;
+
+      if (!weather) {
+        elFinal.innerHTML = `<span class="event-weather-badge is-muted">☁️ Chưa có thời tiết</span>`;
+        return;
+      }
+
+      const adviceHtml = weather.advice
+        ? `<div class="event-weather-advice ${weather.level === 'is-danger' ? 'is-danger' : ''}">${escapeHtmlAttr(weather.advice)}</div>`
+        : '';
+      elFinal.innerHTML = `<div class="event-weather-wrap"><span class="event-weather-badge ${weather.level}">${weather.shortText}</span>${adviceHtml}</div>`;
+    }));
+  }
+
   function renderSelectedDayJobs() {
     const parts = selectedDateIso.split('-');
     const formatted = `${parts[2]}/${parts[1]}/${parts[0]}`;
@@ -6304,8 +6840,10 @@
       return;
     }
 
+    const renderToken = ++weatherRenderToken;
+    const weatherTasks = [];
     let html = '';
-    dayJobs.forEach(j => {
+    dayJobs.forEach((j, idx) => {
       const parsed = getJobTimeAndAddress(j);
       const hasDiaChi = Boolean(parsed.diaChi && parsed.diaChi.trim() !== '');
       const hasMapLink = Boolean(j.mapLink && j.mapLink.trim() !== '');
@@ -6317,6 +6855,18 @@
         mapStatusBadgeHtml = `<span class="badge bg-light text-secondary border">Chưa có maps</span>`;
       } else {
         mapStatusBadgeHtml = `<a href="${j.mapLink.trim()}" target="_blank" class="badge bg-success text-decoration-none">📍 Mở Bản Đồ</a>`;
+      }
+
+      let weatherSlotHtml = '';
+      if (hasDiaChi || hasMapLink) {
+        const slotId = `jobWeatherSlot_${renderToken}_${idx}`;
+        weatherSlotHtml = `<div id="${slotId}"><span class="event-weather-badge is-loading">⏳ Thời tiết...</span></div>`;
+        weatherTasks.push({
+          slotId,
+          diaChi: parsed.diaChi || '',
+          mapLink: j.mapLink || '',
+          isoDate: selectedDateIso
+        });
       }
 
       let timeAndAddrHtml = '';
@@ -6341,21 +6891,27 @@
         : '';
 
       html += `<div class="event-item-card ${isJobDone ? 'event-done' : ''}">
-        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-          <div class="d-flex align-items-center flex-wrap gap-2">
-            <span class="badge rounded-pill px-2.5 py-1" style="${badgeStyle}" onclick="openJobInfoPopup(${j.rowNumber})" role="button" title="Bấm để xem chi tiết & thao tác">${isJobDone ? '✓ ' : ''}${j.congViec || 'Chưa phân loại'}</span>
-            <h6 class="event-card-customer">${j.khachHang || 'Chưa ghi tên'}</h6>
+        <div class="event-card-layout">
+          <div class="event-card-main">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+              <span class="badge rounded-pill px-2.5 py-1" style="${badgeStyle}" onclick="openJobInfoPopup(${j.rowNumber})" role="button" title="Bấm để xem chi tiết & thao tác">${isJobDone ? '✓ ' : ''}${j.congViec || 'Chưa phân loại'}</span>
+              <h6 class="event-card-customer">${j.khachHang || 'Chưa ghi tên'}</h6>
+            </div>
+            ${timeAndAddrHtml}
+            ${ghiChuDayHtml}
+            <div class="mt-2">
+              <span class="event-card-exec">👤 ${j.nguoiThucHien || 'Chưa phân công'}</span>
+            </div>
           </div>
-          <div class="flex-shrink-0">${mapStatusBadgeHtml}</div>
-        </div>
-        ${timeAndAddrHtml}
-        ${ghiChuDayHtml}
-        <div class="mt-2">
-          <span class="event-card-exec">👤 ${j.nguoiThucHien || 'Chưa phân công'}</span>
+          <div class="event-card-right-badges">
+            ${mapStatusBadgeHtml}
+            ${weatherSlotHtml}
+          </div>
         </div>
       </div>`;
     });
     container.innerHTML = html;
+    hydrateSelectedDayWeatherBadges(weatherTasks, renderToken);
   }
 
 
@@ -7844,9 +8400,13 @@
         </div>
 
         <div class="row g-2 mb-2">
-          <div class="col-12">
+          <div class="col-7">
             <label class="form-label">Ngày thực hiện</label>
-            <input type="date" class="form-control fw-semibold extra-job-ngay" value="${defaultNextDate}" style="width: 168px; max-width: 100%;" required autocomplete="off">
+            <input type="date" class="form-control fw-semibold extra-job-ngay" value="${defaultNextDate}" required autocomplete="off">
+          </div>
+          <div class="col-5">
+            <label class="form-label">Thời gian</label>
+            <input type="text" class="form-control extra-job-thoigian" placeholder="VD: 7h - 11h" autocomplete="off">
           </div>
         </div>
 
@@ -7872,17 +8432,11 @@
           </div>
         </div>
 
-        <div class="row g-2 mb-2">
-          <div class="col-4">
-            <label class="form-label">Thời gian</label>
-            <input type="text" class="form-control extra-job-thoigian" autocomplete="off">
-          </div>
-          <div class="col-8">
-            <label class="form-label">Địa chỉ</label>
-            <div class="input-group">
-              <input type="text" class="form-control extra-job-diachi" autocomplete="off">
-              <button class="btn btn-outline-secondary" type="button" onclick="generateMapLinkForExtraEntry(${entryId}, this)" title="Tạo link Google Maps từ địa chỉ">Tạo map</button>
-            </div>
+        <div class="mb-2">
+          <label class="form-label">Địa chỉ</label>
+          <div class="input-group">
+            <input type="text" class="form-control extra-job-diachi" placeholder="Nhập địa chỉ thực hiện..." autocomplete="off">
+            <button class="btn btn-outline-secondary" type="button" onclick="generateMapLinkForExtraEntry(${entryId}, this)" title="Tạo link Google Maps từ địa chỉ">Tạo map</button>
           </div>
         </div>
 
@@ -9741,10 +10295,6 @@
       badge.textContent = 'AI';
       badge.classList.add('is-gemini');
       badge.title = 'Trợ lý AI tự động phân tích & điền thông tin';
-    }
-    const cfgBtn = document.getElementById('btnAiConfigTrigger');
-    if (cfgBtn) {
-      cfgBtn.classList.remove('d-none');
     }
   }
 
