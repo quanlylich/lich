@@ -1003,6 +1003,35 @@
       border-radius: 6px;
     }
 
+    .event-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .event-card-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .event-card-map-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .event-card-map-wrap .badge {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .event-card-layout {
       display: flex;
       justify-content: space-between;
@@ -1011,7 +1040,7 @@
     }
 
     .event-card-main {
-      flex: 1 1 auto;
+      flex: 1 1 0;
       min-width: 0;
     }
 
@@ -1020,13 +1049,20 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 6px;
-      flex-shrink: 0;
+      flex: 0 1 auto;
       max-width: 240px;
+      min-width: 0;
+    }
+
+    .event-weather-slot {
+      max-width: 100%;
+      display: flex;
+      justify-content: flex-end;
     }
 
     .event-weather-wrap {
       display: inline-grid;
-      grid-template-columns: max-content;
+      grid-template-columns: minmax(0, max-content);
       justify-items: end;
       gap: 4px;
       max-width: 100%;
@@ -1063,23 +1099,6 @@
     }
     .event-weather-advice.is-danger {
       color: #b91c1c;
-    }
-    @media (max-width: 480px) {
-      .event-card-layout {
-        flex-direction: column;
-        gap: 10px;
-      }
-      .event-card-right-badges {
-        align-items: flex-start;
-        max-width: 100%;
-      }
-      .event-weather-wrap {
-        justify-items: start;
-        max-width: 100%;
-      }
-      .event-weather-advice {
-        text-align: left;
-      }
     }
     .event-weather-badge.is-loading {
       background: #f8fafc;
@@ -3113,6 +3132,137 @@
     #reportModal .statement-filter-card > div:first-child {
       width: 100%;
     }
+
+    /* Giữ nguyên bố cục 2 cột gọn gàng cho thẻ công việc chi tiết ngày trên điện thoại giống giao diện mẫu */
+    .day-detail-panel {
+      padding: 14px 12px !important;
+    }
+    .event-item-card {
+      padding: 12px 12px;
+      border-radius: 14px;
+    }
+    .event-card-header {
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .event-card-layout {
+      flex-direction: row !important;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .event-card-right-badges {
+      align-items: flex-end !important;
+      max-width: 56% !important;
+    }
+    .event-weather-wrap {
+      justify-items: end !important;
+      max-width: 100%;
+    }
+    .event-weather-advice {
+      text-align: left !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .event-item-card {
+      padding: 11px 11px;
+    }
+    .event-card-header {
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .event-card-title-group {
+      gap: 5px 6px;
+    }
+    .event-card-job-badge {
+      font-size: 10.5px !important;
+      padding: 3px 8px !important;
+    }
+    .event-card-customer {
+      font-size: 14px;
+    }
+    .event-card-map-wrap .badge {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+    .event-card-layout {
+      gap: 8px;
+    }
+    .event-card-time {
+      font-size: 12.5px;
+      margin-bottom: 3px;
+    }
+    .event-card-addr {
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .event-card-note {
+      font-size: 11.5px !important;
+      padding: 2px 4px !important;
+      margin-top: 4px !important;
+    }
+    .event-card-exec {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      max-width: 100%;
+    }
+    .event-card-right-badges {
+      max-width: 56% !important;
+    }
+    .event-weather-badge {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      gap: 4px;
+    }
+    .event-weather-advice {
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .event-item-card {
+      padding: 10px 9px;
+    }
+    .event-card-job-badge {
+      font-size: 10px !important;
+      padding: 2.5px 7px !important;
+    }
+    .event-card-customer {
+      font-size: 13px;
+    }
+    .event-card-map-wrap .badge {
+      font-size: 10px;
+      padding: 3.5px 7px;
+    }
+    .event-card-layout {
+      gap: 6px;
+    }
+    .event-card-time {
+      font-size: 12px;
+    }
+    .event-card-addr {
+      font-size: 11.5px;
+    }
+    .event-card-exec {
+      font-size: 11px;
+      padding: 2px 7px;
+    }
+    .event-card-right-badges {
+      max-width: 57% !important;
+    }
+    .event-weather-badge {
+      font-size: 10px;
+      padding: 2.5px 6px;
+    }
+    .event-weather-advice {
+      font-size: 10px;
+      line-height: 1.3;
+    }
   }
 </style>
 </head>
@@ -5000,7 +5150,7 @@
       let targetUrl = "";
       const coordOnly = raw.match(/^\(?(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\)?$/);
       if (coordOnly) {
-        targetUrl = `https://www.google.com/maps/search/?api=1&query=${coordOnly[1]},${coordOnly[2]}`;
+        targetUrl = `https://maps.google.com/?q=${Number(coordOnly[1]).toFixed(6)},${Number(coordOnly[2]).toFixed(6)}`;
       } else if (/^https?:\/\//i.test(raw)) {
         try {
           const decoded = decodeURIComponent(raw);
@@ -5009,17 +5159,17 @@
           const mS = decoded.match(/\/search\/(-?\d+\.\d+)\s*,\s*\+?(-?\d+\.\d+)/);
           const mAt = decoded.match(/@(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
           const placeM = decoded.match(/\/(?:place|search)\/([^\/@?]+)/);
-          if (m3d) targetUrl = `https://www.google.com/maps/search/?api=1&query=${m3d[1]},${m3d[2]}`;
-          else if (mQ) targetUrl = `https://www.google.com/maps/search/?api=1&query=${mQ[1]},${mQ[2]}`;
-          else if (mS) targetUrl = `https://www.google.com/maps/search/?api=1&query=${mS[1]},${mS[2]}`;
-          else if (placeM && placeM[1]) targetUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeM[1].replace(/\+/g, ' '))}`;
-          else if (mAt) targetUrl = `https://www.google.com/maps/search/?api=1&query=${mAt[1]},${mAt[2]}`;
+          if (m3d) targetUrl = `https://maps.google.com/?q=${Number(m3d[1]).toFixed(6)},${Number(m3d[2]).toFixed(6)}`;
+          else if (mQ) targetUrl = `https://maps.google.com/?q=${Number(mQ[1]).toFixed(6)},${Number(mQ[2]).toFixed(6)}`;
+          else if (mS) targetUrl = `https://maps.google.com/?q=${Number(mS[1]).toFixed(6)},${Number(mS[2]).toFixed(6)}`;
+          else if (placeM && placeM[1]) targetUrl = `https://maps.google.com/?q=${encodeURIComponent(placeM[1].replace(/\+/g, ' '))}`;
+          else if (mAt) targetUrl = `https://maps.google.com/?q=${Number(mAt[1]).toFixed(6)},${Number(mAt[2]).toFixed(6)}`;
           else targetUrl = raw;
         } catch (e) {
           targetUrl = raw;
         }
       } else {
-        targetUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(raw)}`;
+        targetUrl = `https://maps.google.com/?q=${encodeURIComponent(raw)}`;
       }
 
       // Google Maps URL chuẩn được giữ nguyên; link maps.app.goo.gl đã được bảo toàn ở trên.
@@ -6860,7 +7010,7 @@
       let weatherSlotHtml = '';
       if (hasDiaChi || hasMapLink) {
         const slotId = `jobWeatherSlot_${renderToken}_${idx}`;
-        weatherSlotHtml = `<div id="${slotId}"><span class="event-weather-badge is-loading">⏳ Thời tiết...</span></div>`;
+        weatherSlotHtml = `<div id="${slotId}" class="event-weather-slot"><span class="event-weather-badge is-loading">⏳ Thời tiết...</span></div>`;
         weatherTasks.push({
           slotId,
           diaChi: parsed.diaChi || '',
@@ -6887,26 +7037,28 @@
 
       const ghiChuDayStr = getJobNote(j);
       const ghiChuDayHtml = ghiChuDayStr
-        ? `<div class="mt-2 px-2.5 py-1.5 rounded-3 small" style="font-size: 12px; line-height: 1.4;">📝 <strong>Ghi chú:</strong> ${ghiChuDayStr.replace(/\n/g, '<br>')}</div>`
+        ? `<div class="event-card-note mt-2 px-2.5 py-1.5 rounded-3 small" style="font-size: 12px; line-height: 1.4;">📝 <strong>Ghi chú:</strong> ${ghiChuDayStr.replace(/\n/g, '<br>')}</div>`
         : '';
 
       html += `<div class="event-item-card ${isJobDone ? 'event-done' : ''}">
+        <div class="event-card-header">
+          <div class="event-card-title-group">
+            <span class="badge rounded-pill px-2.5 py-1 event-card-job-badge" style="${badgeStyle}" onclick="openJobInfoPopup(${j.rowNumber})" role="button" title="Bấm để xem chi tiết & thao tác">${isJobDone ? '✓ ' : ''}${j.congViec || 'Chưa phân loại'}</span>
+            <h6 class="event-card-customer">${j.khachHang || 'Chưa ghi tên'}</h6>
+          </div>
+          <div class="event-card-map-wrap">
+            ${mapStatusBadgeHtml}
+          </div>
+        </div>
         <div class="event-card-layout">
           <div class="event-card-main">
-            <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-              <span class="badge rounded-pill px-2.5 py-1" style="${badgeStyle}" onclick="openJobInfoPopup(${j.rowNumber})" role="button" title="Bấm để xem chi tiết & thao tác">${isJobDone ? '✓ ' : ''}${j.congViec || 'Chưa phân loại'}</span>
-              <h6 class="event-card-customer">${j.khachHang || 'Chưa ghi tên'}</h6>
-            </div>
             ${timeAndAddrHtml}
             ${ghiChuDayHtml}
             <div class="mt-2">
               <span class="event-card-exec">👤 ${j.nguoiThucHien || 'Chưa phân công'}</span>
             </div>
           </div>
-          <div class="event-card-right-badges">
-            ${mapStatusBadgeHtml}
-            ${weatherSlotHtml}
-          </div>
+          ${weatherSlotHtml ? `<div class="event-card-right-badges">${weatherSlotHtml}</div>` : ''}
         </div>
       </div>`;
     });
@@ -7089,63 +7241,50 @@
       .extractAddressFromMap(url);
   }
 
-  function shortenUrlWithIsGd(longUrl) {
-    return new Promise((resolve, reject) => {
-      const callbackName = 'isGdShortener_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-      const script = document.createElement('script');
-      const timeoutId = setTimeout(() => finish(new Error('is.gd phản hồi quá thời gian')), 15000);
-      let settled = false;
-      const cleanup = () => {
-        clearTimeout(timeoutId);
-        script.remove();
-        try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
-      };
-      const finish = (error, result) => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        if (error) reject(error);
-        else resolve(result);
-      };
-      window[callbackName] = (data) => {
-        if (data && data.shorturl && /^https:\/\/is\.gd\/[A-Za-z0-9]+$/i.test(data.shorturl)) finish(null, data.shorturl);
-        else finish(new Error((data && data.errormessage) || 'is.gd không tạo được link rút gọn'));
-      };
-      script.onerror = () => finish(new Error('Không kết nối được tới is.gd'));
-      script.src = 'https://is.gd/create.php?format=json&callback=' + encodeURIComponent(callbackName) + '&url=' + encodeURIComponent(longUrl);
-      document.head.appendChild(script);
-    });
+  function formatMapCoordUrl(lat, lon) {
+    return `https://maps.google.com/?q=${Number(lat).toFixed(6)},${Number(lon).toFixed(6)}`;
   }
 
-  async function generateMapLinkFromDetail(btnEl) {
+  function buildOfficialGoogleMapsLink(queryText) {
+    const raw = String(queryText || '').trim();
+    if (!raw) return null;
+
+    const existingMapsShort = raw.match(/^https?:\/\/maps\.app\.goo\.gl\/[a-zA-Z0-9_-]+\/?(?:[?#][^\s]*)?$/i);
+    if (existingMapsShort) {
+      return { url: existingMapsShort[0], isCoord: false, preservedShort: true };
+    }
+
+    const direct = extractCoordsFromMapLinkDirect(raw);
+    if (direct && Number.isFinite(direct.lat) && Number.isFinite(direct.lon)) {
+      return { url: formatMapCoordUrl(direct.lat, direct.lon), isCoord: true };
+    }
+
+    return {
+      url: 'https://maps.google.com/?q=' + encodeURIComponent(raw),
+      isCoord: false
+    };
+  }
+
+  function generateMapLinkFromDetail(btnEl) {
     const diaChiInput = document.getElementById('formDiaChi');
     const mapLinkInput = document.getElementById('formMapLink');
     const queryText = diaChiInput.value.trim();
+    const existingMapText = (mapLinkInput.value || '').trim();
     if (!queryText) {
+      const existingCoords = extractCoordsFromMapLinkDirect(existingMapText);
+      if (existingCoords) {
+        mapLinkInput.value = formatMapCoordUrl(existingCoords.lat, existingCoords.lon);
+        showToast('Đã chuẩn hóa link Google Maps dạng tọa độ');
+        return;
+      }
       showToast('Hãy nhập ô Địa chỉ trước', true);
       return;
     }
 
-    const rawMapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(queryText);
-    const btn = btnEl || null;
-    const oldHtml = btn ? btn.innerHTML : 'Tạo map';
-    if (btn) {
-      btn.innerHTML = 'Đang rút gọn...';
-      btn.disabled = true;
-    }
-    try {
-      const shortUrl = await shortenUrlWithIsGd(rawMapUrl);
-      mapLinkInput.value = shortUrl;
-      showToast('Đã tạo link Google Maps rút gọn');
-    } catch (err) {
-      mapLinkInput.value = rawMapUrl;
-      showToast((err && err.message ? err.message + '. ' : '') + 'Đã giữ link Google Maps đầy đủ.', true);
-    } finally {
-      if (btn) {
-        btn.innerHTML = oldHtml;
-        btn.disabled = false;
-      }
-    }
+    const result = buildOfficialGoogleMapsLink(queryText);
+    if (!result) return;
+    mapLinkInput.value = result.url;
+    showToast(result.isCoord ? 'Đã tạo link Google Maps tọa độ' : 'Đã tạo link Google Maps');
   }
 
   function openManageCatalogsModal() {
@@ -8487,35 +8626,27 @@
     updateMultiJobModalState();
   }
 
-  async function generateMapLinkForExtraEntry(entryId, btnEl) {
+  function generateMapLinkForExtraEntry(entryId, btnEl) {
     const card = document.getElementById(`extraJobCard_${entryId}`);
     if (!card) return;
     const diaChiInput = card.querySelector('.extra-job-diachi');
     const mapLinkInput = card.querySelector('.extra-job-maplink');
     const queryText = (diaChiInput?.value || '').trim();
+    const existingMapText = (mapLinkInput?.value || '').trim();
     if (!queryText) {
+      const existingCoords = extractCoordsFromMapLinkDirect(existingMapText);
+      if (existingCoords) {
+        mapLinkInput.value = formatMapCoordUrl(existingCoords.lat, existingCoords.lon);
+        showToast('Đã chuẩn hóa link Google Maps dạng tọa độ');
+        return;
+      }
       showToast('Hãy nhập ô Địa chỉ trước', true);
       return;
     }
-    const rawMapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(queryText);
-    const oldHtml = btnEl ? btnEl.innerHTML : 'Tạo map';
-    if (btnEl) {
-      btnEl.innerHTML = 'Đang tạo...';
-      btnEl.disabled = true;
-    }
-    try {
-      const shortUrl = await shortenUrlWithIsGd(rawMapUrl);
-      mapLinkInput.value = shortUrl;
-      showToast('Đã tạo link Google Maps rút gọn');
-    } catch (err) {
-      mapLinkInput.value = rawMapUrl;
-      showToast('Đã tạo link Google Maps');
-    } finally {
-      if (btnEl) {
-        btnEl.innerHTML = oldHtml;
-        btnEl.disabled = false;
-      }
-    }
+    const result = buildOfficialGoogleMapsLink(queryText);
+    if (!result) return;
+    mapLinkInput.value = result.url;
+    showToast(result.isCoord ? 'Đã tạo link Google Maps tọa độ' : 'Đã tạo link Google Maps');
   }
 
   async function fetchAddressFromMapForExtraEntry(entryId, btnEl) {
@@ -10634,11 +10765,12 @@
     if (!work) return result;
 
     // 1. Tách Link Google Maps
-    const mapUrlRegex = /(https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|www\.google\.com\/maps|maps\.google\.com|g\.co\/kgs)[^\s,]*)/i;
+    const mapUrlRegex = /(https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|www\.google\.com\/maps|maps\.google\.com|g\.co\/kgs)[^\s]*)/i;
     const mapMatch = work.match(mapUrlRegex);
     if (mapMatch) {
-      result.mapLink = mapMatch[1].trim();
-      work = work.replace(mapMatch[0], ' ');
+      const cleanedMapUrl = mapMatch[1].replace(/[),.;:!?]+$/, '').trim();
+      result.mapLink = cleanedMapUrl;
+      work = work.replace(cleanedMapUrl, ' ');
     }
 
     // 2. Tách số điện thoại để đưa vào ghi chú (không làm nhiễu phân tích tiền/ngày)
