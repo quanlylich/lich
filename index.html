@@ -3878,15 +3878,25 @@
   }
 
   @media (max-width: 575.98px) {
-    /* Trong Popup Thêm/Sửa Job: giữ Ngày thực hiện & Thời gian gọn trên 1 hàng */
+    /* Trong Popup Thêm/Sửa Job: thu gọn Thời gian (98px) để mở rộng Ngày thực hiện hiển thị đầy đủ trên iOS */
     #jobModal .job-datetime-row {
-      --bs-gutter-x: 8px !important;
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) 98px !important;
+      column-gap: 8px !important;
       row-gap: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    #jobModal .job-datetime-row > [class*="col"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
     #jobModal #formNgay,
     #jobModal .extra-job-ngay {
-      padding-left: 8px !important;
-      padding-right: 34px !important;
+      padding-left: 7px !important;
+      padding-right: 32px !important;
     }
     .date-input-wrap {
       position: relative;
@@ -3899,11 +3909,11 @@
     }
     .date-picker-trigger-btn {
       position: absolute;
-      right: 4px;
+      right: 3px;
       top: 50%;
       transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border: 1px solid #e2e8f0;
       border-radius: 7px;
       background: #f8fafc;
@@ -3925,7 +3935,7 @@
       height: 15px;
     }
     #jobModal #btnAddExtraJobEntry {
-      width: 38px !important;
+      width: 34px !important;
       height: 42px !important;
     }
     #jobModal .job-money-row,
