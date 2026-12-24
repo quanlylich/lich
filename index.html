@@ -2808,12 +2808,17 @@
     font-weight: 800;
     color: #7b1113;
   }
-  #reportMonthSelect,
-  #qrMonthSelect {
+  #reportMonthSelect {
     color: #29252a !important;
     border-color: #e7e3e7 !important;
     background-color: #ffffff !important;
     font-weight: 650 !important;
+  }
+  #qrMonthSelect {
+    color: #37363e !important;
+    border-color: #e7e3e7 !important;
+    background-color: #ffffff !important;
+    font-weight: 400 !important;
   }
   #reportMonthSelect:hover,
   #qrMonthSelect:hover {
@@ -3286,9 +3291,6 @@
   .mobile-bottom-nav {
     display: none;
   }
-  .mobile-col-filters-bar {
-    display: none;
-  }
   .mobile-view-segmented {
     display: inline-flex;
     align-items: center;
@@ -3670,38 +3672,6 @@
     }
     #tabChitiet .card-view-active #quickFilterDropdownWrap {
       grid-column: 1 / -1 !important;
-    }
-    .mobile-col-filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .mobile-filter-chip-btn {
-      height: 32px !important;
-      padding: 0 10px !important;
-      font-size: 11.5px !important;
-      font-weight: 650 !important;
-      border-radius: 999px !important;
-      border: 1px solid #cbd5e1 !important;
-      background: #f8fafc !important;
-      color: #334155 !important;
-      max-width: 100%;
-    }
-    .mobile-filter-chip-btn.is-filtered {
-      background: #fff1f2 !important;
-      border-color: #fda4af !important;
-      color: #9f1239 !important;
-    }
-    .mobile-filter-chip-btn span.chip-text {
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      display: inline-block;
     }
     .mobile-scroll-hint {
       padding: 8px 10px !important;
@@ -4589,14 +4559,6 @@
 
 
         </div>
-
-        <!-- Bộ lọc nhanh theo cột cho điện thoại (khi xem dạng Thẻ vẫn lọc đầy đủ) -->
-        <div id="mobileColumnFiltersBar" class="mobile-col-filters-bar"></div>
-
-        <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top" style="font-size: 12px;">
-          <small class="text-muted fw-medium" id="tableStatusHint"></small>
-          <small class="text-muted fst-italic">💡 Mẹo: Kéo thả các tiêu đề cột để thay đổi vị trí</small>
-        </div>
       </div>
 
       <div id="masterTableCard" class="card border-0 shadow-sm p-3 mb-3">
@@ -4968,16 +4930,16 @@
         <div class="statement-filter-card">
           <div class="mb-2.5">
             <label class="form-label small fw-bold text-secondary mb-1">1. Kỳ thống kê</label>
-            <select id="qrMonthSelect" class="form-select fw-semibold" onchange="updateQrDropdownsAndStatement()">
+            <select id="qrMonthSelect" class="form-select" onchange="updateQrDropdownsAndStatement()">
               <option value="">📅 Tất cả các tháng</option>
             </select>
           </div>
 
           <div class="mb-2.5">
             <div id="customerStatusFilter"><label class="form-label small fw-bold text-secondary mb-1">2. Tình trạng công việc</label>
-            <select id="qrStatusSelect" class="form-select fw-semibold text-danger" onchange="updateQrDropdownsAndStatement()"><option value="">Tất cả</option><option value="Chưa TT">Chưa TT</option><option value="Chờ">Chờ</option><option value="Xong">Xong</option></select></div>
+            <select id="qrStatusSelect" class="form-select" onchange="updateQrDropdownsAndStatement()"><option value="">Tất cả</option><option value="Chưa TT">Chưa TT</option><option value="Chờ">Chờ</option><option value="Xong">Xong</option></select></div>
             <div id="executorCostStatusFilter" class="d-none"><label class="form-label small fw-bold text-secondary mb-1">2. Tình trạng TT chi phí</label>
-            <select id="qrCostStatusSelect" class="form-select fw-semibold text-danger" onchange="updateQrDropdownsAndStatement()"><option value="">Tất cả</option><option value="Chưa trả">Chưa thanh toán</option><option value="Đã trả">Đã thanh toán</option></select></div>
+            <select id="qrCostStatusSelect" class="form-select" onchange="updateQrDropdownsAndStatement()"><option value="">Tất cả</option><option value="Chưa trả">Chưa thanh toán</option><option value="Đã trả">Đã thanh toán</option></select></div>
           </div>
  
 
@@ -4986,7 +4948,7 @@
             <div id="customerSelectorGroup">
               <label class="form-label small fw-bold text-secondary mb-1">3. Khách hàng</label>
               <input type="text" id="qrSearchCustomerInput" class="form-control mb-1.5" placeholder="🔍 Gõ tên khách / studio..." oninput="filterQrCustomerDropdown()" autocomplete="off">
-              <select id="qrCustomerSelect" class="form-select fw-semibold text-primary" onchange="generateQrStatement()">
+              <select id="qrCustomerSelect" class="form-select" onchange="generateQrStatement()">
                 <option value="">-- Chọn khách hàng --</option>
               </select>
             </div>
@@ -4994,7 +4956,7 @@
             <div id="executorSelectorGroup" class="d-none">
               <label class="form-label small fw-bold text-secondary mb-1">3. Nhân sự</label>
               <input type="text" id="qrSearchExecutorInput" class="form-control mb-1.5" placeholder="🔍 Gõ tên nhân sự..." oninput="filterQrExecutorDropdown()" autocomplete="off">
-              <select id="qrExecutorSelect" class="form-select fw-semibold text-success" onchange="generateQrStatement()">
+              <select id="qrExecutorSelect" class="form-select" onchange="generateQrStatement()">
                 <option value="">-- Chọn nhân sự --</option>
               </select>
             </div>
@@ -9251,29 +9213,6 @@
       });
       const csMenu = document.getElementById('menuFilterCostStatus');
       if (csMenu) csMenu.innerHTML = costStatusMenuHtml;
-
-      // Đồng bộ thanh chip lọc nhanh cho điện thoại (dùng được ngay cả khi xem dạng Thẻ)
-      const mobileFiltersBar = document.getElementById('mobileColumnFiltersBar');
-      if (mobileFiltersBar) {
-        const buildMobChip = (label, activeVal, menuHtml) => `
-          <div class="dropdown">
-            <button class="btn btn-sm dropdown-toggle mobile-filter-chip-btn ${activeVal ? 'is-filtered' : ''}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <span class="chip-text">${activeVal ? escapeHtmlAttr(activeVal) : label}</span>
-              <span style="font-size: 9px; opacity: 0.7;">▾</span>
-            </button>
-            <ul class="dropdown-menu shadow-sm py-1" style="font-size: 13px; max-height: 240px; overflow-y: auto;">${menuHtml}</ul>
-          </div>
-        `;
-        const hasColFilter = Boolean(selectedCust || selectedExecutor || selectedStatus || selectedCostStatus);
-        mobileFiltersBar.innerHTML =
-          buildMobChip('Khách hàng', selectedCust, custMenuHtml) +
-          buildMobChip('Nhân sự', selectedExecutor, execMenuHtml) +
-          buildMobChip('Tình trạng', selectedStatus, statusMenuHtml) +
-          buildMobChip('TT Chi phí', selectedCostStatus, costStatusMenuHtml) +
-          (hasColFilter
-            ? `<button type="button" class="btn btn-sm mobile-filter-chip-btn is-filtered" onclick="filterJobTypeVal='';filterCustomerVal='';filterExecutorVal='';filterStatusVal='';filterCostStatusVal='';renderMasterTable(false);">✕ Bỏ lọc</button>`
-            : '');
-      }
     }, 50);
 
     let displayItems = [];
@@ -9645,9 +9584,12 @@
       applyTaskListView();
     }
 
-    document.getElementById('tableStatusHint').innerText = isFilteringSpecific 
-      ? `Đang lọc theo tiêu chí (${filteredJobCount} công việc hiển thị)` 
-      : `Hiển thị ${displayItems.length} dòng (${filteredJobCount} công việc có lịch)`;
+    const statusHintEl = document.getElementById('tableStatusHint');
+    if (statusHintEl) {
+      statusHintEl.innerText = isFilteringSpecific
+        ? `Đang lọc theo tiêu chí (${filteredJobCount} công việc hiển thị)`
+        : `Hiển thị ${displayItems.length} dòng (${filteredJobCount} công việc có lịch)`;
+    }
 
     document.getElementById('reportSubtitleModal').innerText = selectedExecutor ? `(Nhân sự: ${selectedExecutor})` : '';
     document.getElementById('repTotalRevenue').innerText = sumGiaTri.toLocaleString('vi-VN') + ' đ';
